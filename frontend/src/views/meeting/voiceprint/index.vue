@@ -47,36 +47,16 @@ const selectedRobot = computed(() => robots.value.find(item => item.id === selec
 
 /** ==================== 声纹注册状态 ==================== */
 
-/** 朗读参考文本：随机给出一句，供录音时朗读，帮助 agent 做 ASR 校准 */
-const HINT_TEXTS = [
-  '床前明月光，疑是地上霜',
-  '白日依山尽，黄河入海流',
-  '会当凌绝顶，一览众山小',
-  '春眠不觉晓，处处闻啼鸟',
-  '千山鸟飞绝，万径人踪灭',
-  '海内存知己，天涯若比邻',
-  '大漠孤烟直，长河落日圆',
-  '随风潜入夜，润物细无声',
-  '长风破浪会有时，直挂云帆济沧海',
-  '欲穷千里目，更上一层楼',
-  '山重水复疑无路，柳暗花明又一村',
-  '落霞与孤鹜齐飞，秋水共长天一色',
-  '路遥知马力，日久见人心',
-  '野火烧不尽，春风吹又生',
-  '先天下之忧而忧，后天下之乐而乐',
-  '读书破万卷，下笔如有神',
-  '采菊东篱下，悠然见南山',
-  '天行健，君子以自强不息',
-  '不积跬步，无以至千里',
-];
+/** 朗读参考文本（固定），录音时朗读，供 agent 做 ASR 校准 */
+const HINT_TEXT =
+  '清晨的风穿过林间，阳光慢慢铺开。万物安静生长，不急不躁。流云缓缓游走，心事轻轻安放。愿我们守住内心的从容，在平凡日子里，看见温柔与光亮，不负时光，不负自己。';
+
+/** 单次录音时长限制（秒） */
+const MIN_RECORD_SECONDS = 20;
+const MAX_RECORD_SECONDS = 60;
 
 const roleName = ref('');
 const roleType = ref('发言人');
-const hintText = ref(pickHintText());
-
-function pickHintText() {
-  return HINT_TEXTS[Math.floor(Math.random() * HINT_TEXTS.length)];
-}
 
 const currentStep = ref<0 | 1 | 2 | 3>(0);
 const recording = ref(false);
@@ -272,7 +252,6 @@ async function handleRobotChange(value: number | null) {
   selectedRobotId.value = value;
   searchParams.robot_id = value;
   resetRecording();
-  hintText.value = pickHintText();
   await loadOverview();
   getVoiceprintDataByPage(1);
 }
@@ -361,7 +340,7 @@ async function startRecording() {
   recordSeconds.value = 0;
   recordTimer = setInterval(() => {
     recordSeconds.value += 1;
-    if (recordSeconds.value >= 60) stopRecording();
+    if (recordSeconds.value >= MAX_RECORD_SECONDS) stopRecording();
   }, 1000);
 }
 
@@ -413,7 +392,7 @@ async function handleSubmit() {
       role_name: roleName.value.trim(),
       role_type: roleType.value,
       method: 'record',
-      transcript_hint: hintText.value,
+      transcript_hint: HINT_TEXT,
       audio: file
     });
     if (error || !record) return;
@@ -507,8 +486,10 @@ onBeforeUnmount(() => {
               </NGridItem>
               <NGridItem span="24 m:12">
                 <NFormItem label="文本提示（可参考）">
-                  <div class="min-h-34px w-full flex-y-center rounded-3px bg-#f2f4f8 px-12px text-14px dark:bg-#262626">
-                    {{ hintText }}
+                  <div
+                    class="min-h-34px w-full flex-y-center rounded-3px bg-#f2f4f8 px-12px py-8px text-14px leading-6 dark:bg-#262626"
+                  >
+                    {{ HINT_TEXT }}
                   </div>
                 </NFormItem>
               </NGridItem>
@@ -520,13 +501,23 @@ onBeforeUnmount(() => {
               <SvgIcon :icon="recording ? 'mdi:microphone' : 'mdi:microphone-outline'" />
             </div>
             <div class="text-14px text-gray-500">
-              {{ recording ? `正在录音 ${recordSeconds}s / 60s` : '请用正常语速朗读一段 10~30 秒的内容' }}
+              {{
+                recording
+                  ? `正在录音 ${recordSeconds}s / ${MAX_RECORD_SECONDS}s，满 ${MIN_RECORD_SECONDS}s 后可停止`
+                  : `请用正常语速朗读以下内容，时长不少于 ${MIN_RECORD_SECONDS} 秒`
+              }}
             </div>
             <div class="flex-center flex-wrap gap-12px">
               <NButton v-if="!recording" type="primary" :disabled="!canStartRecord" @click="startRecording">
                 {{ audioBlob ? '重新录制' : '开始录音' }}
               </NButton>
-              <NButton v-else type="error" @click="stopRecording">停止录音</NButton>
+              <NButton v-else type="error" :disabled="recordSeconds < MIN_RECORD_SECONDS" @click="stopRecording">
+                {{
+                  recordSeconds < MIN_RECORD_SECONDS
+                    ? `停止录音（还需 ${MIN_RECORD_SECONDS - recordSeconds}s）`
+                    : '停止录音'
+                }}
+              </NButton>
               <NButton v-if="audioUrl" :disabled="submitting" @click="resetRecording">清除</NButton>
               <NButton
                 v-if="audioBlob"
