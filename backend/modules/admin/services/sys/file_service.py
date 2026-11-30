@@ -69,10 +69,18 @@ class FileService:
         original_name: str,
         mime_type: str,
         created_by: int,
+        extra_extensions: list[str] | None = None,
     ) -> SysFile:
-        """上传单个文件"""
+        """上传单个文件
+
+        extra_extensions：在全局白名单之外额外放行的扩展名（如会议音频），
+        避免不同环境 .env 白名单缺失导致业务上传失败。
+        """
         upload_cfg = settings.UPLOAD_LOCAL
-        ext = validate_file_extension(original_name, upload_cfg.ALLOWED_EXTENSIONS)
+        allowed = upload_cfg.ALLOWED_EXTENSIONS
+        if allowed is not None and extra_extensions:
+            allowed = [*allowed, *extra_extensions]
+        ext = validate_file_extension(original_name, allowed)
         validate_file_size(len(file_data), upload_cfg.MAX_FILE_SIZE)
 
         stored_name = generate_stored_name(ext)

@@ -23,6 +23,7 @@ from modules.meeting.schemas.agent import (
     AgentMinuteReportResponse,
 )
 from modules.meeting.services.minute_service import MinuteService
+from modules.meeting.services.voiceprint_service import MEETING_AUDIO_EXTENSIONS
 
 logger = logging.getLogger(__name__)
 
@@ -64,6 +65,7 @@ async def upload_meeting_file(
         original_name=file.filename or "meeting-audio.webm",
         mime_type=file.content_type or "application/octet-stream",
         created_by=0,
+        extra_extensions=MEETING_AUDIO_EXTENSIONS,
     )
     url = await FileService.get_file_url(db, sys_file.id)
     await db.commit()

@@ -26,6 +26,9 @@ from modules.robot.services.robot_service import RobotService
 
 logger = logging.getLogger(__name__)
 
+# 会议音频允许的扩展名：在全局上传白名单之外额外放行，避免各环境 .env 白名单不完整导致失败
+MEETING_AUDIO_EXTENSIONS = ["webm", "wav", "mp3", "m4a", "ogg", "opus", "aac", "flac"]
+
 
 class VoiceprintService:
     """声纹注册服务类"""
@@ -160,6 +163,7 @@ class VoiceprintService:
             original_name=original_name,
             mime_type=mime_type,
             created_by=user_id,
+            extra_extensions=MEETING_AUDIO_EXTENSIONS,
         )
         sample_url = await FileService.get_file_url(db, sys_file.id)
         audio_format = original_name.rsplit(".", 1)[-1].lower() if "." in original_name else "webm"
