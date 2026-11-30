@@ -1,6 +1,6 @@
 <script setup lang="tsx">
 import { computed, onMounted, reactive, ref } from 'vue';
-import { NButton, NCard, NDataTable, NDrawer, NDrawerContent, NPopconfirm, NTag, useMessage } from 'naive-ui';
+import { NButton, NCard, NDataTable, NModal, NPopconfirm, NTag, useMessage } from 'naive-ui';
 import type { FlatResponseData } from '@sa/axios';
 import {
   fetchClearMinuteTrash,
@@ -376,92 +376,98 @@ onMounted(() => {
       />
     </NCard>
 
-    <NDrawer v-model:show="detailVisible" :width="720" placement="right" resizable>
-      <NDrawerContent :title="detail?.title || '会议纪要详情'" closable>
-        <NSpin :show="detailLoading">
-          <div v-if="detail" class="flex-col gap-16px">
-            <NGrid :cols="24" :x-gap="12" :y-gap="12" item-responsive>
-              <NGridItem span="24 m:12">
-                <div class="text-12px text-gray-400">会议编号</div>
-                <div class="text-14px">{{ detail.meeting_no }}</div>
-              </NGridItem>
-              <NGridItem span="24 m:12">
-                <div class="text-12px text-gray-400">机器人</div>
-                <div class="text-14px">{{ detail.robot_name || '-' }}</div>
-              </NGridItem>
-              <NGridItem span="24 m:12">
-                <div class="text-12px text-gray-400">会议开始时间</div>
-                <div class="text-14px">{{ detail.started_at }}</div>
-              </NGridItem>
-              <NGridItem span="24 m:12">
-                <div class="text-12px text-gray-400">会议时长</div>
-                <div class="text-14px">{{ formatDuration(detail.duration_seconds) }}</div>
-              </NGridItem>
-              <NGridItem span="24 m:12">
-                <div class="text-12px text-gray-400">发言人数</div>
-                <div class="text-14px">{{ detail.speaker_count }}</div>
-              </NGridItem>
-              <NGridItem span="24 m:12">
-                <div class="text-12px text-gray-400">逐字稿片段</div>
-                <div class="text-14px">{{ detail.segment_count }}</div>
-              </NGridItem>
-            </NGrid>
-
-            <div v-if="detail.audio_url" class="flex-col gap-8px">
-              <div class="text-14px font-medium">会议录音</div>
-              <audio :src="detail.audio_url" controls class="w-full" />
+    <NModal
+      v-model:show="detailVisible"
+      preset="card"
+      :title="detail?.title || '会议纪要详情'"
+      :bordered="false"
+      style="width: 960px"
+      class="max-w-94vw"
+    >
+      <NSpin :show="detailLoading">
+        <div v-if="detail" class="max-h-72vh flex-col gap-16px overflow-y-auto pr-4px">
+          <div class="grid grid-cols-1 gap-12px sm:grid-cols-2">
+            <div>
+              <div class="text-12px text-gray-400">会议编号</div>
+              <div class="text-14px">{{ detail.meeting_no }}</div>
             </div>
-
-            <div v-if="detail.overview" class="rounded-8px bg-#f7f9fc p-16px dark:bg-#1f1f1f">
-              <div class="mb-8px text-14px font-medium">会议总结</div>
-              <div class="text-13px text-gray-600 leading-6 dark:text-gray-300">{{ detail.overview }}</div>
+            <div>
+              <div class="text-12px text-gray-400">机器人</div>
+              <div class="text-14px">{{ detail.robot_name || '-' }}</div>
             </div>
-
-            <div v-if="detail.conclusions?.length" class="flex-col gap-8px">
-              <div class="text-14px font-medium">会议结论</div>
-              <ul class="m-0 flex-col gap-6px pl-18px text-13px text-gray-600 leading-6 dark:text-gray-300">
-                <li v-for="(item, index) in detail.conclusions" :key="index">{{ item }}</li>
-              </ul>
+            <div>
+              <div class="text-12px text-gray-400">会议开始时间</div>
+              <div class="text-14px">{{ detail.started_at }}</div>
             </div>
-
-            <div v-if="detail.risks?.length" class="flex-col gap-8px">
-              <div class="text-14px font-medium">风险与待办</div>
-              <ul class="m-0 flex-col gap-6px pl-18px text-13px text-gray-600 leading-6 dark:text-gray-300">
-                <li v-for="(item, index) in detail.risks" :key="index">{{ item }}</li>
-              </ul>
+            <div>
+              <div class="text-12px text-gray-400">会议时长</div>
+              <div class="text-14px">{{ formatDuration(detail.duration_seconds) }}</div>
             </div>
-
-            <div class="flex-col gap-8px">
-              <div class="text-14px font-medium">参会发言人</div>
-              <div class="flex-y-center flex-wrap gap-8px">
-                <NTag v-for="speaker in detail.speakers" :key="speaker.id" size="small" round>
-                  {{ speaker.name }}
-                  <span v-if="speaker.role" class="ml-4px text-gray-400">· {{ speaker.role }}</span>
-                </NTag>
-                <span v-if="!detail.speakers.length" class="text-13px text-gray-400">无</span>
-              </div>
+            <div>
+              <div class="text-12px text-gray-400">发言人数</div>
+              <div class="text-14px">{{ detail.speaker_count }}</div>
             </div>
+            <div>
+              <div class="text-12px text-gray-400">逐字稿片段</div>
+              <div class="text-14px">{{ detail.segment_count }}</div>
+            </div>
+          </div>
 
-            <div class="flex-col gap-8px">
-              <div class="text-14px font-medium">逐字稿</div>
-              <div class="max-h-420px overflow-auto border border-gray-200 rounded-8px p-12px dark:border-gray-700">
-                <div
-                  v-for="segment in detail.segments"
-                  :key="segment.id"
-                  class="flex-col gap-4px border-b border-gray-100 py-10px last:border-b-0 dark:border-gray-800"
-                >
-                  <div class="flex-y-center justify-between gap-8px">
-                    <div class="flex-y-center flex-wrap gap-8px">
-                      <span class="text-12px text-gray-400">{{ formatSegmentTime(segment) }}</span>
-                      <NTag :type="segment.need_confirm ? 'warning' : 'default'" size="small">
-                        {{ getSpeakerName(segment) }}
-                      </NTag>
-                      <span v-if="segment.confidence !== null" class="text-12px text-gray-400">
-                        置信度 {{ segment.confidence }}%
-                      </span>
-                    </div>
+          <div v-if="detail.audio_url" class="flex-col gap-8px">
+            <div class="text-14px font-medium">会议录音</div>
+            <audio :src="detail.audio_url" controls class="w-full" />
+          </div>
+
+          <div v-if="detail.overview" class="rounded-8px bg-#f7f9fc p-16px dark:bg-#1f1f1f">
+            <div class="mb-8px text-14px font-medium">会议总结</div>
+            <div class="whitespace-pre-wrap text-13px text-gray-600 leading-6 dark:text-gray-300">
+              {{ detail.overview }}
+            </div>
+          </div>
+
+          <div v-if="detail.conclusions?.length" class="flex-col gap-8px">
+            <div class="text-14px font-medium">会议结论</div>
+            <ul class="m-0 flex-col gap-6px pl-18px text-13px text-gray-600 leading-6 dark:text-gray-300">
+              <li v-for="(item, index) in detail.conclusions" :key="index">{{ item }}</li>
+            </ul>
+          </div>
+
+          <div v-if="detail.risks?.length" class="flex-col gap-8px">
+            <div class="text-14px font-medium">风险与待办</div>
+            <ul class="m-0 flex-col gap-6px pl-18px text-13px text-gray-600 leading-6 dark:text-gray-300">
+              <li v-for="(item, index) in detail.risks" :key="index">{{ item }}</li>
+            </ul>
+          </div>
+
+          <div class="flex-col gap-8px">
+            <div class="text-14px font-medium">参会发言人</div>
+            <div class="flex-y-center flex-wrap gap-8px">
+              <NTag v-for="speaker in detail.speakers" :key="speaker.id" size="small" round>
+                {{ speaker.name }}
+                <span v-if="speaker.role" class="ml-4px text-gray-400">· {{ speaker.role }}</span>
+              </NTag>
+              <span v-if="!detail.speakers.length" class="text-13px text-gray-400">无</span>
+            </div>
+          </div>
+
+          <div class="flex-col gap-8px">
+            <div class="text-14px font-medium">逐字稿</div>
+            <div class="max-h-420px overflow-auto border border-gray-200 rounded-8px p-12px dark:border-gray-700">
+              <div
+                v-for="segment in detail.segments"
+                :key="segment.id"
+                class="flex-col gap-4px border-b border-gray-100 py-10px last:border-b-0 dark:border-gray-800"
+              >
+                <div class="flex-y-center justify-between gap-8px">
+                  <div class="flex-y-center flex-wrap gap-8px">
+                    <span class="text-12px text-gray-400">{{ formatSegmentTime(segment) }}</span>
+                    <NTag :type="segment.need_confirm ? 'warning' : 'default'" size="small">
+                      {{ getSpeakerName(segment) }}
+                    </NTag>
+                  </div>
+                  <div v-if="hasAuth('meeting:minutes:edit')" class="flex-y-center gap-6px">
+                    <span class="text-12px text-gray-400">改派发言人</span>
                     <NSelect
-                      v-if="hasAuth('meeting:minutes:edit')"
                       :value="segment.speaker_id"
                       :options="speakerOptions"
                       size="tiny"
@@ -470,16 +476,16 @@ onMounted(() => {
                       @update:value="value => handleReassign(segment, value as number)"
                     />
                   </div>
-                  <div class="text-14px leading-6">{{ segment.text }}</div>
                 </div>
-                <div v-if="!detail.segments.length" class="py-20px text-center text-13px text-gray-400">暂无逐字稿</div>
+                <div class="text-14px leading-6">{{ segment.text }}</div>
               </div>
+              <div v-if="!detail.segments.length" class="py-20px text-center text-13px text-gray-400">暂无逐字稿</div>
             </div>
           </div>
-          <NEmpty v-else-if="!detailLoading" description="暂无数据" class="py-60px" />
-        </NSpin>
-      </NDrawerContent>
-    </NDrawer>
+        </div>
+        <NEmpty v-else-if="!detailLoading" description="暂无数据" class="py-60px" />
+      </NSpin>
+    </NModal>
   </div>
 </template>
 

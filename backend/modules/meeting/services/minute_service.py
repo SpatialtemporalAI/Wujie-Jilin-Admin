@@ -415,5 +415,5 @@ class MinuteService:
 
     @staticmethod
     def _build_meeting_no(payload: AgentMinuteReportPayload) -> str:
-        """缺省会议编号：M-YYYYMMDD-随机短码"""
-        return f"M-{payload.started_at:%Y%m%d}-{uuid.uuid4().hex[:6].upper()}"
+        """缺省会议编号：YYMMDDHHmm-随机短码，如 2611271830-3F2A"""
+        return f"{payload.started_at:%y%m%d%H%M}-{uuid.uuid4().hex[:4].upper()}"

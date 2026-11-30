@@ -388,10 +388,7 @@ async function handleSubmit() {
       transcript_hint: transcriptHint.value.trim(),
       audio: file
     });
-    if (error || !record) {
-      message.error('声纹注册失败，请稍后重试');
-      return;
-    }
+    if (error || !record) return;
     if (record.status === 'success') {
       message.success('声纹注册成功');
     } else {
@@ -556,7 +553,11 @@ onBeforeUnmount(() => {
               <NSwitch
                 :value="overview.meeting_mode"
                 :loading="meetingModeSaving || overviewLoading"
-                :disabled="!selectedRobotId || !hasAuth('meeting:voiceprint:meeting_mode')"
+                :disabled="
+                  !selectedRobotId ||
+                  !hasAuth('meeting:voiceprint:meeting_mode') ||
+                  (!overview.meeting_mode && overview.registered_count === 0)
+                "
                 @update:value="handleToggleMeetingMode"
               />
             </div>
