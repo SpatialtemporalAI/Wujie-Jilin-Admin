@@ -419,11 +419,12 @@ async function handleSubmit() {
     if (error || !record) return;
     if (record.status === 'success') {
       message.success('声纹注册成功');
+      resetRecording();
+      roleName.value = '';
     } else {
+      // 失败时保留已录音频与表单，便于直接重新提交
       message.error(record.error_msg || '声纹注册失败');
     }
-    resetRecording();
-    roleName.value = '';
     await loadOverview();
     getVoiceprintData();
   } catch (error: any) {
