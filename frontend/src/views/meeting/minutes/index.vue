@@ -282,27 +282,6 @@ const overviewBlocks = computed<OverviewBlock[]>(() => {
     });
 });
 
-function normalizeText(value: string) {
-  return value.replace(/[\s，。、；：,.;:]/g, '');
-}
-
-/** 总结中已经出现过的结论/风险不再重复展示，避免同一内容渲染两遍 */
-const extraConclusions = computed(() =>
-  (detail.value?.conclusions ?? []).filter(item => {
-    const text = String(item ?? '').trim();
-    if (!text) return false;
-    return !normalizeText(detail.value?.overview ?? '').includes(normalizeText(text));
-  })
-);
-
-const extraRisks = computed(() =>
-  (detail.value?.risks ?? []).filter(item => {
-    const text = String(item ?? '').trim();
-    if (!text) return false;
-    return !normalizeText(detail.value?.overview ?? '').includes(normalizeText(text));
-  })
-);
-
 const speakerOptions = computed(() =>
   (detail.value?.speakers || []).map(item => ({ label: item.name, value: item.id }))
 );
@@ -484,20 +463,6 @@ onMounted(() => {
                 </div>
               </template>
             </div>
-          </div>
-
-          <div v-if="extraConclusions.length" class="flex-col gap-8px">
-            <div class="text-14px font-medium">会议结论</div>
-            <ul class="m-0 flex-col gap-6px pl-18px text-13px text-gray-600 leading-6 dark:text-gray-300">
-              <li v-for="(item, index) in extraConclusions" :key="index">{{ item }}</li>
-            </ul>
-          </div>
-
-          <div v-if="extraRisks.length" class="flex-col gap-8px">
-            <div class="text-14px font-medium">风险与待办</div>
-            <ul class="m-0 flex-col gap-6px pl-18px text-13px text-gray-600 leading-6 dark:text-gray-300">
-              <li v-for="(item, index) in extraRisks" :key="index">{{ item }}</li>
-            </ul>
           </div>
 
           <div class="flex-col gap-8px">
