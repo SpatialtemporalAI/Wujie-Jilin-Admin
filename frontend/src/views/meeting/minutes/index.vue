@@ -465,6 +465,20 @@ onMounted(() => {
             </div>
           </div>
 
+          <div v-if="detail.conclusions?.length" class="rounded-10px bg-#f6f9ff p-18px dark:bg-#1b2030">
+            <div class="mb-12px flex-y-center gap-8px">
+              <SvgIcon icon="mdi:robot-outline" class="text-16px text-primary" />
+              <span class="text-15px font-medium">机器人总结</span>
+            </div>
+            <ul
+              class="m-0 flex-col gap-8px border-t border-#e4ebf5 border-t-solid pl-18px pt-12px text-13px text-gray-600 leading-7 dark:border-#2a2f3d dark:text-gray-300"
+            >
+              <li v-for="(item, index) in detail.conclusions" :key="index" class="whitespace-pre-wrap">
+                {{ item }}
+              </li>
+            </ul>
+          </div>
+
           <div class="flex-col gap-8px">
             <div class="text-14px font-medium">参会发言人</div>
             <div class="flex-y-center flex-wrap gap-8px">
