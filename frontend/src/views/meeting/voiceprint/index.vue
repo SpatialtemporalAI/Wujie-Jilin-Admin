@@ -10,7 +10,6 @@ import {
   fetchRegisterVoiceprint,
   fetchUpdateMeetingMode
 } from '@/service/api';
-import { useAppStore } from '@/store/modules/app';
 import { defaultTransform, useNaivePaginatedTable } from '@/hooks/common/table';
 import { useAuth } from '@/hooks/business/auth';
 import { $t } from '@/locales';
@@ -20,7 +19,6 @@ defineOptions({
 });
 
 const message = useMessage();
-const appStore = useAppStore();
 const { hasAuth } = useAuth();
 
 const ROLE_TYPES = ['主持人', '发言人', '记录员', '旁听'];
@@ -629,18 +627,17 @@ onBeforeUnmount(() => {
       />
     </div>
 
-    <NCard :bordered="false" size="small" class="h-560px card-wrapper lt-sm:h-auto">
+    <NCard :bordered="false" size="small" class="card-wrapper">
       <NDataTable
         :columns="voiceprintColumns"
         :data="voiceprintData"
         size="small"
-        :flex-height="!appStore.isMobile"
+        :max-height="520"
         :scroll-x="1360"
         :loading="voiceprintLoading"
         remote
         :row-key="row => row.id"
         :pagination="voiceprintMobilePagination"
-        class="sm:h-full"
       />
     </NCard>
   </div>
