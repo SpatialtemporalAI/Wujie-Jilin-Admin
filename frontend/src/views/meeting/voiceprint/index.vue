@@ -47,9 +47,38 @@ const selectedRobot = computed(() => robots.value.find(item => item.id === selec
 
 /** ==================== 声纹注册状态 ==================== */
 
+/** 朗读参考文本：随机给出一句，供录音时朗读，帮助 agent 做 ASR 校准 */
+const HINT_TEXTS = [
+  '今天的天气很适合出门散步',
+  '会议室里已经准备好了资料',
+  '请把刚才的结论再复述一遍',
+  '我们需要确认下周的排班安排',
+  '这份报告的数据还要再核对',
+  '请大家保持安静并注意听讲',
+  '系统将在三分钟后自动保存',
+  '患者目前的生命体征比较平稳',
+  '手术方案还需要进一步讨论',
+  '今天的例会将讨论三个议题',
+  '请相关人员提前十分钟到场',
+  '这段录音用于声纹识别测试',
+  '设备连接成功后会有提示音',
+  '我认为这个方案切实可行',
+  '请记录一下本次会议的要点',
+  '下周三上午安排一次复诊',
+  '数据同步大概需要一分钟',
+  '有任何问题可以随时提出',
+  '这本病历需要补充签字页',
+  '会议纪要在明天上午发出',
+  '请确认机器人已进入会议模式'
+];
+
 const roleName = ref('');
 const roleType = ref('发言人');
-const transcriptHint = ref('');
+const hintText = ref(pickHintText());
+
+function pickHintText() {
+  return HINT_TEXTS[Math.floor(Math.random() * HINT_TEXTS.length)];
+}
 
 const currentStep = ref<0 | 1 | 2 | 3>(0);
 const recording = ref(false);
@@ -385,7 +414,7 @@ async function handleSubmit() {
       role_name: roleName.value.trim(),
       role_type: roleType.value,
       method: 'record',
-      transcript_hint: transcriptHint.value.trim(),
+      transcript_hint: hintText.value,
       audio: file
     });
     if (error || !record) return;
@@ -396,7 +425,7 @@ async function handleSubmit() {
     }
     resetRecording();
     roleName.value = '';
-    transcriptHint.value = '';
+    hintText.value = pickHintText();
     await loadOverview();
     getVoiceprintData();
   } catch (error: any) {
@@ -478,8 +507,10 @@ onBeforeUnmount(() => {
                 </NFormItem>
               </NGridItem>
               <NGridItem span="24 m:12">
-                <NFormItem label="文本提示（可选）">
-                  <NInput v-model:value="transcriptHint" placeholder="录音时说的内容，用于辅助建模" clearable />
+                <NFormItem label="文本提示（可参考）">
+                  <div class="min-h-34px w-full flex-y-center rounded-3px bg-#f2f4f8 px-12px text-14px dark:bg-#262626">
+                    {{ hintText }}
+                  </div>
                 </NFormItem>
               </NGridItem>
             </NGrid>
