@@ -325,6 +325,12 @@ async function startRecording() {
   };
 
   mediaRecorder.onstop = () => {
+    // mediaRecorder 已被置空说明是主动取消，丢弃已录内容
+    if (!mediaRecorder) {
+      clearTimer();
+      releaseStream();
+      return;
+    }
     const blob = new Blob(chunks, { type: 'audio/webm' });
     audioBlob.value = blob;
     audioUrl.value = URL.createObjectURL(blob);
@@ -438,7 +444,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="min-h-500px flex-col-stretch gap-16px overflow-hidden lt-sm:overflow-auto">
+  <div class="min-h-500px flex-col-stretch gap-16px overflow-y-auto lt-sm:overflow-auto">
     <NAlert type="info" :bordered="false">
       开启会议模式前，需为每位发言人录入声纹并注册角色，用于会中区分发言人身份。
     </NAlert>
@@ -464,8 +470,14 @@ onBeforeUnmount(() => {
             <NGrid :cols="24" :x-gap="16" :y-gap="16" item-responsive>
               <NGridItem span="24 m:12">
                 <NFormItem label="目标机器人">
-                  <NSelect v-model:value="selectedRobotId" :options="robotOptions" :loading="robotsLoading"
-                    placeholder="请选择机器人" filterable @update:value="handleRobotChange" />
+                  <NSelect
+                    v-model:value="selectedRobotId"
+                    :options="robotOptions"
+                    :loading="robotsLoading"
+                    placeholder="请选择机器人"
+                    filterable
+                    @update:value="handleRobotChange"
+                  />
                 </NFormItem>
               </NGridItem>
               <NGridItem span="24 m:12">
@@ -481,7 +493,8 @@ onBeforeUnmount(() => {
               <NGridItem span="24 m:12">
                 <NFormItem label="文本提示（可参考）">
                   <div
-                    class="min-h-34px w-full flex-y-center rounded-3px bg-#f2f4f8 px-12px py-8px text-14px leading-6 dark:bg-#262626">
+                    class="min-h-34px w-full flex-y-center rounded-3px bg-#f2f4f8 px-12px py-8px text-14px leading-6 dark:bg-#262626"
+                  >
                     {{ HINT_TEXT }}
                   </div>
                 </NFormItem>
@@ -506,13 +519,22 @@ onBeforeUnmount(() => {
               </NButton>
               <NButton v-else type="error" :disabled="recordSeconds < MIN_RECORD_SECONDS" @click="stopRecording">
                 {{
-                  recordSeconds < MIN_RECORD_SECONDS ? `停止录音（还需 ${MIN_RECORD_SECONDS - recordSeconds}s）` : '停止录音' }}
-                  </NButton>
-                  <NButton v-if="audioUrl" :disabled="submitting" @click="resetRecording">清除</NButton>
-                  <NButton v-if="audioBlob" type="primary" :loading="submitting" :disabled="!audioBlob"
-                    @click="handleSubmit">
-                    提交注册
-                  </NButton>
+                  recordSeconds < MIN_RECORD_SECONDS
+                    ? `停止录音（还需 ${MIN_RECORD_SECONDS - recordSeconds}s）`
+                    : '停止录音'
+                }}
+              </NButton>
+              <NButton v-if="recording" @click="resetRecording">取消</NButton>
+              <NButton v-if="audioUrl" :disabled="submitting" @click="resetRecording">清除</NButton>
+              <NButton
+                v-if="audioBlob"
+                type="primary"
+                :loading="submitting"
+                :disabled="!audioBlob"
+                @click="handleSubmit"
+              >
+                提交注册
+              </NButton>
             </div>
             <audio v-if="audioUrl" :src="audioUrl" controls class="max-w-420px w-full" />
             <NButton v-if="audioBlob" text type="primary" @click="handleReRecord">不满意？直接重录</NButton>
@@ -556,10 +578,16 @@ onBeforeUnmount(() => {
                   <span class="text-13px text-gray-400">/ 8</span>
                 </span>
               </div>
-              <NSwitch :value="overview.meeting_mode" :loading="meetingModeSaving || overviewLoading" :disabled="!selectedRobotId ||
-                !hasAuth('meeting:voiceprint:meeting_mode') ||
-                (!overview.meeting_mode && overview.registered_count === 0)
-                " @update:value="handleToggleMeetingMode" />
+              <NSwitch
+                :value="overview.meeting_mode"
+                :loading="meetingModeSaving || overviewLoading"
+                :disabled="
+                  !selectedRobotId ||
+                  !hasAuth('meeting:voiceprint:meeting_mode') ||
+                  (!overview.meeting_mode && overview.registered_count === 0)
+                "
+                @update:value="handleToggleMeetingMode"
+              />
             </div>
 
             <NAlert :type="overview.registered_count > 0 ? 'success' : 'warning'" :bordered="false">
@@ -576,19 +604,44 @@ onBeforeUnmount(() => {
 
     <div class="flex-y-center justify-between gap-12px">
       <div class="flex-y-center flex-wrap gap-12px">
-        <NInput v-model:value="searchParams.keyword" placeholder="搜索发言人姓名" clearable :style="{ width: '180px' }"
-          @update:value="getVoiceprintDataByPage(1)" />
-        <NSelect v-model:value="searchParams.status" :options="STATUS_OPTIONS" placeholder="注册状态" clearable
-          :style="{ width: '140px' }" @update:value="getVoiceprintDataByPage(1)" />
+        <NInput
+          v-model:value="searchParams.keyword"
+          placeholder="搜索发言人姓名"
+          clearable
+          :style="{ width: '180px' }"
+          @update:value="getVoiceprintDataByPage(1)"
+        />
+        <NSelect
+          v-model:value="searchParams.status"
+          :options="STATUS_OPTIONS"
+          placeholder="注册状态"
+          clearable
+          :style="{ width: '140px' }"
+          @update:value="getVoiceprintDataByPage(1)"
+        />
       </div>
-      <TableHeaderOperation v-model:columns="voiceprintColumnChecks" :show-add="false" :show-delete="false"
-        :loading="voiceprintLoading" @refresh="getVoiceprintData" />
+      <TableHeaderOperation
+        v-model:columns="voiceprintColumnChecks"
+        :show-add="false"
+        :show-delete="false"
+        :loading="voiceprintLoading"
+        @refresh="getVoiceprintData"
+      />
     </div>
 
-    <NCard :bordered="false" size="small" class="card-wrapper sm:flex-1-hidden">
-      <NDataTable :columns="voiceprintColumns" :data="voiceprintData" size="small" :flex-height="!appStore.isMobile"
-        :scroll-x="1360" :loading="voiceprintLoading" remote :row-key="row => row.id"
-        :pagination="voiceprintMobilePagination" class="sm:h-full" />
+    <NCard :bordered="false" size="small" class="h-560px card-wrapper lt-sm:h-auto">
+      <NDataTable
+        :columns="voiceprintColumns"
+        :data="voiceprintData"
+        size="small"
+        :flex-height="!appStore.isMobile"
+        :scroll-x="1360"
+        :loading="voiceprintLoading"
+        remote
+        :row-key="row => row.id"
+        :pagination="voiceprintMobilePagination"
+        class="sm:h-full"
+      />
     </NCard>
   </div>
 </template>
