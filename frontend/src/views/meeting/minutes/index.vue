@@ -470,13 +470,13 @@ onMounted(() => {
               <SvgIcon icon="mdi:robot-outline" class="text-16px text-primary" />
               <span class="text-15px font-medium">机器人总结</span>
             </div>
-            <ul
-              class="m-0 flex-col gap-8px border-t border-#e4ebf5 border-t-solid pl-18px pt-12px text-13px text-gray-600 leading-7 dark:border-#2a2f3d dark:text-gray-300"
+            <div
+              class="flex-col gap-8px border-t border-#e4ebf5 border-t-solid pt-12px text-13px text-gray-600 leading-7 dark:border-#2a2f3d dark:text-gray-300"
             >
-              <li v-for="(item, index) in detail.conclusions" :key="index" class="whitespace-pre-wrap">
+              <div v-for="(item, index) in detail.conclusions" :key="index" class="whitespace-pre-wrap">
                 {{ item }}
-              </li>
-            </ul>
+              </div>
+            </div>
           </div>
 
           <div class="flex-col gap-8px">
