@@ -272,6 +272,7 @@ async function handleRobotChange(value: number | null) {
   selectedRobotId.value = value;
   searchParams.robot_id = value;
   resetRecording();
+  hintText.value = pickHintText();
   await loadOverview();
   getVoiceprintDataByPage(1);
 }
@@ -423,7 +424,6 @@ async function handleSubmit() {
     }
     resetRecording();
     roleName.value = '';
-    hintText.value = pickHintText();
     await loadOverview();
     getVoiceprintData();
   } catch (error: any) {
