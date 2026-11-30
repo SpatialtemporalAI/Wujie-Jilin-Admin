@@ -194,7 +194,7 @@ class VoiceprintService:
             )
         except GrpcMethodUnsupported:
             record.status = "failed"
-            record.error_msg = "机器人端暂不支持声纹注册，请升级机器人程序后重试"
+            record.error_msg = "语音服务暂不支持声纹提取，请启动机器人录音服务"
             await db.commit()
             return record
         except Exception as exc:  # noqa: BLE001 - 失败也要落库，便于前端提示

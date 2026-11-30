@@ -50,7 +50,7 @@ const HINT_TEXT =
   '清晨的风穿过林间，阳光慢慢铺开。万物安静生长，不急不躁。流云缓缓游走，心事轻轻安放。愿我们守住内心的从容，在平凡日子里，看见温柔与光亮，不负时光，不负自己。';
 
 /** 单次录音时长限制（秒） */
-const MIN_RECORD_SECONDS = 20;
+const MIN_RECORD_SECONDS = 15;
 const MAX_RECORD_SECONDS = 60;
 
 const roleName = ref('');
@@ -543,14 +543,9 @@ onBeforeUnmount(() => {
       <NGridItem span="24 s:24 m:10">
         <NCard :bordered="false" size="small" class="h-full card-wrapper">
           <template #header>
-            <div class="flex-y-center justify-between">
-              <div class="flex-y-center gap-8px">
-                <SvgIcon icon="mdi:video-account" class="text-18px text-primary" />
-                <span>会议模式</span>
-              </div>
-              <NTag :type="overview.meeting_mode ? 'success' : 'default'" size="small" round>
-                {{ overview.meeting_mode ? '监听中' : '未开启' }}
-              </NTag>
+            <div class="flex-y-center gap-8px">
+              <SvgIcon icon="mdi:video-account" class="text-18px text-primary" />
+              <span>会议模式</span>
             </div>
           </template>
 
@@ -568,6 +563,28 @@ onBeforeUnmount(() => {
               </NTag>
             </div>
 
+            <div class="flex-y-center justify-between rounded-8px bg-#f7f9fc px-16px py-12px dark:bg-#1f1f1f">
+              <div class="flex-col gap-2px">
+                <span class="text-14px font-medium">会议模式</span>
+                <span class="text-12px text-gray-400">开启后机器人将在会中自动识别并区分发言人</span>
+              </div>
+              <div class="flex-y-center gap-12px">
+                <NTag :type="overview.meeting_mode ? 'success' : 'default'" size="small" round>
+                  {{ overview.meeting_mode ? '已开启' : '已关闭' }}
+                </NTag>
+                <NSwitch
+                  :value="overview.meeting_mode"
+                  :loading="meetingModeSaving || overviewLoading"
+                  :disabled="
+                    !selectedRobotId ||
+                    !hasAuth('meeting:voiceprint:meeting_mode') ||
+                    (!overview.meeting_mode && overview.registered_count === 0)
+                  "
+                  @update:value="handleToggleMeetingMode"
+                />
+              </div>
+            </div>
+
             <div class="flex-y-center justify-between">
               <div class="flex-col">
                 <span class="text-13px text-gray-500">已注册发言人</span>
@@ -576,16 +593,6 @@ onBeforeUnmount(() => {
                   <span class="text-13px text-gray-400">/ 8</span>
                 </span>
               </div>
-              <NSwitch
-                :value="overview.meeting_mode"
-                :loading="meetingModeSaving || overviewLoading"
-                :disabled="
-                  !selectedRobotId ||
-                  !hasAuth('meeting:voiceprint:meeting_mode') ||
-                  (!overview.meeting_mode && overview.registered_count === 0)
-                "
-                @update:value="handleToggleMeetingMode"
-              />
             </div>
 
             <NAlert :type="overview.registered_count > 0 ? 'success' : 'warning'" :bordered="false">

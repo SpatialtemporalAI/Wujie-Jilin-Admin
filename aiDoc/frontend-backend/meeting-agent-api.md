@@ -20,7 +20,7 @@
 - 平台按 `robot.grpc_config.agent` 读取 agent 的 `host:port`，按 `robot_id` 逐台调用；未配置该子键或机器人不存在时不会发起调用。
 - 平台侧需开启 `GRPC__ENABLED=true`；单次调用超时为 `GRPC__TIMEOUT_SECONDS`（默认 5 秒）。
 - 平台对超时、不可达等异常统一降级处理，不会阻塞主流程：
-  - `UNIMPLEMENTED`：视为 agent 未实现该 RPC，平台记录「暂不支持，请升级机器人程序」；
+  - `UNIMPLEMENTED`：视为 agent 未实现该 RPC，平台记录「语音服务暂不支持声纹提取，请启动机器人录音服务」；
   - 其他 RPC 错误 / 连接失败：平台按「机器人不可达或 agent 未启用」处理。
 
 ### 1.2 声纹注册 `VoiceprintService`

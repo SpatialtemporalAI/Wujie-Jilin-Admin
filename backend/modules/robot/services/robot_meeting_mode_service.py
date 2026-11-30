@@ -31,7 +31,7 @@ class RobotMeetingModeService:
         try:
             resp = await MeetingModeClient.set_meeting_mode(robot.id, enabled)
         except GrpcMethodUnsupported:
-            raise ServerError(msg="机器人端暂不支持会议模式切换，请升级机器人程序后重试")
+            raise ServerError(msg="语音服务暂不支持会议模式切换，请启动机器人录音服务")
         if resp is None:
             raise ServerError(msg="机器人当前不可达，请确认机器人在线后重试")
         if not resp.success:
