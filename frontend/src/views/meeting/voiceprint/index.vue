@@ -46,9 +46,12 @@ const selectedRobot = computed(() => robots.value.find(item => item.id === selec
 
 /** ==================== 声纹注册状态 ==================== */
 
-/** 朗读参考文本（固定），录音时朗读，供 agent 做 ASR 校准 */
-const HINT_TEXT =
-  '清晨的风穿过林间，阳光慢慢铺开。万物安静生长，不急不躁。流云缓缓游走，心事轻轻安放。愿我们守住内心的从容，在平凡日子里，看见温柔与光亮，不负时光，不负自己。';
+/** 朗读参考文本（三段可选），录音时朗读，供 agent 做 ASR 校准 */
+const HINT_TEXTS = [
+  '清晨的风穿过林间，阳光慢慢铺开。万物安静生长，不急不躁。流云缓缓游走，心事轻轻安放。愿我们守住内心的从容，在平凡日子里，看见温柔与光亮，不负时光，不负自己。',
+  '傍晚的灯亮起窗前，街道渐渐安静。行人慢慢归家，脚步不急不缓。远山沉入暮色，思绪缓缓沉淀。愿我们在忙乱之后，仍能收拾好心情，在寻常日子里，守住热爱与踏实，不慌不忙，不负年华。',
+  '雨后的空气清新，草木舒展新绿。行人走过小路，说笑声随风散开。天边云层渐薄，阳光落在肩头。愿我们在起伏之间保持耐心，在平淡时光里，认真生活，看见美好与希望，不负每个当下。'
+];
 
 /** 单次录音时长限制（秒） */
 const MIN_RECORD_SECONDS = 15;
@@ -73,7 +76,15 @@ let recordToken = 0;
 
 const roleTypeOptions = ROLE_TYPES.map(item => ({ label: item, value: item }));
 
+const hintIndex = ref(0);
+const currentHint = computed(() => HINT_TEXTS[hintIndex.value]);
+
 const canStartRecord = computed(() => selectedRobotId.value !== null && roleName.value.trim().length > 0);
+
+/** 切换参考文本（录音/转码中不允许切换，保证提交文本与展示一致） */
+function handleSwitchHint() {
+  hintIndex.value = (hintIndex.value + 1) % HINT_TEXTS.length;
+}
 
 /** ==================== 注册记录表格 ==================== */
 
@@ -430,7 +441,7 @@ async function handleSubmit() {
       role_name: roleName.value.trim(),
       role_type: roleType.value,
       method: 'record',
-      transcript_hint: HINT_TEXT,
+      transcript_hint: currentHint.value,
       audio: file
     });
     if (error || !record) return;
@@ -525,9 +536,23 @@ onBeforeUnmount(() => {
               <NGridItem span="24 m:12">
                 <NFormItem label="文本提示（可参考）">
                   <div
-                    class="min-h-34px w-full flex-y-center rounded-3px bg-#f2f4f8 px-12px py-8px text-14px leading-6 dark:bg-#262626"
+                    class="relative w-full rounded-3px bg-#f2f4f8 px-12px py-8px pb-32px text-14px leading-6 dark:bg-#262626"
                   >
-                    {{ HINT_TEXT }}
+                    {{ currentHint }}
+                    <div class="absolute bottom-4px right-8px">
+                      <NButton
+                        text
+                        size="tiny"
+                        type="primary"
+                        :disabled="recording || converting"
+                        @click="handleSwitchHint"
+                      >
+                        <template #icon>
+                          <SvgIcon icon="mdi:refresh" />
+                        </template>
+                        换一段
+                      </NButton>
+                    </div>
                   </div>
                 </NFormItem>
               </NGridItem>
