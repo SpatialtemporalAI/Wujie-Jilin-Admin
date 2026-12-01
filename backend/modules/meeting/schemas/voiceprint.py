@@ -48,6 +48,7 @@ class VoiceprintResponse(BaseRespEntity):
     clarity: int | None = None
     match_score: int | None = None
     noise_level: str | None = None
+    sample_file_id: int | None = None
     sample_url: str | None = None
     error_msg: str | None = None
     created_at: datetime | None = None

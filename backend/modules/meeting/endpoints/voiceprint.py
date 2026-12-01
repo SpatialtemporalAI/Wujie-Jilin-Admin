@@ -93,6 +93,7 @@ async def get_voiceprint_list(
     )
     if page_data.records:
         await VoiceprintService.fill_robot_names(db, page_data.records)
+        await VoiceprintService.fill_sample_urls(db, page_data.records)
     return response_base.page(data=page_data)
 
 

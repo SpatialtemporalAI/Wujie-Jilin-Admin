@@ -157,6 +157,9 @@ class MinuteService:
         segments = [MinuteSegmentResponse.model_validate(item) for item in segment_result.scalars().all()]
 
         detail = MinuteDetailResponse.model_validate(minute)
+        # 录音地址按 audio_file_id 重新签发，避免上报时持久化的 URL 因 BASE_URL/密钥变化失效
+        if minute.audio_file_id:
+            detail.audio_url = await FileService.get_file_url(db, minute.audio_file_id)
         detail.speakers = speakers
         detail.segments = segments
         await MinuteService.fill_robot_info(db, [detail])

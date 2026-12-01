@@ -64,6 +64,18 @@ class VoiceprintService:
             record.robot_name = robot_map.get(record.robot_id)
 
     @staticmethod
+    async def fill_sample_urls(db: AsyncSession, records: list) -> None:
+        """按 sample_file_id 重新生成签名地址
+
+        sample_url 在注册时持久化，依赖当时的 BASE_URL 与签名密钥；
+        换部署入口或密钥后旧地址即失效，这里统一在返回前重新签发。
+        """
+        for record in records:
+            file_id = getattr(record, "sample_file_id", None)
+            if file_id:
+                record.sample_url = await FileService.get_file_url(db, file_id)
+
+    @staticmethod
     async def list_robots(db: AsyncSession) -> list[VoiceprintRobotItem]:
         """声纹页可选机器人（含型号名称、会议模式、已注册声纹数）"""
         result = await db.execute(
