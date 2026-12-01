@@ -116,3 +116,4 @@
 - [2026-10-29 机器人卡片新增麦克风蓝牙状态与重连](./2026-10-29_robot-mic-bluetooth-status.md) — 子模块新增 mic_bluetooth.proto（GetMicBluetoothStatus/ReconnectMicBluetooth 两 RPC）；后端 gRPC 直连 agent 查询/重连，状态 已连接/未连接/未知；新增 GET/POST /robot/manage/{id}/mic-bluetooth/*，重连复用 robot:manage:restart 权限；前端卡片新增状态行+重连按钮；agent 端需实现对应 RPC
 - [2026-10-30 机器人卡片会议模式手动切换](./2026-10-30_robot-meeting-mode-toggle.md) — 子模块新增 meeting_mode.proto（SetMeetingMode RPC）；后端 gRPC 直连 agent 切换并落库 robot.meeting_mode；POST /robot/manage/{id}/meeting-mode 复用 robot:manage:restart 权限；前端会议模式行改 tag+开启/关闭按钮，卡片信息区按设计稿分隔线分组重排；agent 端需实现该 RPC
 - [2026-11-09 麦克风蓝牙按钮放开为连接/断开](./2026-11-09_robot-mic-bluetooth-connect-disconnect.md) — 子模块 mic_bluetooth.proto 新增 DisconnectMicBluetooth RPC；后端新增 POST /robot/manage/{id}/mic-bluetooth/disconnect；前端按钮按状态切换连接/断开，连接其他机器人时若已有连接则二次确认（最多一台连接）
+- [2026-12-01 会议纪要移植到 2.0](./2026-12-01_meeting-minutes-2.0.md) — 从 dev3.0 移植会议纪要（管理接口+agent 上报+菜单迁移 0021/0022）；2.0 隐藏发言人数与逐字稿展示，底层表与上报协议保留

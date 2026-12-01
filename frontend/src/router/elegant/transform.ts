@@ -191,6 +191,8 @@ const routeMap: RouteMap = {
   "manage_scheduler-log": "/manage/scheduler-log",
   "manage_user": "/manage/user",
   "map-editor": "/map-editor",
+  "meeting": "/meeting",
+  "meeting_minutes": "/meeting/minutes",
   "monitor": "/monitor",
   "open-merchant": "/open-merchant",
   "open-merchant_call-log": "/open-merchant/call-log",

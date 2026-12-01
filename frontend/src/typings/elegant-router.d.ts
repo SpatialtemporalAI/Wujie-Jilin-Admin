@@ -45,6 +45,8 @@ declare module "@elegant-router/types" {
     "manage_scheduler-log": "/manage/scheduler-log";
     "manage_user": "/manage/user";
     "map-editor": "/map-editor";
+    "meeting": "/meeting";
+    "meeting_minutes": "/meeting/minutes";
     "monitor": "/monitor";
     "open-merchant": "/open-merchant";
     "open-merchant_call-log": "/open-merchant/call-log";
@@ -102,6 +104,7 @@ declare module "@elegant-router/types" {
     | "login"
     | "manage"
     | "map-editor"
+    | "meeting"
     | "monitor"
     | "open-merchant"
     | "operation-monitor"
@@ -152,6 +155,7 @@ declare module "@elegant-router/types" {
     | "manage_scheduler"
     | "manage_user"
     | "map-editor"
+    | "meeting_minutes"
     | "monitor"
     | "open-merchant_call-log"
     | "open-merchant_merchant"

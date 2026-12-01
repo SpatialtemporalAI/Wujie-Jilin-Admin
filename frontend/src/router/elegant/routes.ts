@@ -288,6 +288,26 @@ export const generatedRoutes: GeneratedRoute[] = [
     }
   },
   {
+    name: 'meeting',
+    path: '/meeting',
+    component: 'layout.base',
+    meta: {
+      title: 'meeting',
+      i18nKey: 'route.meeting'
+    },
+    children: [
+      {
+        name: 'meeting_minutes',
+        path: '/meeting/minutes',
+        component: 'view.meeting_minutes',
+        meta: {
+          title: 'meeting_minutes',
+          i18nKey: 'route.meeting_minutes'
+        }
+      }
+    ]
+  },
+  {
     name: 'monitor',
     path: '/monitor',
     component: 'layout.base$view.monitor',
