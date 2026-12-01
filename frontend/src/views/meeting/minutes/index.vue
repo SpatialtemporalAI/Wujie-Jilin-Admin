@@ -17,6 +17,7 @@ import {
 import { useAppStore } from '@/store/modules/app';
 import { defaultTransform, useNaivePaginatedTable } from '@/hooks/common/table';
 import { useAuth } from '@/hooks/business/auth';
+import { resolveFileUrl } from '@/utils/meeting';
 import { $t } from '@/locales';
 
 defineOptions({
@@ -435,7 +436,7 @@ onMounted(() => {
 
           <div v-if="detail.audio_url" class="flex-col gap-8px">
             <div class="text-14px font-medium">会议录音</div>
-            <audio :src="detail.audio_url" controls class="w-full" />
+            <audio :src="resolveFileUrl(detail.audio_url)" controls class="w-full" />
           </div>
 
           <div v-if="detail.overview" class="rounded-10px bg-#f6f9ff p-18px dark:bg-#1b2030">

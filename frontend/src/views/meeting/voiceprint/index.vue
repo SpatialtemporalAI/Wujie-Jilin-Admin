@@ -12,6 +12,7 @@ import {
 } from '@/service/api';
 import { defaultTransform, useNaivePaginatedTable } from '@/hooks/common/table';
 import { useAuth } from '@/hooks/business/auth';
+import { resolveFileUrl } from '@/utils/meeting';
 import { $t } from '@/locales';
 
 defineOptions({
@@ -165,7 +166,11 @@ const {
       align: 'center',
       width: 200,
       render: row =>
-        row.sample_url ? <audio controls preload="none" src={row.sample_url} class="h-28px w-full" /> : '-'
+        row.sample_url ? (
+          <audio controls preload="none" src={resolveFileUrl(row.sample_url)} class="h-28px w-full" />
+        ) : (
+          '-'
+        )
     },
     {
       key: 'created_at',
