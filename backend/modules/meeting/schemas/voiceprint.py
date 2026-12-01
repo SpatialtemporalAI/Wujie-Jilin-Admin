@@ -74,6 +74,7 @@ class MeetingModeStatusData(BaseEntity):
 
     meeting_mode: bool = Field(..., description="true-监听中，false-未开启")
     registered_count: int = Field(0, description="已注册声纹数量")
+    registered_names: list[str] = Field(default_factory=list, description="已成功注册的发言人姓名列表")
 
 
 class VoiceprintOverviewData(BaseEntity):
@@ -81,3 +82,4 @@ class VoiceprintOverviewData(BaseEntity):
 
     meeting_mode: bool = Field(..., description="会议模式是否开启")
     registered_count: int = Field(0, description="已注册声纹数量")
+    registered_names: list[str] = Field(default_factory=list, description="已成功注册的发言人姓名列表")

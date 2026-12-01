@@ -35,7 +35,11 @@ const STATUS_OPTIONS = [
 const robots = ref<Api.Meeting.VoiceprintRobot[]>([]);
 const robotsLoading = ref(false);
 const selectedRobotId = ref<number | null>(null);
-const overview = ref<Api.Meeting.VoiceprintOverview>({ meeting_mode: false, registered_count: 0 });
+const overview = ref<Api.Meeting.VoiceprintOverview>({
+  meeting_mode: false,
+  registered_count: 0,
+  registered_names: []
+});
 const overviewLoading = ref(false);
 const meetingModeSaving = ref(false);
 
@@ -647,14 +651,23 @@ onBeforeUnmount(() => {
               </div>
             </div>
 
-            <div class="flex-y-center justify-between">
-              <div class="flex-col">
+            <div class="flex-col gap-8px">
+              <div class="flex-y-center gap-8px">
                 <span class="text-13px text-gray-500">已注册发言人</span>
-                <span class="text-20px text-primary font-medium">
-                  {{ overview.registered_count }}
-                  <span class="text-13px text-gray-400">/ 8</span>
-                </span>
+                <span class="text-16px text-primary font-medium">{{ overview.registered_count }}</span>
               </div>
+              <div v-if="overview.registered_names.length" class="flex flex-wrap gap-8px">
+                <NTag
+                  v-for="name in overview.registered_names"
+                  :key="name"
+                  type="success"
+                  size="small"
+                  :bordered="false"
+                >
+                  {{ name }}
+                </NTag>
+              </div>
+              <span v-else class="text-12px text-gray-400">暂无已注册发言人</span>
             </div>
 
             <NAlert :type="overview.registered_count > 0 ? 'success' : 'warning'" :bordered="false">

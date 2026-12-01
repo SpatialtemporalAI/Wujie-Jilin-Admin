@@ -175,10 +175,11 @@ async def update_meeting_mode(
     """开启/关闭机器人会议模式（实时下发 agent）"""
     robot = await RobotService.get(db, body.robot_id)
     meeting_mode = await RobotMeetingModeService.set_meeting_mode(db, robot, body.enabled)
-    registered_count = await VoiceprintService.count_registered(db, body.robot_id)
+    registered_names = await VoiceprintService.list_registered_names(db, body.robot_id)
     data = MeetingModeStatusData(
         meeting_mode=meeting_mode if meeting_mode is not None else bool(robot.meeting_mode),
-        registered_count=registered_count,
+        registered_count=len(registered_names),
+        registered_names=registered_names,
     )
     return response_base.success(
         data=data,

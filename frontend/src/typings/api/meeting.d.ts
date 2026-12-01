@@ -51,6 +51,7 @@ declare namespace Api {
     type VoiceprintOverview = {
       meeting_mode: boolean;
       registered_count: number;
+      registered_names: string[];
     };
 
     type VoiceprintRegisterPayload = {
@@ -70,6 +71,7 @@ declare namespace Api {
     type MeetingModeStatus = {
       meeting_mode: boolean;
       registered_count: number;
+      registered_names: string[];
     };
 
     /** ==================== 会议纪要 ==================== */

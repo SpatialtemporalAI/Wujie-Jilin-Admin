@@ -18,7 +18,6 @@ const LOAD_TIMEOUT = 6000;
 const candidates = computed(() => resolveFileCandidates(props.src));
 
 const index = ref(0);
-const failed = ref(false);
 
 const currentSrc = computed(() => candidates.value[index.value] || '');
 
@@ -33,7 +32,7 @@ function clearTimer() {
 
 function armTimer() {
   clearTimer();
-  if (!currentSrc.value || failed.value) {
+  if (!currentSrc.value) {
     return;
   }
   timer = setTimeout(handleError, LOAD_TIMEOUT);
@@ -41,7 +40,6 @@ function armTimer() {
 
 watch(candidates, () => {
   index.value = 0;
-  failed.value = false;
 });
 
 watch(currentSrc, () => {
@@ -50,13 +48,12 @@ watch(currentSrc, () => {
 
 onBeforeUnmount(clearTimer);
 
+/** 加载失败或超时：换成下一个候选地址，全部失败则保持音频条原样 */
 function handleError() {
   clearTimer();
   if (index.value < candidates.value.length - 1) {
     index.value += 1;
-    return;
   }
-  failed.value = true;
 }
 
 /** 元数据就绪：停止超时计时 */
@@ -84,7 +81,7 @@ function handleDurationChange(event: Event) {
 
 <template>
   <audio
-    v-if="currentSrc && !failed"
+    v-if="currentSrc"
     :src="currentSrc"
     controls
     preload="metadata"
@@ -94,6 +91,5 @@ function handleDurationChange(event: Event) {
     @loadedmetadata="handleLoadedMetadata"
     @durationchange="handleDurationChange"
   ></audio>
-  <span v-else-if="failed" class="text-12px text-gray-400">音频不可用</span>
   <span v-else>-</span>
 </template>

@@ -106,25 +106,29 @@ class VoiceprintService:
 
     @staticmethod
     async def get_overview(db: AsyncSession, robot_id: int) -> VoiceprintOverviewData:
-        """声纹页概览：会议模式 + 已注册声纹数量"""
+        """声纹页概览：会议模式 + 已成功注册的发言人"""
         robot = await RobotService.get(db, robot_id)
-        count = await VoiceprintService.count_registered(db, robot_id)
+        names = await VoiceprintService.list_registered_names(db, robot_id)
         return VoiceprintOverviewData(
             meeting_mode=bool(robot.meeting_mode),
-            registered_count=count,
+            registered_count=len(names),
+            registered_names=names,
         )
 
     @staticmethod
-    async def count_registered(db: AsyncSession, robot_id: int) -> int:
-        """统计某机器人成功注册的声纹数"""
+    async def list_registered_names(db: AsyncSession, robot_id: int) -> list[str]:
+        """某机器人成功注册的发言人姓名（去重，按首次注册时间排序）"""
         result = await db.execute(
-            select(func.count(MeetingVoiceprint.id)).where(
+            select(MeetingVoiceprint.role_name)
+            .where(
                 MeetingVoiceprint.robot_id == robot_id,
                 MeetingVoiceprint.deleted_at.is_(None),
                 MeetingVoiceprint.status == "success",
             )
+            .group_by(MeetingVoiceprint.role_name)
+            .order_by(func.min(MeetingVoiceprint.created_at))
         )
-        return result.scalar() or 0
+        return [name for name in result.scalars().all() if name]
 
     @staticmethod
     async def get_record(db: AsyncSession, record_id: int) -> MeetingVoiceprint:
