@@ -254,7 +254,7 @@ class MinuteService:
             lines = [
                 detail.title,
                 f"会议编号：{detail.meeting_no}",
-                f"会议时间：{started_at}",
+                f"会议开始时间：{started_at}",
                 f"会议时长：{duration}",
                 f"参会人员：{names}",
                 "",
@@ -281,7 +281,7 @@ class MinuteService:
                 f"# {detail.title}",
                 "",
                 f"- 会议编号：{detail.meeting_no}",
-                f"- 会议时间：{started_at}",
+                f"- 会议开始时间：{started_at}",
                 f"- 会议时长：{duration}",
                 f"- 参会人员：{names}",
                 "",
