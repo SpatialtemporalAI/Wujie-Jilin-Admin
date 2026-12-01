@@ -52,6 +52,9 @@ function formatDuration(seconds: number) {
 const robots = ref<Api.Meeting.VoiceprintRobot[]>([]);
 const robotOptions = computed(() => robots.value.map(item => ({ label: item.name, value: item.id })));
 
+/** 机器人下拉依赖声纹列表权限，只有纪要权限的账号不请求该接口，避免 403 */
+const canFilterRobot = computed(() => hasAuth('meeting:voiceprint:list'));
+
 async function loadRobots() {
   const { data, error } = await fetchGetVoiceprintRobots();
   if (!error) robots.value = data || [];
@@ -323,7 +326,7 @@ async function handleReassign(segment: Api.Meeting.MinuteSegment, speakerId: num
 }
 
 onMounted(() => {
-  loadRobots();
+  if (canFilterRobot.value) loadRobots();
 });
 </script>
 
@@ -339,6 +342,7 @@ onMounted(() => {
           @update:value="getMinuteDataByPage(1)"
         />
         <NSelect
+          v-if="canFilterRobot"
           v-model:value="searchParams.robot_id"
           :options="robotOptions"
           placeholder="全部机器人"
