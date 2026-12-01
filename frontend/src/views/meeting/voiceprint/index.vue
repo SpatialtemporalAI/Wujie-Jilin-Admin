@@ -12,7 +12,8 @@ import {
 } from '@/service/api';
 import { defaultTransform, useNaivePaginatedTable } from '@/hooks/common/table';
 import { useAuth } from '@/hooks/business/auth';
-import { convertToWav, resolveFileUrl } from '@/utils/meeting';
+import { convertToWav } from '@/utils/meeting';
+import MeetingAudio from '@/components/custom/meeting-audio.vue';
 import { $t } from '@/locales';
 
 defineOptions({
@@ -179,12 +180,7 @@ const {
       title: '录音',
       align: 'center',
       width: 320,
-      render: row =>
-        row.sample_url ? (
-          <audio controls preload="none" src={resolveFileUrl(row.sample_url)} class="h-28px w-full" />
-        ) : (
-          '-'
-        )
+      render: row => (row.sample_url ? <MeetingAudio src={row.sample_url} /> : '-')
     },
     {
       key: 'created_at',

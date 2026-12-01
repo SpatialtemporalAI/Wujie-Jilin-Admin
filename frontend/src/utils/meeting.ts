@@ -3,36 +3,48 @@
  */
 
 /**
- * 将后端返回的文件 URL 转成同源地址
+ * 生成播放地址候选列表，按顺序尝试
  *
- * 后端按 `SERVICE.BASE_URL` 生成绝对地址（可能是 http），在 https 页面里播放音频会被
- * 浏览器的混合内容策略拦截。凡是签名文件地址（`/admin/sys/file/...`），统一改走当前页面
- * 同源路径，由页面所在域名转发到后端；http 页面（本地开发）保持原样。
+ * 后端按 `SERVICE.BASE_URL` 生成绝对地址（可能是 http），而 https 页面播放 http 音频会被
+ * 浏览器拦截、http 请求打到纯 https 端口又会被 nginx 拒绝。因此对签名文件地址依次尝试：
+ * 1. 同源路径（页面域名已把 `/admin` 反代到后端）
+ * 2. 把 http 升级为 https 的绝对地址
+ * 3. 原始地址
  *
  * @param url 后端返回的文件地址
  */
-export function resolveFileUrl(url?: string | null) {
+export function resolveFileCandidates(url?: string | null) {
   if (!url) {
-    return '';
+    return [];
   }
+
+  const list: string[] = [];
+  const push = (candidate: string) => {
+    if (candidate && !list.includes(candidate)) {
+      list.push(candidate);
+    }
+  };
 
   try {
     const parsed = new URL(url, window.location.origin);
 
-    if (parsed.host === window.location.host) {
-      return `${parsed.pathname}${parsed.search}`;
+    if (parsed.pathname.startsWith('/admin/sys/file/')) {
+      push(`${parsed.pathname}${parsed.search}`);
     }
 
-    const isHttpsPage = window.location.protocol === 'https:';
-
-    if (isHttpsPage && parsed.protocol === 'http:' && parsed.pathname.startsWith('/admin/sys/file/')) {
-      return `${parsed.pathname}${parsed.search}`;
+    if (parsed.protocol === 'http:') {
+      const secure = new URL(parsed.toString());
+      secure.protocol = 'https:';
+      push(`${secure.pathname}${secure.search}`);
+      push(secure.toString());
     }
   } catch {
-    return url;
+    // 非法地址直接使用原值
   }
 
-  return url;
+  push(url);
+
+  return list;
 }
 
 /** 将 16 位单声道 PCM 采样编码为 WAV */
