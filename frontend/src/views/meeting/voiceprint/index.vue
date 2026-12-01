@@ -162,20 +162,6 @@ const {
       )
     },
     {
-      key: 'score',
-      title: '清晰度分',
-      align: 'center',
-      width: 90,
-      render: row => row.score ?? '-'
-    },
-    {
-      key: 'match_score',
-      title: '匹配度',
-      align: 'center',
-      width: 90,
-      render: row => row.match_score ?? '-'
-    },
-    {
       key: 'noise_level',
       title: '噪声等级',
       align: 'center',

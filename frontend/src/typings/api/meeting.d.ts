@@ -31,9 +31,6 @@ declare namespace Api {
       status: VoiceprintStatus;
       voiceprint_id: string | null;
       transcript: string | null;
-      score: number | null;
-      clarity: number | null;
-      match_score: number | null;
       noise_level: string | null;
       sample_url: string | null;
       error_msg: string | null;
