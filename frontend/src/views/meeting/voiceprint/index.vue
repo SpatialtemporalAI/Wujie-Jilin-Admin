@@ -12,7 +12,7 @@ import {
 } from '@/service/api';
 import { defaultTransform, useNaivePaginatedTable } from '@/hooks/common/table';
 import { useAuth } from '@/hooks/business/auth';
-import { resolveFileUrl } from '@/utils/meeting';
+import { convertToWav, resolveFileUrl } from '@/utils/meeting';
 import { $t } from '@/locales';
 
 defineOptions({
@@ -59,6 +59,7 @@ const roleType = ref('发言人');
 
 const currentStep = ref<0 | 1 | 2 | 3>(0);
 const recording = ref(false);
+const converting = ref(false);
 const recordSeconds = ref(0);
 const audioBlob = ref<Blob | null>(null);
 const audioUrl = ref('');
@@ -67,6 +68,8 @@ const submitting = ref(false);
 let mediaRecorder: MediaRecorder | null = null;
 let mediaStream: MediaStream | null = null;
 let recordTimer: ReturnType<typeof setInterval> | null = null;
+/** 录音轮次标记：转码期间被取消/重录时用于丢弃过期结果 */
+let recordToken = 0;
 
 const roleTypeOptions = ROLE_TYPES.map(item => ({ label: item, value: item }));
 
@@ -327,20 +330,37 @@ async function startRecording() {
     if (event.data.size > 0) chunks.push(event.data);
   };
 
-  mediaRecorder.onstop = () => {
+  mediaRecorder.onstop = async () => {
     // mediaRecorder 已被置空说明是主动取消，丢弃已录内容
     if (!mediaRecorder) {
       clearTimer();
       releaseStream();
       return;
     }
-    const blob = new Blob(chunks, { type: 'audio/webm' });
-    audioBlob.value = blob;
-    audioUrl.value = URL.createObjectURL(blob);
+    const rawBlob = new Blob(chunks, { type: 'audio/webm' });
+    const token = recordToken;
     recording.value = false;
-    currentStep.value = 2;
     clearTimer();
     releaseStream();
+
+    // 浏览器录音是 webm/opus，云端声纹服务支持不稳定，统一转成 16k 单声道 WAV
+    converting.value = true;
+    try {
+      const wavBlob = await convertToWav(rawBlob);
+      if (token !== recordToken) return;
+      audioBlob.value = wavBlob;
+      audioUrl.value = URL.createObjectURL(wavBlob);
+    } catch {
+      if (token !== recordToken) return;
+      // 转码失败时退回原始录音，仍可提交
+      audioBlob.value = rawBlob;
+      audioUrl.value = URL.createObjectURL(rawBlob);
+    } finally {
+      if (token === recordToken) {
+        converting.value = false;
+        currentStep.value = 2;
+      }
+    }
   };
 
   mediaRecorder.start(200);
@@ -365,8 +385,10 @@ function resetRecording() {
     mediaRecorder.stop();
   }
   mediaRecorder = null;
+  recordToken += 1;
   releaseStream();
   recording.value = false;
+  converting.value = false;
   recordSeconds.value = 0;
   audioBlob.value = null;
   if (audioUrl.value) URL.revokeObjectURL(audioUrl.value);
@@ -392,10 +414,17 @@ async function handleSubmit() {
     message.warning('请先录制一段声纹');
     return;
   }
+  if (converting.value) {
+    message.warning('音频处理中，请稍候');
+    return;
+  }
 
   submitting.value = true;
   try {
-    const file = new File([audioBlob.value], `${roleName.value.trim()}.webm`, { type: 'audio/webm' });
+    const isWav = audioBlob.value.type === 'audio/wav';
+    const file = new File([audioBlob.value], `${roleName.value.trim()}.${isWav ? 'wav' : 'webm'}`, {
+      type: audioBlob.value.type || 'audio/webm'
+    });
     const { data: record, error } = await fetchRegisterVoiceprint({
       robot_id: selectedRobotId.value,
       role_name: roleName.value.trim(),
@@ -510,14 +539,19 @@ onBeforeUnmount(() => {
               <SvgIcon :icon="recording ? 'mdi:microphone' : 'mdi:microphone-outline'" />
             </div>
             <div class="text-14px text-gray-500">
-              {{
-                recording
-                  ? `正在录音 ${recordSeconds}s / ${MAX_RECORD_SECONDS}s，不能少于 ${MIN_RECORD_SECONDS}s`
-                  : `请用正常语速朗读以上内容，时长不少于 ${MIN_RECORD_SECONDS} 秒`
-              }}
+              <template v-if="converting">音频处理中，正在转换为 WAV…</template>
+              <template v-else-if="recording">
+                正在录音 {{ recordSeconds }}s / {{ MAX_RECORD_SECONDS }}s，不能少于 {{ MIN_RECORD_SECONDS }}s
+              </template>
+              <template v-else>请用正常语速朗读以上内容，时长不少于 {{ MIN_RECORD_SECONDS }} 秒</template>
             </div>
             <div class="flex-center flex-wrap gap-12px">
-              <NButton v-if="!recording" type="primary" :disabled="!canStartRecord" @click="startRecording">
+              <NButton
+                v-if="!recording"
+                type="primary"
+                :disabled="!canStartRecord || converting"
+                @click="startRecording"
+              >
                 {{ audioBlob ? '重新录制' : '开始录音' }}
               </NButton>
               <NButton v-else type="error" :disabled="recordSeconds < MIN_RECORD_SECONDS" @click="stopRecording">
@@ -528,19 +562,21 @@ onBeforeUnmount(() => {
                 }}
               </NButton>
               <NButton v-if="recording" @click="resetRecording">取消</NButton>
-              <NButton v-if="audioUrl" :disabled="submitting" @click="resetRecording">清除</NButton>
+              <NButton v-if="audioUrl" :disabled="submitting || converting" @click="resetRecording">清除</NButton>
               <NButton
                 v-if="audioBlob"
                 type="primary"
                 :loading="submitting"
-                :disabled="!audioBlob"
+                :disabled="!audioBlob || converting"
                 @click="handleSubmit"
               >
                 提交注册
               </NButton>
             </div>
             <audio v-if="audioUrl" :src="audioUrl" controls class="max-w-420px w-full" />
-            <NButton v-if="audioBlob" text type="primary" @click="handleReRecord">不满意？直接重录</NButton>
+            <NButton v-if="audioBlob" text type="primary" :disabled="converting" @click="handleReRecord">
+              不满意？直接重录
+            </NButton>
           </div>
         </NCard>
       </NGridItem>

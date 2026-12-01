@@ -43,8 +43,8 @@ service VoiceprintService {
 | `role_name` | string | 是 | 发言人姓名 / 角色名称，如 `张工`、`主持人` |
 | `role_type` | string | 是 | 角色类型：`主持人` / `发言人` / `记录员` / `旁听` |
 | `method` | string | 是 | 录入方式：`record`（整段，当前平台统一使用）/ `stream` |
-| `audio` | bytes | 是 | 音频二进制数据（浏览器录音，默认 `webm/opus`，也兼容 wav/mp3/m4a/ogg） |
-| `audio_format` | string | 是 | 音频格式，取自上传文件名后缀，如 `webm` |
+| `audio` | bytes | 是 | 音频二进制数据（后台统一转码为 16kHz 单声道 16bit WAV 后下发，`audio_format=wav`） |
+| `audio_format` | string | 是 | 音频格式，取自上传文件名后缀，正常为 `wav` |
 | `transcript_hint` | string | 否 | 朗读文本提示，供 ASR 校准，可为空 |
 
 #### RegisterVoiceprintResponse
