@@ -239,40 +239,41 @@ class MinuteService:
 
     @staticmethod
     async def export(db: AsyncSession, minute_id: int, fmt: str = "md") -> MinuteExportData:
-        """导出会议纪要（md / txt）"""
+        """导出会议纪要（md / txt），内容与详情弹窗保持一致"""
         detail = await MinuteService.get_detail(db, minute_id)
         speaker_map = {speaker.id: speaker for speaker in detail.speakers}
 
         started_at = timezone.ftime(detail.started_at)
         duration = MinuteService._format_duration(detail.duration_seconds)
-        names = "、".join(speaker.name for speaker in detail.speakers) or "-"
+        speakers = "、".join(
+            f"{speaker.name}（{speaker.role}）" if speaker.role else speaker.name
+            for speaker in detail.speakers
+        ) or "无"
 
         conclusions = [str(item) for item in (detail.conclusions or [])]
-        risks = [str(item) for item in (detail.risks or [])]
+
+        segments: list[tuple[str, str, str]] = []
+        for segment in detail.segments:
+            speaker = speaker_map.get(segment.speaker_id)
+            speaker_name = speaker.name if speaker else (segment.speaker_key or "未知")
+            segments.append((segment.timecode or "--:--", speaker_name, segment.text))
 
         if fmt == "txt":
             lines = [
                 detail.title,
                 f"会议编号：{detail.meeting_no}",
+                f"机器人：{detail.robot_name or '-'}",
                 f"会议开始时间：{started_at}",
                 f"会议时长：{duration}",
-                f"参会人员：{names}",
-                "",
-                "【会议概览】",
-                detail.overview or "-",
-                "",
-                "【关键结论】",
-                *([f"- {item}" for item in conclusions] or ["-"]),
-                "",
-                "【待确认提醒】",
-                *([f"- {item}" for item in risks] or ["-"]),
-                "",
-                "【逐字稿】",
+                f"发言人数：{detail.speaker_count}",
+                f"逐字稿片段：{detail.segment_count}",
             ]
-            for segment in detail.segments:
-                speaker = speaker_map.get(segment.speaker_id)
-                speaker_name = speaker.name if speaker else (segment.speaker_key or "未知")
-                lines.append(f"[{segment.timecode or '--:--'}] {speaker_name}：{segment.text}")
+            if detail.overview:
+                lines += ["", "【会议总结】", detail.overview]
+            if conclusions:
+                lines += ["", "【机器人总结】", *[f"- {item}" for item in conclusions]]
+            lines += ["", "【参会发言人】", speakers, "", "【逐字稿】"]
+            lines += [f"[{timecode}] {name}：{text}" for timecode, name, text in segments] or ["无"]
             content = "\n".join(lines)
             mime_type = "text/plain; charset=utf-8"
             filename = f"{detail.title}.txt"
@@ -281,30 +282,22 @@ class MinuteService:
                 f"# {detail.title}",
                 "",
                 f"- 会议编号：{detail.meeting_no}",
+                f"- 机器人：{detail.robot_name or '-'}",
                 f"- 会议开始时间：{started_at}",
                 f"- 会议时长：{duration}",
-                f"- 参会人员：{names}",
-                "",
-                "## 会议概览",
-                "",
-                detail.overview or "-",
-                "",
-                "## 关键结论",
-                "",
-                *([f"- {item}" for item in conclusions] or ["-"]),
-                "",
-                "## 待确认提醒",
-                "",
-                *([f"- {item}" for item in risks] or ["-"]),
-                "",
-                "## 逐字稿",
-                "",
+                f"- 发言人数：{detail.speaker_count}",
+                f"- 逐字稿片段：{detail.segment_count}",
             ]
-            for segment in detail.segments:
-                speaker = speaker_map.get(segment.speaker_id)
-                speaker_name = speaker.name if speaker else (segment.speaker_key or "未知")
-                lines.append(f"**[{segment.timecode or '--:--'}] {speaker_name}**：{segment.text}")
-                lines.append("")
+            if detail.overview:
+                lines += ["", "## 会议总结", "", detail.overview]
+            if conclusions:
+                lines += ["", "## 机器人总结", "", *[f"- {item}" for item in conclusions]]
+            lines += ["", "## 参会发言人", "", speakers, "", "## 逐字稿", ""]
+            if segments:
+                for timecode, name, text in segments:
+                    lines += [f"**[{timecode}] {name}**：{text}", ""]
+            else:
+                lines.append("无")
             content = "\n".join(lines)
             mime_type = "text/markdown; charset=utf-8"
             filename = f"{detail.title}.md"
