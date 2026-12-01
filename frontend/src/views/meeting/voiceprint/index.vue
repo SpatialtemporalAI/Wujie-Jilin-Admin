@@ -164,7 +164,7 @@ const {
       key: 'sample_url',
       title: '录音',
       align: 'center',
-      width: 200,
+      width: 320,
       render: row =>
         row.sample_url ? (
           <audio controls preload="none" src={resolveFileUrl(row.sample_url)} class="h-28px w-full" />
@@ -645,7 +645,7 @@ onBeforeUnmount(() => {
         :data="voiceprintData"
         size="small"
         :max-height="520"
-        :scroll-x="1360"
+        :scroll-x="1480"
         :loading="voiceprintLoading"
         remote
         :row-key="row => row.id"
