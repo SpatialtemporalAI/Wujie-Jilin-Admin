@@ -52,7 +52,7 @@ const HINT_TEXT =
 
 /** 单次录音时长限制（秒） */
 const MIN_RECORD_SECONDS = 15;
-const MAX_RECORD_SECONDS = 60;
+const MAX_RECORD_SECONDS = 45;
 
 const roleName = ref('');
 const roleType = ref('发言人');
