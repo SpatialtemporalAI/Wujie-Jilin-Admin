@@ -27,7 +27,7 @@ const ContextHolder = defineComponent({
   <NLoadingBarProvider>
     <NDialogProvider>
       <NNotificationProvider>
-        <NMessageProvider>
+        <NMessageProvider :duration="5000">
           <ContextHolder />
           <slot></slot>
         </NMessageProvider>
