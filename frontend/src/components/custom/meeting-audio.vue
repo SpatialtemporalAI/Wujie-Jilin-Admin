@@ -23,6 +23,9 @@ const currentSrc = computed(() => candidates.value[index.value] || '');
 
 let timer: ReturnType<typeof setTimeout> | undefined;
 
+/** 是否正在进行"推算时长"的临时 seek */
+let fixingDuration = false;
+
 function clearTimer() {
   if (timer) {
     clearTimeout(timer);
@@ -63,9 +66,10 @@ function handleLoadedMetadata(event: Event) {
   // MediaRecorder 录制的 webm 缺少时长信息，表现为 0:00，seek 到极大值可促使浏览器算出真实时长
   if (Number.isNaN(audio.duration) || audio.duration === Number.POSITIVE_INFINITY) {
     try {
+      fixingDuration = true;
       audio.currentTime = 1e7;
     } catch {
-      // 部分浏览器不支持该方式，忽略即可
+      fixingDuration = false;
     }
   }
 }
@@ -73,7 +77,17 @@ function handleLoadedMetadata(event: Event) {
 /** 时长被浏览器算出后回到开头 */
 function handleDurationChange(event: Event) {
   const audio = event.target as HTMLAudioElement;
-  if (Number.isFinite(audio.duration) && audio.currentTime > 1e6) {
+  if (fixingDuration && Number.isFinite(audio.duration)) {
+    fixingDuration = false;
+    audio.currentTime = 0;
+  }
+}
+
+/** 推算时长的 seek 完成：若浏览器仍算不出时长也回到开头，避免显示超长进度 */
+function handleSeeked(event: Event) {
+  const audio = event.target as HTMLAudioElement;
+  if (fixingDuration && audio.currentTime > 1e6) {
+    fixingDuration = false;
     audio.currentTime = 0;
   }
 }
@@ -90,6 +104,7 @@ function handleDurationChange(event: Event) {
     @error="handleError"
     @loadedmetadata="handleLoadedMetadata"
     @durationchange="handleDurationChange"
+    @seeked="handleSeeked"
   ></audio>
   <span v-else>-</span>
 </template>
