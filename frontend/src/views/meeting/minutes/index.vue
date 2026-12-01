@@ -334,16 +334,40 @@ onMounted(() => {
   <div class="min-h-500px flex-col-stretch gap-16px overflow-hidden lt-sm:overflow-auto">
     <div class="flex-y-center flex-wrap justify-between gap-12px">
       <div class="flex-y-center flex-wrap gap-12px">
-        <NInput v-model:value="searchParams.keyword" placeholder="搜索标题 / 总结 / 发言人" clearable :style="{ width: '220px' }"
-          @update:value="getMinuteDataByPage(1)" />
-        <NSelect v-if="canFilterRobot" v-model:value="searchParams.robot_id" :options="robotOptions" placeholder="全部机器人"
-          clearable :style="{ width: '160px' }" @update:value="getMinuteDataByPage(1)" />
-        <NSelect v-model:value="searchParams.time_range" :options="TIME_RANGE_OPTIONS" :style="{ width: '140px' }"
-          @update:value="getMinuteDataByPage(1)" />
-        <NSelect v-model:value="searchParams.sort" :options="SORT_OPTIONS" :style="{ width: '130px' }"
-          @update:value="getMinuteDataByPage(1)" />
-        <NButton v-if="hasAuth('meeting:minutes:delete')" :type="trashMode ? 'primary' : 'default'" ghost
-          @click="handleToggleTrash">
+        <NInput
+          v-model:value="searchParams.keyword"
+          placeholder="搜索标题 / 总结 / 发言人"
+          clearable
+          :style="{ width: '220px' }"
+          @update:value="getMinuteDataByPage(1)"
+        />
+        <NSelect
+          v-if="canFilterRobot"
+          v-model:value="searchParams.robot_id"
+          :options="robotOptions"
+          placeholder="全部机器人"
+          clearable
+          :style="{ width: '160px' }"
+          @update:value="getMinuteDataByPage(1)"
+        />
+        <NSelect
+          v-model:value="searchParams.time_range"
+          :options="TIME_RANGE_OPTIONS"
+          :style="{ width: '140px' }"
+          @update:value="getMinuteDataByPage(1)"
+        />
+        <NSelect
+          v-model:value="searchParams.sort"
+          :options="SORT_OPTIONS"
+          :style="{ width: '130px' }"
+          @update:value="getMinuteDataByPage(1)"
+        />
+        <NButton
+          v-if="hasAuth('meeting:minutes:delete')"
+          :type="trashMode ? 'primary' : 'default'"
+          ghost
+          @click="handleToggleTrash"
+        >
           {{ trashMode ? '返回列表' : '回收站' }}
         </NButton>
         <NPopconfirm v-if="trashMode && hasAuth('meeting:minutes:delete')" @positive-click="handleClearTrash">
@@ -353,20 +377,40 @@ onMounted(() => {
           确认彻底删除回收站中的全部会议纪要？该操作不可恢复。
         </NPopconfirm>
       </div>
-      <TableHeaderOperation v-model:columns="minuteColumnChecks" :show-add="false" :show-delete="false"
-        :loading="minuteLoading" @refresh="getMinuteData" />
+      <TableHeaderOperation
+        v-model:columns="minuteColumnChecks"
+        :show-add="false"
+        :show-delete="false"
+        :loading="minuteLoading"
+        @refresh="getMinuteData"
+      />
     </div>
 
     <NCard :bordered="false" size="small" class="card-wrapper sm:flex-1-hidden">
-      <NDataTable :columns="minuteColumns" :data="minuteData" size="small" :flex-height="!appStore.isMobile"
-        :scroll-x="1460" :loading="minuteLoading" remote :row-key="row => row.id" :pagination="minuteMobilePagination"
-        class="sm:h-full" />
+      <NDataTable
+        :columns="minuteColumns"
+        :data="minuteData"
+        size="small"
+        :flex-height="!appStore.isMobile"
+        :scroll-x="1460"
+        :loading="minuteLoading"
+        remote
+        :row-key="row => row.id"
+        :pagination="minuteMobilePagination"
+        class="sm:h-full"
+      />
     </NCard>
 
-    <NModal v-model:show="detailVisible" preset="card" :title="detail?.title || '会议纪要详情'" :bordered="false"
-      style="width: 960px" class="max-w-94vw">
+    <NModal
+      v-model:show="detailVisible"
+      preset="card"
+      :title="detail?.title || '会议纪要详情'"
+      :bordered="false"
+      style="width: 960px"
+      class="max-w-94vw"
+    >
       <NSpin :show="detailLoading">
-        <div v-if="detail" class="max-h-72vh flex-col gap-16px overflow-y-auto pr-4px">
+        <div v-if="detail" class="meeting-detail-scroll max-h-72vh flex-col gap-16px overflow-y-auto pr-4px">
           <div class="grid grid-cols-1 gap-12px sm:grid-cols-2">
             <div>
               <div class="text-12px text-gray-400">会议编号</div>
@@ -412,8 +456,10 @@ onMounted(() => {
                 <div v-if="block.type === 'heading'" class="text-14px text-gray-800 font-medium dark:text-gray-100">
                   {{ block.text }}
                 </div>
-                <div v-else-if="block.type === 'bullet'"
-                  class="flex items-start gap-8px text-13px text-gray-600 leading-7 dark:text-gray-300">
+                <div
+                  v-else-if="block.type === 'bullet'"
+                  class="flex items-start gap-8px text-13px text-gray-600 leading-7 dark:text-gray-300"
+                >
                   <span class="mt-12px h-5px w-5px flex-shrink-0 rounded-full bg-primary" />
                   <span class="whitespace-pre-wrap">{{ block.text }}</span>
                 </div>
@@ -430,7 +476,8 @@ onMounted(() => {
               <span class="text-15px font-medium">机器人总结</span>
             </div>
             <div
-              class="flex-col gap-8px border-t border-#e4ebf5 border-t-solid pt-12px text-13px text-gray-600 leading-7 dark:border-#2a2f3d dark:text-gray-300">
+              class="flex-col gap-8px border-t border-#e4ebf5 border-t-solid pt-12px text-13px text-gray-600 leading-7 dark:border-#2a2f3d dark:text-gray-300"
+            >
               <div v-for="(item, index) in detail.conclusions" :key="index" class="whitespace-pre-wrap">
                 {{ item }}
               </div>
@@ -450,9 +497,14 @@ onMounted(() => {
 
           <div class="flex-col gap-8px">
             <div class="text-14px font-medium">逐字稿</div>
-            <div class="max-h-420px overflow-auto border border-gray-200 rounded-8px p-12px dark:border-gray-700">
-              <div v-for="segment in detail.segments" :key="segment.id"
-                class="flex-col gap-4px border-b border-gray-100 py-10px last:border-b-0 dark:border-gray-800">
+            <div
+              class="meeting-detail-scroll max-h-420px overflow-auto border border-gray-200 rounded-8px p-12px dark:border-gray-700"
+            >
+              <div
+                v-for="segment in detail.segments"
+                :key="segment.id"
+                class="flex-col gap-4px border-b border-gray-100 py-10px last:border-b-0 dark:border-gray-800"
+              >
                 <div class="flex-y-center justify-between gap-8px">
                   <div class="flex-y-center flex-wrap gap-8px">
                     <span class="text-12px text-gray-400">{{ formatSegmentTime(segment) }}</span>
@@ -462,8 +514,14 @@ onMounted(() => {
                   </div>
                   <div v-if="hasAuth('meeting:minutes:edit')" class="flex-y-center gap-6px">
                     <span class="text-12px text-gray-400">改派发言人</span>
-                    <NSelect :value="segment.speaker_id" :options="speakerOptions" size="tiny" placeholder="改派"
-                      :style="{ width: '120px' }" @update:value="value => handleReassign(segment, value as number)" />
+                    <NSelect
+                      :value="segment.speaker_id"
+                      :options="speakerOptions"
+                      size="tiny"
+                      placeholder="改派"
+                      :style="{ width: '120px' }"
+                      @update:value="value => handleReassign(segment, value as number)"
+                    />
                   </div>
                 </div>
                 <div class="text-14px leading-6">{{ segment.text }}</div>
@@ -478,4 +536,9 @@ onMounted(() => {
   </div>
 </template>
 
-<style scoped></style>
+<style lang="scss" scoped>
+/* 与页面外层（#__SCROLL_EL_ID__）保持一致，避免 macOS 原生滚动条显示为深色块 */
+.meeting-detail-scroll {
+  @include scrollbar();
+}
+</style>
