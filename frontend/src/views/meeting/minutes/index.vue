@@ -125,7 +125,7 @@ const {
     },
     {
       key: 'speaker_count',
-      title: '发言人',
+      title: '发言人数',
       align: 'center',
       width: 90
     },
