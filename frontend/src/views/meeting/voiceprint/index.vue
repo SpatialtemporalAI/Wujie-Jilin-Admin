@@ -49,6 +49,9 @@ const robotOptions = computed(() =>
 
 const selectedRobot = computed(() => robots.value.find(item => item.id === selectedRobotId.value) || null);
 
+/** 已注册发言人名单（兼容旧版后端未返回该字段的情况） */
+const registeredNames = computed(() => overview.value.registered_names || []);
+
 /** ==================== 声纹注册状态 ==================== */
 
 /** 朗读参考文本（三段可选），录音时朗读，供 agent 做 ASR 校准 */
@@ -656,14 +659,8 @@ onBeforeUnmount(() => {
                 <span class="text-13px text-gray-500">已注册发言人</span>
                 <span class="text-16px text-primary font-medium">{{ overview.registered_count }}</span>
               </div>
-              <div v-if="overview.registered_names.length" class="flex flex-wrap gap-8px">
-                <NTag
-                  v-for="name in overview.registered_names"
-                  :key="name"
-                  type="success"
-                  size="small"
-                  :bordered="false"
-                >
+              <div v-if="registeredNames.length" class="flex flex-wrap gap-8px">
+                <NTag v-for="name in registeredNames" :key="name" type="success" size="small" :bordered="false">
                   {{ name }}
                 </NTag>
               </div>
