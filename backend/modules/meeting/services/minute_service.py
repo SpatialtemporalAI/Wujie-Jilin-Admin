@@ -271,7 +271,7 @@ class MinuteService:
             if detail.overview:
                 lines += ["", "【会议总结】", detail.overview]
             if conclusions:
-                lines += ["", "【机器人总结】", *[f"- {item}" for item in conclusions]]
+                lines += ["", "【机器人总结】", *conclusions]
             lines += ["", "【参会发言人】", speakers, "", "【逐字稿】"]
             lines += [f"[{timecode}] {name}：{text}" for timecode, name, text in segments] or ["无"]
             content = "\n".join(lines)
@@ -291,7 +291,9 @@ class MinuteService:
             if detail.overview:
                 lines += ["", "## 会议总结", "", detail.overview]
             if conclusions:
-                lines += ["", "## 机器人总结", "", *[f"- {item}" for item in conclusions]]
+                lines += ["", "## 机器人总结", ""]
+                for item in conclusions:
+                    lines += [item, ""]
             lines += ["", "## 参会发言人", "", speakers, "", "## 逐字稿", ""]
             if segments:
                 for timecode, name, text in segments:
