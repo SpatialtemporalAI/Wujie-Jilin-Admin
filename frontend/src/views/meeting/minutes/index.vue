@@ -244,26 +244,6 @@ const detailVisible = ref(false);
 const detailLoading = ref(false);
 const detail = ref<Api.Meeting.MinuteDetail | null>(null);
 
-type OverviewBlock = { type: 'text' | 'bullet' | 'heading'; text: string };
-
-/** 把 agent 上报的总结按行拆成段落/标题/要点，便于阅读 */
-const overviewBlocks = computed<OverviewBlock[]>(() => {
-  const raw = detail.value?.overview ?? '';
-  return raw
-    .split(/\r?\n/)
-    .map(line => line.trim())
-    .filter(Boolean)
-    .map((line): OverviewBlock => {
-      if (/^#{1,6}\s+/.test(line)) {
-        return { type: 'heading', text: line.replace(/^#{1,6}\s+/, '') };
-      }
-      if (/^([-*•]|\d+[.、])\s*/.test(line)) {
-        return { type: 'bullet', text: line.replace(/^([-*•]|\d+[.、])\s*/, '') };
-      }
-      return { type: 'text', text: line };
-    });
-});
-
 async function loadDetail(minuteId: number) {
   detailLoading.value = true;
   try {
@@ -291,7 +271,7 @@ onMounted(() => {
       <div class="flex-y-center flex-wrap gap-12px">
         <NInput
           v-model:value="searchParams.keyword"
-          placeholder="搜索标题 / 总结"
+          placeholder="搜索会议标题"
           clearable
           :style="{ width: '220px' }"
           @update:value="getMinuteDataByPage(1)"
@@ -387,33 +367,6 @@ onMounted(() => {
           <div v-if="detail.audio_url" class="flex-col gap-8px">
             <div class="text-14px font-medium">会议录音</div>
             <MeetingAudio :src="detail.audio_url" :compact="false" />
-          </div>
-
-          <div v-if="detail.overview" class="rounded-10px bg-#f6f9ff p-18px dark:bg-#1b2030">
-            <div class="mb-12px flex-y-center gap-8px">
-              <SvgIcon icon="mdi:file-document-outline" class="text-16px text-primary" />
-              <span class="text-15px font-medium">会议总结</span>
-              <span v-if="detail.summary_generated_at" class="ml-auto text-12px text-gray-400">
-                {{ detail.summary_generated_at }}
-              </span>
-            </div>
-            <div class="flex-col gap-10px border-t border-#e4ebf5 border-t-solid pt-12px dark:border-#2a2f3d">
-              <template v-for="(block, index) in overviewBlocks" :key="index">
-                <div v-if="block.type === 'heading'" class="text-14px text-gray-800 font-medium dark:text-gray-100">
-                  {{ block.text }}
-                </div>
-                <div
-                  v-else-if="block.type === 'bullet'"
-                  class="flex items-start gap-8px text-13px text-gray-600 leading-7 dark:text-gray-300"
-                >
-                  <span class="mt-12px h-5px w-5px flex-shrink-0 rounded-full bg-primary" />
-                  <span class="whitespace-pre-wrap">{{ block.text }}</span>
-                </div>
-                <div v-else class="whitespace-pre-wrap text-13px text-gray-600 leading-7 dark:text-gray-300">
-                  {{ block.text }}
-                </div>
-              </template>
-            </div>
           </div>
 
           <div v-if="detail.conclusions?.length" class="rounded-10px bg-#f6f9ff p-18px dark:bg-#1b2030">

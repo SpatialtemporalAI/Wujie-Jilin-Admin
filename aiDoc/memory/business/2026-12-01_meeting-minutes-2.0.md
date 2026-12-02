@@ -5,6 +5,7 @@
 将 3.0（dev3.0）「会议管理 - 会议纪要」功能移植到 2.0（main 分支）。
 2.0 的列表表格、详情抽屉、导出文件中**不展示**「发言人数」与「逐字稿」；底层两张表与 agent 上报协议保留，仅隐藏展示。
 菜单只移植会议纪要，不移植声纹注册与蓝牙设备连接。
+后续追加：2.0 详情、导出也不再展示「会议总结」（`overview`），只保留「机器人总结」（`conclusions`）；`overview` 仍随 agent 上报落库，仅隐藏展示。
 
 ## 状态
 
@@ -31,8 +32,15 @@
 
 - 2.0 不提供 `PUT /minutes/segments/{id}/speaker`（改派发言人）。
 - `MinuteListItem`/`MinuteDetail`/导出内容不含 `speaker_count`、`segment_count`、`speakers`、`segments`；`speakers`/`segments` 仍随 agent 上报落库，便于后续恢复展示。
-- 关键词搜索不再匹配发言人姓名，仅匹配标题与总结。
+- 关键词搜索不再匹配发言人姓名，仅匹配标题。
 - 会议纪要菜单权限：`meeting:minutes:list/detail/delete/export`（无 edit）。
+
+## 部署约束
+
+- `main` 对应 2.0，`dev3.0` 对应 3.0。
+- `deploy/deploy.sh` 从当前分支自动识别版本，不再硬编码 `main`；分支不受支持时直接终止。
+- 部署前校验 `backend/database` 子模块所属分支（2.0 → `feat/meeting-minutes-2.0`，3.0 → `main`），不匹配则终止，避免跨版本拉取与迁移混用。
+- 为彻底避免共用数据问题，2.0 与 3.0 应各自使用独立数据库（`.env.prod` 的 `DATABASE__DATABASE`）；部署日志会打印目标库名便于确认。
 
 ## 相关文件
 

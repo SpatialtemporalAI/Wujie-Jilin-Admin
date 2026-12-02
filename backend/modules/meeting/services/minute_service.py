@@ -8,7 +8,7 @@ import logging
 import uuid
 from datetime import timedelta
 
-from sqlalchemy import and_, delete, or_, select
+from sqlalchemy import and_, delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.common.base import parse_optional_int_value
@@ -48,12 +48,7 @@ class MinuteService:
 
         if query_params.keyword:
             keyword = query_params.keyword
-            conditions.append(
-                or_(
-                    MeetingMinute.title.contains(keyword),
-                    MeetingMinute.overview.contains(keyword),
-                )
-            )
+            conditions.append(MeetingMinute.title.contains(keyword))
 
         time_range = (query_params.time_range or "all").strip()
         if time_range and time_range != "all":
@@ -179,8 +174,6 @@ class MinuteService:
                 f"会议开始时间：{started_at}",
                 f"会议时长：{duration}",
             ]
-            if detail.overview:
-                lines += ["", "【会议总结】", detail.overview]
             if conclusions:
                 lines += ["", "【机器人总结】", *conclusions]
             content = "\n".join(lines)
@@ -195,8 +188,6 @@ class MinuteService:
                 f"- 会议开始时间：{started_at}",
                 f"- 会议时长：{duration}",
             ]
-            if detail.overview:
-                lines += ["", "## 会议总结", "", detail.overview]
             if conclusions:
                 lines += ["", "## 机器人总结", ""]
                 for item in conclusions:

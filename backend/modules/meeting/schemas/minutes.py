@@ -11,7 +11,7 @@ from app.models.common.base import BaseEntity, BaseRespEntity
 class MinuteQueryParams(BaseEntity):
     """会议纪要列表查询参数"""
 
-    keyword: str | None = Field(None, description="搜索会议标题/总结")
+    keyword: str | None = Field(None, description="搜索会议标题")
     robot_id: str | None = Field(None, description="机器人ID")
     time_range: str | None = Field(None, description="时间范围：all/today/7/30")
     sort: str | None = Field(None, description="排序：desc-由近到远，asc-由远到近")

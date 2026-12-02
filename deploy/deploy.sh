@@ -41,8 +41,10 @@ ERROR_LOG="${LOG_DIR}/error.log"
 # 应用环境配置（Python 应用读取）
 ENV_FILE="${BACKEND_DIR}/.env.prod"
 
-# Git
-GIT_BRANCH="main"
+# Git：部署分支与版本严格绑定，禁止跨版本拉取
+#   main   -> 2.0（database 子模块必须属于 feat/meeting-minutes-2.0 分支）
+#   dev3.0 -> 3.0（database 子模块必须属于 main 分支）
+DEPLOY_BRANCH=""
 
 # 健康检查
 HEALTH_CHECK_URL="http://127.0.0.1:${GUNICORN_PORT}/openapi.json"
@@ -57,6 +59,76 @@ NC='\033[0m'
 info()  { echo -e "${GREEN}[INFO]${NC}  $*"; }
 warn()  { echo -e "${YELLOW}[WARN]${NC}  $*"; }
 error() { echo -e "${RED}[ERROR]${NC} $*" >&2; }
+
+# ---- 分支/版本绑定 ----
+
+# 主仓库分支 -> 版本号（空表示不受支持）
+branch_version() {
+    case "$1" in
+        main)   echo "2.0" ;;
+        dev3.0) echo "3.0" ;;
+        *)      echo "" ;;
+    esac
+}
+
+# 主仓库分支 -> database 子模块应所属的分支
+database_branch() {
+    case "$1" in
+        main)   echo "feat/meeting-minutes-2.0" ;;
+        dev3.0) echo "main" ;;
+        *)      echo "" ;;
+    esac
+}
+
+resolve_deploy_branch() {
+    local branch version
+    branch="$(git -C "${PROJECT_DIR}" rev-parse --abbrev-ref HEAD)"
+    version="$(branch_version "${branch}")"
+
+    if [[ -z "${version}" ]]; then
+        error "当前分支 ${branch} 未绑定版本，拒绝部署"
+        error "2.0 请切换到 main 分支；3.0 请切换到 dev3.0 分支"
+        exit 1
+    fi
+
+    DEPLOY_BRANCH="${branch}"
+    info "部署分支: ${branch}（版本 ${version}）"
+}
+
+# 校验 database 子模块版本，防止 2.0/3.0 迁移混用
+check_database_branch() {
+    local branch="$1"
+    local db_branch db_head
+    db_branch="$(database_branch "${branch}")"
+    db_head="$(git -C "${DATABASE_DIR}" rev-parse --short HEAD)"
+
+    info "校验 database 子模块: ${db_head}（应属于 ${db_branch} 分支）"
+
+    if ! git -C "${DATABASE_DIR}" fetch --quiet origin "${db_branch}"; then
+        error "无法从 database 子模块获取分支 ${db_branch}，拒绝部署"
+        exit 1
+    fi
+
+    if ! git -C "${DATABASE_DIR}" merge-base --is-ancestor HEAD "origin/${db_branch}"; then
+        error "database 子模块 ${db_head} 不属于 ${db_branch} 分支"
+        error "主仓库分支 ${branch} 与 database 子模块版本不匹配，已终止部署"
+        exit 1
+    fi
+
+    info "database 子模块校验通过"
+}
+
+# 打印部署目标数据库，便于确认 2.0/3.0 未指向同一个库
+show_target_database() {
+    local db_name=""
+
+    if [[ -f "${ENV_FILE}" ]]; then
+        db_name=$(grep -iE '^[[:space:]]*DATABASE__DATABASE[[:space:]]*=' "${ENV_FILE}" | tail -1 \
+            | sed -E 's/^[^=]*=//; s/^[[:space:]]*//; s/[[:space:]]*$//; s/^"//; s/"$//')
+    fi
+
+    info "目标数据库: ${db_name:-未配置（${ENV_FILE}）}"
+}
 
 # ---- 前置检查 ----
 check_root() {
@@ -131,7 +203,9 @@ cmd_setup() {
     # 初始化 submodule（backend/database 迁移、backend/grpc）
     info "初始化 submodule"
     cd "${PROJECT_DIR}"
+    resolve_deploy_branch
     git submodule update --init --recursive
+    check_database_branch "${DEPLOY_BRANCH}"
 
     # 安装 Python 依赖
     info "安装 Python 依赖"
@@ -218,15 +292,20 @@ cmd_deploy() {
 
     cd "${PROJECT_DIR}"
 
+    # 严格绑定分支与版本（main=2.0、dev3.0=3.0），避免跨版本部署
+    resolve_deploy_branch
+    show_target_database
+
     # 记录当前 commit
     local before_commit
     before_commit=$(git rev-parse --short HEAD)
     info "当前版本: ${before_commit}"
 
     # 拉取最新代码（主仓库 + submodule：backend/database、backend/grpc）
-    info "拉取最新代码 (分支: ${GIT_BRANCH})"
-    git pull origin "${GIT_BRANCH}"
+    info "拉取最新代码 (分支: ${DEPLOY_BRANCH})"
+    git pull origin "${DEPLOY_BRANCH}"
     git submodule update --init --recursive
+    check_database_branch "${DEPLOY_BRANCH}"
 
     local after_commit
     after_commit=$(git rev-parse --short HEAD)
@@ -311,8 +390,12 @@ cmd_status() {
     echo ""
     echo "========== 版本信息 =========="
     cd "${PROJECT_DIR}"
-    echo "分支: $(git branch --show-current)"
+    local _branch _version
+    _branch="$(git branch --show-current)"
+    _version="$(branch_version "${_branch}")"
+    echo "分支: ${_branch}（版本: ${_version:-未绑定}）"
     echo "版本: $(git rev-parse --short HEAD) ($(git log -1 --format='%ci' HEAD))"
+    echo "database 子模块: $(git -C "${DATABASE_DIR}" rev-parse --short HEAD)"
 }
 
 # ---- 入口 ----
