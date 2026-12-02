@@ -12,9 +12,11 @@ import { getRouteName, getRoutePath } from '@/router/elegant/transform';
 import { useAuthStore } from '../auth';
 import { useTabStore } from '../tab';
 import {
+  filterAuthRoutesByComponents,
   filterAuthRoutesByRoles,
   getBreadcrumbsByRoute,
   getCacheRouteNames,
+  getFirstMenuRouteKey,
   getGlobalMenusByAuthRoutes,
   getSelectedMenuKeyPathByKey,
   isRouteExistByRouteName,
@@ -207,9 +209,14 @@ export const useRouteStore = defineStore(SetupStoreId.Route, () => {
 
       handleConstantAndAuthRoutes();
 
-      setRouteHome(home);
+      // 后端 home 可能指向当前构建未移植的页面（如共库时的 meeting_voiceprint），
+      // 不在路由表中时退回到第一个可访问菜单，避免登录后落到 404
+      const fallbackHome = getFirstMenuRouteKey(menus.value) as LastLevelRouteKey | null;
+      const homeKey = getRoutePath(home) ? home : fallbackHome || home;
 
-      handleUpdateRootRouteRedirect(home);
+      setRouteHome(homeKey);
+
+      handleUpdateRootRouteRedirect(homeKey);
 
       authStore.setButtons(buttons || []);
 
@@ -226,13 +233,17 @@ export const useRouteStore = defineStore(SetupStoreId.Route, () => {
 
     const sortRoutes = sortRoutesByOrder(allRoutes);
 
-    const vueRoutes = getAuthVueRoutes(sortRoutes);
+    // 后端菜单可能包含当前构建未移植的页面（如 2.0 共用 3.0 库时的声纹/蓝牙），
+    // 先按组件是否存在过滤，保证菜单与已注册路由一致
+    const validRoutes = filterAuthRoutesByComponents(sortRoutes);
+
+    const vueRoutes = getAuthVueRoutes(validRoutes);
 
     resetVueRoutes();
 
     addRoutesToVueRouter(vueRoutes);
 
-    getGlobalMenus(sortRoutes);
+    getGlobalMenus(validRoutes);
 
     getCacheRoutes(vueRoutes);
   }

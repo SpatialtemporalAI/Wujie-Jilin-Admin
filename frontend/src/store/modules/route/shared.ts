@@ -1,6 +1,7 @@
 import type { RouteLocationNormalizedLoaded, RouteRecordRaw, _RouteRecordBase } from 'vue-router';
 import type { ElegantConstRoute, LastLevelRouteKey, RouteKey, RouteMap } from '@elegant-router/types';
 import { useSvgIcon } from '@/hooks/common/icon';
+import { layouts, views } from '@/router/elegant/imports';
 import { $t } from '@/locales';
 
 /**
@@ -66,6 +67,109 @@ export function sortRoutesByOrder(routes: ElegantConstRoute[]) {
   routes.forEach(sortRouteByOrder);
 
   return routes;
+}
+
+const LAYOUT_PREFIX = 'layout.';
+const VIEW_PREFIX = 'view.';
+
+/**
+ * Whether the route component can be resolved in this build
+ *
+ * @param component Route component, e.g. `layout.base$view.home`、`view.home`
+ */
+function isRouteComponentResolvable(component?: string | null) {
+  if (!component) {
+    return true;
+  }
+
+  const viewMap = views as Record<string, unknown>;
+  const layoutMap = layouts as Record<string, unknown>;
+
+  if (component.startsWith(VIEW_PREFIX)) {
+    return Boolean(viewMap[component.slice(VIEW_PREFIX.length)]);
+  }
+
+  if (component.startsWith(LAYOUT_PREFIX)) {
+    const rest = component.slice(LAYOUT_PREFIX.length);
+    const [layoutName, viewPart] = rest.split('$');
+
+    if (!layoutMap[layoutName]) {
+      return false;
+    }
+
+    if (viewPart) {
+      if (!viewPart.startsWith(VIEW_PREFIX)) {
+        return false;
+      }
+      return Boolean(viewMap[viewPart.slice(VIEW_PREFIX.length)]);
+    }
+  }
+
+  return true;
+}
+
+/**
+ * Filter auth routes by whether their components exist in the current build
+ *
+ * 后端菜单来自数据库，2.0 与 3.0 共用库时会返回 2.0 未移植的页面（如声纹、蓝牙）。
+ * 这类路由无法注册到 vue-router，但菜单仍然会渲染成不可点击的原始 i18n key，
+ * 因此这里按“组件能否解析”统一过滤，并修正目录上指向被过滤页面的 redirect。
+ *
+ * @param routes Auth routes
+ */
+export function filterAuthRoutesByComponents(routes: ElegantConstRoute[]): ElegantConstRoute[] {
+  const keptRoutes = routes.flatMap(filterAuthRouteByComponent);
+
+  const pathSet = new Set<string>();
+
+  collectRoutePaths(keptRoutes, pathSet);
+  fixRouteRedirects(keptRoutes, pathSet);
+
+  return keptRoutes;
+}
+
+function filterAuthRouteByComponent(route: ElegantConstRoute): ElegantConstRoute[] {
+  if (!isRouteComponentResolvable(route.component)) {
+    return [];
+  }
+
+  if (route.children?.length) {
+    const children = route.children.flatMap(filterAuthRouteByComponent);
+
+    if (!children.length) {
+      return [];
+    }
+
+    return [{ ...route, children }];
+  }
+
+  return [{ ...route }];
+}
+
+function collectRoutePaths(routes: ElegantConstRoute[], paths: Set<string>) {
+  routes.forEach(route => {
+    if (route.path) {
+      paths.add(route.path);
+    }
+
+    if (route.children?.length) {
+      collectRoutePaths(route.children, paths);
+    }
+  });
+}
+
+function fixRouteRedirects(routes: ElegantConstRoute[], paths: Set<string>) {
+  routes.forEach(route => {
+    if (!route.children?.length) {
+      return;
+    }
+
+    fixRouteRedirects(route.children, paths);
+
+    if (typeof route.redirect === 'string' && route.redirect.startsWith('/') && !paths.has(route.redirect)) {
+      route.redirect = route.children[0].path;
+    }
+  });
 }
 
 /**

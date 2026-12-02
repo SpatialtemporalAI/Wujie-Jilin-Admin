@@ -22,6 +22,16 @@ from modules.admin.schemas.sys.route import (
 
 logger = logging.getLogger(__name__)
 
+# 2.0 未移植 3.0 的「声纹注册」「蓝牙设备连接」页面。
+# 2.0 与 3.0 共用生产库时，sys_menu 中会残留这两条菜单，前端无法解析其组件，
+# 侧边栏会显示成不可点击的原始 i18n key（route.meeting_voiceprint 等）。
+# 这里在返回路由时统一剔除，避免依赖数据迁移是否已在目标库执行。
+_UNSUPPORTED_ROUTE_NAMES = frozenset({"meeting_voiceprint", "meeting_bluetooth"})
+_UNSUPPORTED_VIEW_COMPONENTS = frozenset(
+    {"view.meeting_voiceprint", "view.meeting_bluetooth"}
+)
+_UNSUPPORTED_ROUTE_PATHS = ("/meeting/voiceprint", "/meeting/bluetooth")
+
 
 class RouteService:
     """路由管理服务类"""
@@ -105,6 +115,67 @@ class RouteService:
         )
 
     @staticmethod
+    def _prune_routes(
+        routes: List[MenuRouteResponse],
+    ) -> List[MenuRouteResponse]:
+        """剔除 2.0 未移植的声纹/蓝牙菜单（含整棵子树）。"""
+        kept: List[MenuRouteResponse] = []
+        for route in routes:
+            if (
+                route.name in _UNSUPPORTED_ROUTE_NAMES
+                or route.component in _UNSUPPORTED_VIEW_COMPONENTS
+                or route.path.startswith(_UNSUPPORTED_ROUTE_PATHS)
+            ):
+                continue
+            if route.children:
+                children = RouteService._prune_routes(route.children)
+                if not children:
+                    # 子项全部被剔除的目录没有可访问页面，一并移除
+                    continue
+                route.children = children
+            kept.append(route)
+        return kept
+
+    @staticmethod
+    def _collect_route_paths(
+        routes: List[MenuRouteResponse], paths: Optional[set] = None
+    ) -> set:
+        """收集路由树中所有 path，用于校验 redirect 是否仍指向有效页面。"""
+        if paths is None:
+            paths = set()
+        for route in routes:
+            if route.path:
+                paths.add(route.path)
+            if route.children:
+                RouteService._collect_route_paths(route.children, paths)
+        return paths
+
+    @staticmethod
+    def _fix_redirects(
+        routes: List[MenuRouteResponse], paths: set
+    ) -> None:
+        """目录 redirect 指向已被剔除的页面时，改指向第一个有效子页面。"""
+        for route in routes:
+            if not route.children:
+                continue
+            RouteService._fix_redirects(route.children, paths)
+            if (
+                route.redirect
+                and route.redirect.startswith("/")
+                and route.redirect not in paths
+            ):
+                route.redirect = route.children[0].path or None
+
+    @staticmethod
+    def _finalize_routes(
+        routes: List[MenuRouteResponse],
+    ) -> List[MenuRouteResponse]:
+        """统一收尾：剔除不支持的路由，并修正失效的 redirect。"""
+        routes = RouteService._prune_routes(routes)
+        RouteService._fix_redirects(routes, RouteService._collect_route_paths(routes))
+        return routes
+
+    @staticmethod
     def _find_first_leaf_route_name(
         routes: List[MenuRouteResponse],
     ) -> Optional[str]:
@@ -170,6 +241,7 @@ class RouteService:
                 m.permission for m in btn_result.scalars().all() if m.permission
             ]
             routes = [RouteService._menu_to_route(menu) for menu in menus]
+            routes = RouteService._finalize_routes(routes)
             home = RouteService._find_first_leaf_route_name(routes) or "home"
             return UserRouteResponse(routes=routes, home=home, buttons=buttons)
         else:
@@ -263,6 +335,7 @@ class RouteService:
             routes = [
                 RouteService._menu_to_route(m, children_map) for m in root_menus
             ]
+            routes = RouteService._finalize_routes(routes)
             home = RouteService._find_first_leaf_route_name(routes) or "home"
             return UserRouteResponse(routes=routes, home=home, buttons=buttons)
 
