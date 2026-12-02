@@ -67,7 +67,11 @@ class MinuteService:
         sort = (query_params.sort or "desc").strip().lower()
         order = MeetingMinute.started_at.asc() if sort == "asc" else MeetingMinute.started_at.desc()
 
-        return select(MeetingMinute).where(and_(*conditions)).order_by(order)
+        query = select(MeetingMinute).where(and_(*conditions)).order_by(order)
+        if trash:
+            # 全局软删除插件默认过滤 deleted_at IS NOT NULL，回收站必须显式放行
+            query = query.execution_options(include_deleted=True)
+        return query
 
     @staticmethod
     async def fill_robot_info(db: AsyncSession, records: list) -> None:
@@ -92,7 +96,11 @@ class MinuteService:
         conditions = [MeetingMinute.id == minute_id]
         if not include_deleted:
             conditions.append(MeetingMinute.deleted_at.is_(None))
-        result = await db.execute(select(MeetingMinute).where(and_(*conditions)))
+        query = select(MeetingMinute).where(and_(*conditions))
+        if include_deleted:
+            # 全局软删除插件默认过滤已删除记录，恢复/彻底删除需要显式放行
+            query = query.execution_options(include_deleted=True)
+        result = await db.execute(query)
         minute = result.scalar_one_or_none()
         if not minute:
             raise NotFoundError(msg=f"会议纪要 {minute_id} 不存在")
@@ -136,7 +144,9 @@ class MinuteService:
     async def clear_trash(db: AsyncSession) -> int:
         """清空回收站"""
         result = await db.execute(
-            select(MeetingMinute.id).where(MeetingMinute.deleted_at.is_not(None))
+            select(MeetingMinute.id)
+            .where(MeetingMinute.deleted_at.is_not(None))
+            .execution_options(include_deleted=True)
         )
         minute_ids = [row[0] for row in result.all()]
         if not minute_ids:
@@ -211,7 +221,9 @@ class MinuteService:
         meeting_no = (payload.meeting_no or "").strip() or MinuteService._build_meeting_no(payload)
 
         existing_result = await db.execute(
-            select(MeetingMinute).where(MeetingMinute.meeting_no == meeting_no)
+            select(MeetingMinute)
+            .where(MeetingMinute.meeting_no == meeting_no)
+            .execution_options(include_deleted=True)
         )
         minute = existing_result.scalar_one_or_none()
         created = minute is None

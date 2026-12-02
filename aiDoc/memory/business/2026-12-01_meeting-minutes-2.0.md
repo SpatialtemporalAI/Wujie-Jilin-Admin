@@ -34,6 +34,7 @@
 - `MinuteListItem`/`MinuteDetail`/导出内容不含 `speaker_count`、`segment_count`、`speakers`、`segments`；`speakers`/`segments` 仍随 agent 上报落库，便于后续恢复展示。
 - 关键词搜索不再匹配发言人姓名，仅匹配标题。
 - 会议纪要菜单权限：`meeting:minutes:list/detail/delete/export`（无 edit）。
+- 回收站相关查询必须显式加 `.execution_options(include_deleted=True)`：`database/plugins/setup_database.py` 的全局软删除事件会给所有 SELECT 追加 `deleted_at IS NULL`，不显式放行会导致「回收站永远为空、恢复/彻底删除查不到记录」。涉及 `build_query(trash=True)`、`get_minute(include_deleted=True)`、`clear_trash`、`report` 的按 `meeting_no` 查重。
 
 ## 部署约束
 
