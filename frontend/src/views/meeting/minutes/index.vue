@@ -114,10 +114,11 @@ const {
       render: row => formatDuration(row.duration_seconds)
     },
     {
-      key: 'created_at',
-      title: '上报时间',
+      key: 'summary_generated_at',
+      title: '会议结束时间',
       align: 'center',
-      width: 170
+      width: 170,
+      render: row => row.summary_generated_at || '-'
     },
     {
       key: 'operate',
