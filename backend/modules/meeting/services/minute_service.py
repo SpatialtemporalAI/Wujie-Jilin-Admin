@@ -176,6 +176,7 @@ class MinuteService:
             detail.started_at + timedelta(seconds=int(detail.duration_seconds or 0))
         )
         meeting_time = f"{started_at} ~ {end_at}" if started_at else "-"
+        duration = MinuteService._format_duration(detail.duration_seconds)
 
         conclusions = [str(item) for item in (detail.conclusions or [])]
 
@@ -185,6 +186,7 @@ class MinuteService:
                 f"会议编号：{detail.meeting_no}",
                 f"机器人：{detail.robot_name or '-'}",
                 f"会议时间：{meeting_time}",
+                f"会议时长：{duration}",
             ]
             if conclusions:
                 lines += ["", "【机器人总结】", *conclusions]
@@ -198,6 +200,7 @@ class MinuteService:
                 f"- 会议编号：{detail.meeting_no}",
                 f"- 机器人：{detail.robot_name or '-'}",
                 f"- 会议时间：{meeting_time}",
+                f"- 会议时长：{duration}",
             ]
             if conclusions:
                 lines += ["", "## 机器人总结", ""]
@@ -208,6 +211,11 @@ class MinuteService:
             filename = f"{detail.title}.md"
 
         return MinuteExportData(filename=filename, content=content, mime_type=mime_type)
+
+    @staticmethod
+    def _format_duration(seconds: int | None) -> str:
+        total = int(seconds or 0)
+        return f"{total // 60} 分 {total % 60} 秒"
 
     @staticmethod
     async def report(db: AsyncSession, payload: AgentMinuteReportPayload) -> tuple[MeetingMinute, bool]:

@@ -367,6 +367,10 @@ onMounted(() => {
               <div class="text-12px text-gray-400">会议时间</div>
               <div class="text-14px">{{ formatMeetingTime(detail.started_at, detail.duration_seconds) }}</div>
             </div>
+            <div>
+              <div class="text-12px text-gray-400">会议时长</div>
+              <div class="text-14px">{{ formatDuration(detail.duration_seconds) }}</div>
+            </div>
           </div>
 
           <div v-if="detail.audio_url" class="flex-col gap-8px">
