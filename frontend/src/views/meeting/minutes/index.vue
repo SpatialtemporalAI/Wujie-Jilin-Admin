@@ -1,6 +1,7 @@
 <script setup lang="tsx">
 import { computed, onMounted, reactive, ref } from 'vue';
 import { NButton, NCard, NDataTable, NModal, NPopconfirm, NTag, useMessage } from 'naive-ui';
+import dayjs from 'dayjs';
 import type { FlatResponseData } from '@sa/axios';
 import {
   fetchClearMinuteTrash,
@@ -45,6 +46,13 @@ function formatDuration(seconds: number) {
   const minutes = Math.floor(value / 60);
   const rest = value % 60;
   return minutes > 0 ? `${minutes} 分 ${rest} 秒` : `${rest} 秒`;
+}
+
+function formatMeetingTime(startedAt?: string | null, durationSeconds?: number | null) {
+  if (!startedAt) return '-';
+  const start = dayjs(startedAt);
+  const end = start.add(Number(durationSeconds) || 0, 'second');
+  return `${start.format('YYYY-MM-DD HH:mm:ss')} ~ ${end.format('YYYY-MM-DD HH:mm:ss')}`;
 }
 
 /** ==================== 机器人筛选项 ==================== */
@@ -378,12 +386,8 @@ onMounted(() => {
               <div class="text-14px">{{ detail.robot_name || '-' }}</div>
             </div>
             <div>
-              <div class="text-12px text-gray-400">会议开始时间</div>
-              <div class="text-14px">{{ detail.started_at }}</div>
-            </div>
-            <div>
-              <div class="text-12px text-gray-400">会议时长</div>
-              <div class="text-14px">{{ formatDuration(detail.duration_seconds) }}</div>
+              <div class="text-12px text-gray-400">会议时间</div>
+              <div class="text-14px">{{ formatMeetingTime(detail.started_at, detail.duration_seconds) }}</div>
             </div>
             <div>
               <div class="text-12px text-gray-400">发言人数</div>
