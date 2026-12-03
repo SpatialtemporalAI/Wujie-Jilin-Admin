@@ -390,6 +390,10 @@ onMounted(() => {
               <div class="text-14px">{{ formatMeetingTime(detail.started_at, detail.duration_seconds) }}</div>
             </div>
             <div>
+              <div class="text-12px text-gray-400">会议时长</div>
+              <div class="text-14px">{{ formatDuration(detail.duration_seconds) }}</div>
+            </div>
+            <div>
               <div class="text-12px text-gray-400">发言人数</div>
               <div class="text-14px">{{ detail.speaker_count }}</div>
             </div>
