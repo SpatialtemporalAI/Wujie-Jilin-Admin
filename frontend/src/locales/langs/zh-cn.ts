@@ -287,6 +287,7 @@ const local: App.I18n.Schema = {
     meeting_minutes: '会议纪要',
     meeting_minutes_list: '查询',
     meeting_minutes_detail: '详情',
+    meeting_minutes_edit: '编辑',
     meeting_minutes_delete: '删除',
     meeting_minutes_export: '导出',
     manage_menu_list: '查询',

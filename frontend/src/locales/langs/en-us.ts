@@ -291,6 +291,7 @@ const local: App.I18n.Schema = {
     meeting_minutes: 'Meeting Minutes',
     meeting_minutes_list: 'List',
     meeting_minutes_detail: 'Detail',
+    meeting_minutes_edit: 'Edit',
     meeting_minutes_delete: 'Delete',
     meeting_minutes_export: 'Export',
     manage_menu_list: 'List',
