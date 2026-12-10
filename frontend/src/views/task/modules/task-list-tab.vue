@@ -290,6 +290,22 @@ async function handleStart(row: Api.Task.Task) {
   }
   if (startingTaskId.value !== null || pausingTaskId.value !== null) return;
 
+  if (row.is_builtin) {
+    const robotNames = row.robots?.map((r: Api.Task.TaskRobot) => r.name).join('、') || '无';
+    const confirmed = await new Promise<boolean>(resolve => {
+      window.$dialog?.warning({
+        title: '启动确认',
+        content: `是否确定在机器人：${robotNames} 上执行该任务？`,
+        positiveText: '确定',
+        negativeText: '取消',
+        onPositiveClick: () => resolve(true),
+        onNegativeClick: () => resolve(false),
+        onMaskClick: () => resolve(false)
+      });
+    });
+    if (!confirmed) return;
+  }
+
   startingTaskId.value = row.id;
   try {
     const robotIds = row.robots?.map((r: Api.Task.TaskRobot) => r.id) || [];
