@@ -68,7 +68,6 @@ const MAX_RECORD_SECONDS = 45;
 const roleName = ref('');
 const roleType = ref('发言人');
 
-const currentStep = ref<0 | 1 | 2 | 3>(0);
 const recording = ref(false);
 const converting = ref(false);
 const recordSeconds = ref(0);
@@ -358,14 +357,12 @@ async function startRecording() {
     } finally {
       if (token === recordToken) {
         converting.value = false;
-        currentStep.value = 2;
       }
     }
   };
 
   mediaRecorder.start(200);
   recording.value = true;
-  currentStep.value = 1;
   recordSeconds.value = 0;
   recordTimer = setInterval(() => {
     recordSeconds.value += 1;
@@ -393,7 +390,6 @@ function resetRecording() {
   audioBlob.value = null;
   if (audioUrl.value) URL.revokeObjectURL(audioUrl.value);
   audioUrl.value = '';
-  currentStep.value = 0;
 }
 
 function handleReRecord() {
@@ -490,13 +486,6 @@ onBeforeUnmount(() => {
               <span>声纹注册</span>
             </div>
           </template>
-
-          <NSteps :current="currentStep" size="small" class="mb-20px">
-            <NStep title="选择机器人与角色" />
-            <NStep title="录制声纹" />
-            <NStep title="试听确认" />
-            <NStep title="提交注册" />
-          </NSteps>
 
           <NForm label-placement="top" :show-feedback="false">
             <NGrid :cols="24" :x-gap="16" :y-gap="16" item-responsive>
