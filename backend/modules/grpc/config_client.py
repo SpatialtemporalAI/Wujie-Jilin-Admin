@@ -719,7 +719,11 @@ class MeetingModeClient:
         try:
             stub = await cls._get_stub_for_addr(addr)
             rpc: Callable[..., Awaitable[Any]] = getattr(stub, method_name)
-            return await rpc(request, timeout=settings.GRPC.TIMEOUT_SECONDS)
+            # agent 侧会议开关会等待机器人完成切换，要求 deadline 至少 70 秒
+            return await rpc(
+                request,
+                timeout=max(settings.GRPC.MEETING_MODE_TIMEOUT_SECONDS, 70.0),
+            )
         except grpc.aio.AioRpcError as e:
             if e.code() == grpc.StatusCode.UNIMPLEMENTED:
                 logger.warning(

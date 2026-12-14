@@ -215,6 +215,9 @@ class GrpcModel(BaseModel):
         description="ConfigService 地址 host:port（voice/speed/battery/face 共用）",
     )
     TIMEOUT_SECONDS: float = Field(30.0, description="单次 RPC 超时(秒)")
+    MEETING_MODE_TIMEOUT_SECONDS: float = Field(
+        90.0, description="会议模式切换 RPC 超时(秒)，agent 侧要求至少 70 秒"
+    )
 
 
 class MerchantModel(BaseModel):
