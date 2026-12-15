@@ -470,11 +470,11 @@ onMounted(() => {
                       {{ getSpeakerName(segment) }}
                     </NTag>
                   </div>
-                  <div v-if="hasAuth('meeting:minutes:edit')" class="flex-y-center gap-6px">
+                  <!-- <div v-if="hasAuth('meeting:minutes:edit')" class="flex-y-center gap-6px">
                     <span class="text-12px text-gray-400">改派发言人</span>
                     <NSelect :value="segment.speaker_id" :options="speakerOptions" size="tiny" placeholder="改派"
                       :style="{ width: '120px' }" @update:value="value => handleReassign(segment, value as number)" />
-                  </div>
+                  </div> -->
                 </div>
                 <div class="text-14px leading-6 mt-8px">{{ segment.text }}</div>
               </div>
