@@ -10,7 +10,7 @@ from sqlalchemy import and_, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.common.base import parse_optional_int_value
-from core.exception.errors import NotFoundError
+from core.exception.errors import NotFoundError, RequestError
 from database.models.business.meeting_voiceprint import MeetingVoiceprint
 from database.models.business.robot import Robot
 from database.models.business.robot_model import RobotModel
@@ -143,6 +143,21 @@ class VoiceprintService:
         return [name for name in result.scalars().all() if name]
 
     @staticmethod
+    async def is_name_registered(db: AsyncSession, robot_id: int, role_name: str) -> bool:
+        """判断该机器人是否已有同名且注册成功的发言人"""
+        result = await db.execute(
+            select(MeetingVoiceprint.id)
+            .where(
+                MeetingVoiceprint.robot_id == robot_id,
+                MeetingVoiceprint.role_name == role_name,
+                MeetingVoiceprint.deleted_at.is_(None),
+                MeetingVoiceprint.status == "success",
+            )
+            .limit(1)
+        )
+        return result.scalar_one_or_none() is not None
+
+    @staticmethod
     async def get_record(db: AsyncSession, record_id: int) -> MeetingVoiceprint:
         """获取未删除的声纹记录"""
         result = await db.execute(
@@ -172,6 +187,10 @@ class VoiceprintService:
     ) -> MeetingVoiceprint:
         """浏览器录音上传 -> 存储 -> 下发 agent 建模 -> 落库（失败也保留记录）"""
         await RobotService.get(db, robot_id)
+
+        role_name = role_name.strip()
+        if await VoiceprintService.is_name_registered(db, robot_id, role_name):
+            raise RequestError(msg=f"发言人「{role_name}」已注册成功，请勿重复注册")
 
         sys_file = await FileService.upload_file(
             db=db,

@@ -52,6 +52,11 @@ const selectedRobot = computed(() => robots.value.find(item => item.id === selec
 /** 已注册发言人名单（兼容旧版后端未返回该字段的情况） */
 const registeredNames = computed(() => overview.value.registered_names || []);
 
+/** 该机器人下是否已有同名且注册成功的发言人 */
+function isDuplicateRegisteredName(name: string) {
+  return registeredNames.value.includes(name);
+}
+
 /** ==================== 声纹注册状态 ==================== */
 
 /** 朗读参考文本（三段可选），录音时朗读，供 agent 做 ASR 校准 */
@@ -305,6 +310,11 @@ async function startRecording() {
     message.warning('请先选择机器人并填写发言人姓名');
     return;
   }
+  const trimmedName = roleName.value.trim();
+  if (isDuplicateRegisteredName(trimmedName)) {
+    message.warning(`发言人「${trimmedName}」已注册成功，请勿重复注册`);
+    return;
+  }
   if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
     message.error('当前浏览器不支持麦克风录音，请更换 Chrome / Edge 浏览器');
     return;
@@ -404,6 +414,11 @@ async function handleSubmit() {
   }
   if (!roleName.value.trim()) {
     message.warning('请填写发言人姓名');
+    return;
+  }
+  const trimmedName = roleName.value.trim();
+  if (isDuplicateRegisteredName(trimmedName)) {
+    message.warning(`发言人「${trimmedName}」已注册成功，请勿重复注册`);
     return;
   }
   if (!audioBlob.value) {
