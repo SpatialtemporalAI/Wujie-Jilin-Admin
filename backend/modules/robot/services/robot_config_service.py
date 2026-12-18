@@ -24,6 +24,8 @@ from database.models.business.robot_voice_config import (
     DEFAULT_TTS_VOICE,
     DEFAULT_TTS_SPEED,
     DEFAULT_TTS_VOLUME,
+    DEFAULT_BACKPACK_VOLUME,
+    DEFAULT_BGM_VOLUME,
     DEFAULT_GREETING_MODE,
     DEFAULT_WAKE_REPLY_MODE,
     DEFAULT_WAKE_REPLY_TEXT,
@@ -181,6 +183,8 @@ class RobotConfigService:
                     tts_voice=DEFAULT_TTS_VOICE,
                     tts_speed=DEFAULT_TTS_SPEED,
                     tts_volume=DEFAULT_TTS_VOLUME,
+                    backpack_volume=DEFAULT_BACKPACK_VOLUME,
+                    bgm_volume=DEFAULT_BGM_VOLUME,
                     greeting_mode=DEFAULT_GREETING_MODE,
                     wake_reply_mode=DEFAULT_WAKE_REPLY_MODE,
                     wake_reply_text=DEFAULT_WAKE_REPLY_TEXT,
@@ -199,7 +203,7 @@ class RobotConfigService:
 
         DB 写入成功后按字段变化智能推送：
         - 唤醒词开关或内容变化 → NotifyWakeWordChanged
-        - TTS 音色/语速/音量变化 → NotifyTTSConfigChanged
+        - TTS 音色/语速/音量/背包音量/背景音乐音量变化 → NotifyTTSConfigChanged
         - 打招呼模式变化 → NotifyGreetingModeChanged
         新建记录时全量推送。
 
@@ -230,6 +234,8 @@ class RobotConfigService:
                     existing.tts_voice != schema.tts_voice
                     or existing.tts_speed != schema.tts_speed
                     or existing.tts_volume != schema.tts_volume
+                    or existing.backpack_volume != schema.backpack_volume
+                    or existing.bgm_volume != schema.bgm_volume
                 ):
                     changed.add("tts")
                 if (existing.greeting_mode or "") != (schema.greeting_mode or ""):
@@ -244,6 +250,8 @@ class RobotConfigService:
                 existing.tts_voice = schema.tts_voice
                 existing.tts_speed = schema.tts_speed
                 existing.tts_volume = schema.tts_volume
+                existing.backpack_volume = schema.backpack_volume
+                existing.bgm_volume = schema.bgm_volume
                 existing.greeting_mode = greeting_mode
                 existing.wake_reply_mode = wake_reply_mode
                 existing.wake_reply_text = schema.wake_reply_text
@@ -259,6 +267,8 @@ class RobotConfigService:
                     tts_voice=schema.tts_voice,
                     tts_speed=schema.tts_speed,
                     tts_volume=schema.tts_volume,
+                    backpack_volume=schema.backpack_volume,
+                    bgm_volume=schema.bgm_volume,
                     greeting_mode=greeting_mode,
                     wake_reply_mode=wake_reply_mode,
                     wake_reply_text=schema.wake_reply_text,
@@ -302,6 +312,8 @@ class RobotConfigService:
                     "tts_voice": saved.tts_voice,
                     "tts_speed": float(saved.tts_speed),
                     "tts_volume": int(saved.tts_volume),
+                    "backpack_volume": int(saved.backpack_volume),
+                    "bgm_volume": int(saved.bgm_volume),
                 }
                 statuses.append(
                     await RobotConfigService._push_with_retry(

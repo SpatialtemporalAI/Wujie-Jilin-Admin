@@ -12,6 +12,10 @@ declare namespace Api.RobotConfig {
     tts_voice: string;
     tts_speed: number;
     tts_volume: number;
+    /** 背包音量（0-100，0 为静音） */
+    backpack_volume?: number;
+    /** 背景音乐音量（0-100，0 为静音） */
+    bgm_volume?: number;
     /** 打招呼模式：wave-招手模式 / no_wave-无招手模式 */
     greeting_mode?: 'wave' | 'no_wave';
     /** 唤醒回复方式：corpus-配置语料 / llm-调用大模型 */

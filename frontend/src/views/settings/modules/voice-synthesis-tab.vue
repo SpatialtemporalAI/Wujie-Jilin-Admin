@@ -36,10 +36,16 @@ const model = reactive<Api.RobotConfig.VoiceConfig>({
   tts_voice: 'female',
   tts_speed: 1.0,
   tts_volume: 80,
+  backpack_volume: 70,
+  bgm_volume: 30,
   greeting_mode: 'wave',
   wake_reply_mode: 'corpus',
   wake_reply_text: ''
 });
+
+/** 音量控制默认值 */
+const DEFAULT_BACKPACK_VOLUME = 70;
+const DEFAULT_BGM_VOLUME = 30;
 
 /** 唤醒词占位符：预设语料模板中的【唤醒词】在展示/推送时替换为实际唤醒词 */
 const WAKE_WORD_PLACEHOLDER = '【唤醒词】';
@@ -189,6 +195,8 @@ function resetModel() {
     tts_voice: 'female',
     tts_speed: 1.0,
     tts_volume: 80,
+    backpack_volume: DEFAULT_BACKPACK_VOLUME,
+    bgm_volume: DEFAULT_BGM_VOLUME,
     greeting_mode: 'wave',
     wake_reply_mode: 'corpus',
     wake_reply_text: ''
@@ -210,6 +218,13 @@ async function loadConfig(robotId: number) {
       }
       if (!model.wake_reply_mode) {
         model.wake_reply_mode = 'corpus';
+      }
+      // 兜底：旧数据可能返回 null/undefined，避免滑块失去绑定
+      if (model.backpack_volume === null || model.backpack_volume === undefined) {
+        model.backpack_volume = DEFAULT_BACKPACK_VOLUME;
+      }
+      if (model.bgm_volume === null || model.bgm_volume === undefined) {
+        model.bgm_volume = DEFAULT_BGM_VOLUME;
       }
       syncReplyTemplate();
     }
@@ -488,36 +503,61 @@ onMounted(() => {
                 </NGrid>
               </NCard>
 
-              <!-- 语音合成设置 -->
-              <NCard title="语音合成设置" size="small" class="config-card">
-                <NGrid :cols="1" :y-gap="8">
-                  <NFormItemGi label="音色" path="tts_voice">
-                    <NSelect v-model:value="model.tts_voice" :options="voiceOptions" placeholder="请选择音色" />
-                  </NFormItemGi>
-                  <NFormItemGi label="语速">
-                    <div class="w-full flex-col gap-8px">
-                      <NSlider v-model:value="model.tts_speed" :min="0.5" :max="2" :step="0.1" :tooltip="false"
-                        :marks="{ 0.5: '0.5', 1: '1.0', 1.5: '1.5', 2: '2.0' }" />
-                      <span class="text-13px text-gray-400">当前语速：{{ model.tts_speed.toFixed(1) }} 倍</span>
-                    </div>
-                  </NFormItemGi>
-                  <NFormItemGi label="音量">
-                    <div class="w-full flex-col gap-8px">
-                      <NSlider v-model:value="model.tts_volume" :min="0" :max="100" :step="1" :tooltip="false"
+              <!-- 语音合成设置 + 音量控制（同列上下排列） -->
+              <div class="flex-col gap-16px">
+                <NCard title="语音合成设置" size="small" class="config-card">
+                  <NGrid :cols="1" :y-gap="8">
+                    <NFormItemGi label="音色" path="tts_voice">
+                      <NSelect v-model:value="model.tts_voice" :options="voiceOptions" placeholder="请选择音色" />
+                    </NFormItemGi>
+                    <NFormItemGi label="语速">
+                      <div class="w-full flex-col gap-8px">
+                        <NSlider v-model:value="model.tts_speed" :min="0.5" :max="2" :step="0.1" :tooltip="false"
+                          :marks="{ 0.5: '0.5', 1: '1.0', 1.5: '1.5', 2: '2.0' }" />
+                        <span class="text-13px text-gray-400">当前语速：{{ model.tts_speed.toFixed(1) }} 倍</span>
+                      </div>
+                    </NFormItemGi>
+                    <NFormItemGi>
+                      <NSpace>
+                        <NButton v-if="hasAuth('robot:config:edit')" type="primary" ghost size="small"
+                          @click="handleTestTTS">
+                          测试语音
+                        </NButton>
+                      </NSpace>
+                    </NFormItemGi>
+                  </NGrid>
+                </NCard>
+
+                <NCard title="音量控制" size="small" class="config-card">
+                  <div class="flex-col gap-12px">
+                    <NText depth="3" class="text-13px leading-relaxed text-gray-700">
+                      分别调节语音交互音量与背景音乐音量，滑至 0 即为静音。
+                    </NText>
+                    <div class="volume-item">
+                      <div class="flex-y-center justify-between">
+                        <div class="flex-y-center gap-6px">
+                          <SvgIcon icon="mdi:volume-high" class="text-16px" />
+                          <span class="text-14px font-medium">语音交互音量</span>
+                        </div>
+                        <span class="volume-value">{{ model.backpack_volume }}%</span>
+                      </div>
+                      <NSlider v-model:value="model.backpack_volume" :min="0" :max="100" :step="1" :tooltip="false"
                         :marks="{ 0: '0', 50: '50', 100: '100' }" />
-                      <span class="text-13px text-gray-400">当前音量：{{ model.tts_volume }}</span>
                     </div>
-                  </NFormItemGi>
-                  <NFormItemGi>
-                    <NSpace>
-                      <NButton v-if="hasAuth('robot:config:edit')" type="primary" ghost size="small"
-                        @click="handleTestTTS">
-                        测试语音
-                      </NButton>
-                    </NSpace>
-                  </NFormItemGi>
-                </NGrid>
-              </NCard>
+                    <div class="volume-item">
+                      <div class="flex-y-center justify-between">
+                        <div class="flex-y-center gap-6px">
+                          <SvgIcon icon="mdi:music" class="text-16px" />
+                          <span class="text-14px font-medium">BGM 音量</span>
+                        </div>
+                        <span class="volume-value">{{ model.bgm_volume }}%</span>
+                      </div>
+                      <NSlider v-model:value="model.bgm_volume" :min="0" :max="100" :step="1" :tooltip="false"
+                        :marks="{ 0: '0', 50: '50', 100: '100' }" />
+                    </div>
+                  </div>
+                </NCard>
+              </div>
             </div>
 
             <div class="mt-16px">
@@ -553,6 +593,10 @@ onMounted(() => {
 
 .gap-8px {
   gap: 8px;
+}
+
+.gap-12px {
+  gap: 12px;
 }
 
 .w-full {
@@ -622,6 +666,27 @@ onMounted(() => {
 .flex-y-center {
   display: flex;
   align-items: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-6px {
+  gap: 6px;
+}
+
+.volume-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.volume-value {
+  font-size: 13px;
+  font-weight: 500;
+  color: #3b82f6;
 }
 
 @media (max-width: 1024px) {
