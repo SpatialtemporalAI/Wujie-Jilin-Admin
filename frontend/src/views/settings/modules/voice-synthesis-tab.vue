@@ -503,61 +503,62 @@ onMounted(() => {
                 </NGrid>
               </NCard>
 
-              <!-- 语音合成设置 -->
-              <NCard title="语音合成设置" size="small" class="config-card">
-                <NGrid :cols="1" :y-gap="8">
-                  <NFormItemGi label="音色" path="tts_voice">
-                    <NSelect v-model:value="model.tts_voice" :options="voiceOptions" placeholder="请选择音色" />
-                  </NFormItemGi>
-                  <NFormItemGi label="语速">
-                    <div class="w-full flex-col gap-8px">
-                      <NSlider v-model:value="model.tts_speed" :min="0.5" :max="2" :step="0.1" :tooltip="false"
-                        :marks="{ 0.5: '0.5', 1: '1.0', 1.5: '1.5', 2: '2.0' }" />
-                      <span class="text-13px text-gray-400">当前语速：{{ model.tts_speed.toFixed(1) }} 倍</span>
-                    </div>
-                  </NFormItemGi>
-                  <NFormItemGi>
-                    <NSpace>
-                      <NButton v-if="hasAuth('robot:config:edit')" type="primary" ghost size="small"
-                        @click="handleTestTTS">
-                        测试语音
-                      </NButton>
-                    </NSpace>
-                  </NFormItemGi>
-                </NGrid>
-              </NCard>
-            </div>
+              <!-- 语音合成设置 + 音量控制（同列上下排列） -->
+              <div class="flex-col gap-16px">
+                <NCard title="语音合成设置" size="small" class="config-card">
+                  <NGrid :cols="1" :y-gap="8">
+                    <NFormItemGi label="音色" path="tts_voice">
+                      <NSelect v-model:value="model.tts_voice" :options="voiceOptions" placeholder="请选择音色" />
+                    </NFormItemGi>
+                    <NFormItemGi label="语速">
+                      <div class="w-full flex-col gap-8px">
+                        <NSlider v-model:value="model.tts_speed" :min="0.5" :max="2" :step="0.1" :tooltip="false"
+                          :marks="{ 0.5: '0.5', 1: '1.0', 1.5: '1.5', 2: '2.0' }" />
+                        <span class="text-13px text-gray-400">当前语速：{{ model.tts_speed.toFixed(1) }} 倍</span>
+                      </div>
+                    </NFormItemGi>
+                    <NFormItemGi>
+                      <NSpace>
+                        <NButton v-if="hasAuth('robot:config:edit')" type="primary" ghost size="small"
+                          @click="handleTestTTS">
+                          测试语音
+                        </NButton>
+                      </NSpace>
+                    </NFormItemGi>
+                  </NGrid>
+                </NCard>
 
-            <!-- 音量控制 -->
-            <NCard title="音量控制" size="small" class="mt-16px">
-              <div class="flex-col gap-12px">
-                <NText depth="3" class="text-13px leading-relaxed text-gray-700">
-                  分别调节语音交互音量与背景音乐音量，滑至 0 即为静音。
-                </NText>
-                <div class="volume-item">
-                  <div class="flex-y-center justify-between">
-                    <div class="flex-y-center gap-6px">
-                      <SvgIcon icon="mdi:volume-high" class="text-16px" />
-                      <span class="text-14px font-medium">语音交互音量</span>
+                <NCard title="音量控制" size="small" class="config-card">
+                  <div class="flex-col gap-12px">
+                    <NText depth="3" class="text-13px leading-relaxed text-gray-700">
+                      分别调节语音交互音量与背景音乐音量，滑至 0 即为静音。
+                    </NText>
+                    <div class="volume-item">
+                      <div class="flex-y-center justify-between">
+                        <div class="flex-y-center gap-6px">
+                          <SvgIcon icon="mdi:volume-high" class="text-16px" />
+                          <span class="text-14px font-medium">语音交互音量</span>
+                        </div>
+                        <span class="volume-value">{{ model.backpack_volume }}%</span>
+                      </div>
+                      <NSlider v-model:value="model.backpack_volume" :min="0" :max="100" :step="1" :tooltip="false"
+                        :marks="{ 0: '0', 50: '50', 100: '100' }" />
                     </div>
-                    <span class="volume-value">{{ model.backpack_volume }}%</span>
-                  </div>
-                  <NSlider v-model:value="model.backpack_volume" :min="0" :max="100" :step="1" :tooltip="false"
-                    :marks="{ 0: '0', 50: '50', 100: '100' }" />
-                </div>
-                <div class="volume-item">
-                  <div class="flex-y-center justify-between">
-                    <div class="flex-y-center gap-6px">
-                      <SvgIcon icon="mdi:music" class="text-16px" />
-                      <span class="text-14px font-medium">BGM 音量</span>
+                    <div class="volume-item">
+                      <div class="flex-y-center justify-between">
+                        <div class="flex-y-center gap-6px">
+                          <SvgIcon icon="mdi:music" class="text-16px" />
+                          <span class="text-14px font-medium">BGM 音量</span>
+                        </div>
+                        <span class="volume-value">{{ model.bgm_volume }}%</span>
+                      </div>
+                      <NSlider v-model:value="model.bgm_volume" :min="0" :max="100" :step="1" :tooltip="false"
+                        :marks="{ 0: '0', 50: '50', 100: '100' }" />
                     </div>
-                    <span class="volume-value">{{ model.bgm_volume }}%</span>
                   </div>
-                  <NSlider v-model:value="model.bgm_volume" :min="0" :max="100" :step="1" :tooltip="false"
-                    :marks="{ 0: '0', 50: '50', 100: '100' }" />
-                </div>
+                </NCard>
               </div>
-            </NCard>
+            </div>
 
             <div class="mt-16px">
               <NButton v-if="hasAuth('robot:config:edit')" type="primary" :loading="saving"

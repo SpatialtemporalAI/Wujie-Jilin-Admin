@@ -270,7 +270,7 @@
 
 - 后端：`robot_voice_config` 新增两列（迁移 `0023`，非空 + server_default 兜底存量行）；`RobotVoiceConfigSchema` / `RobotVoiceConfigResponse` 增加两字段，null/空兜底为默认值，范围校验 0-100
 - gRPC：`voice.proto` 的 `TTSConfigChangedRequest` 新增 `backpack_volume = 5`、`bgm_volume = 6`（proto3 新增字段向后兼容），随 TTS 音色/语速/音量并入同一变更组推送 middleware（重试队列 payload 同步携带）
-- 前端：`Api.RobotConfig.VoiceConfig` 增加 `backpack_volume?` / `bgm_volume?`；`voice-synthesis-tab.vue` 单独一张「音量控制」卡片承载两行滑块（右侧百分比展示），不再放在语音合成设置卡片内；原语音合成设置的 TTS「音量」滑块已移除（`tts_volume` 字段保留，测试语音仍使用），随「保存设置」一起提交
+- 前端：`Api.RobotConfig.VoiceConfig` 增加 `backpack_volume?` / `bgm_volume?`；`voice-synthesis-tab.vue` 单独一张「音量控制」卡片承载两行滑块（右侧百分比展示），位于语音合成设置卡片正下方同列；原语音合成设置的 TTS「音量」滑块已移除（`tts_volume` 字段保留，测试语音仍使用），随「保存设置」一起提交
 
 ## 机器人与场景绑定契约
 
