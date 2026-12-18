@@ -516,44 +516,6 @@ onMounted(() => {
                       <span class="text-13px text-gray-400">当前语速：{{ model.tts_speed.toFixed(1) }} 倍</span>
                     </div>
                   </NFormItemGi>
-                  <NFormItemGi label="音量">
-                    <div class="w-full flex-col gap-8px">
-                      <NSlider v-model:value="model.tts_volume" :min="0" :max="100" :step="1" :tooltip="false"
-                        :marks="{ 0: '0', 50: '50', 100: '100' }" />
-                      <span class="text-13px text-gray-400">当前音量：{{ model.tts_volume }}</span>
-                    </div>
-                  </NFormItemGi>
-                  <!-- 音量控制 -->
-                  <NFormItemGi>
-                    <div class="volume-panel">
-                      <div class="volume-title">音量控制</div>
-                      <NText depth="3" class="text-13px leading-relaxed text-gray-700">
-                        分别调节背包音量与背景音乐音量，滑至 0 即为静音。
-                      </NText>
-                      <div class="volume-item">
-                        <div class="flex-y-center justify-between">
-                          <div class="flex-y-center gap-6px">
-                            <SvgIcon icon="mdi:volume-high" class="text-16px" />
-                            <span class="text-14px font-medium">背包音量</span>
-                          </div>
-                          <span class="volume-value">{{ model.backpack_volume }}%</span>
-                        </div>
-                        <NSlider v-model:value="model.backpack_volume" :min="0" :max="100" :step="1" :tooltip="false"
-                          :marks="{ 0: '0', 50: '50', 100: '100' }" />
-                      </div>
-                      <div class="volume-item">
-                        <div class="flex-y-center justify-between">
-                          <div class="flex-y-center gap-6px">
-                            <SvgIcon icon="mdi:music" class="text-16px" />
-                            <span class="text-14px font-medium">BGM 音量</span>
-                          </div>
-                          <span class="volume-value">{{ model.bgm_volume }}%</span>
-                        </div>
-                        <NSlider v-model:value="model.bgm_volume" :min="0" :max="100" :step="1" :tooltip="false"
-                          :marks="{ 0: '0', 50: '50', 100: '100' }" />
-                      </div>
-                    </div>
-                  </NFormItemGi>
                   <NFormItemGi>
                     <NSpace>
                       <NButton v-if="hasAuth('robot:config:edit')" type="primary" ghost size="small"
@@ -565,6 +527,37 @@ onMounted(() => {
                 </NGrid>
               </NCard>
             </div>
+
+            <!-- 音量控制 -->
+            <NCard title="音量控制" size="small" class="mt-16px">
+              <div class="flex-col gap-12px">
+                <NText depth="3" class="text-13px leading-relaxed text-gray-700">
+                  分别调节语音交互音量与背景音乐音量，滑至 0 即为静音。
+                </NText>
+                <div class="volume-item">
+                  <div class="flex-y-center justify-between">
+                    <div class="flex-y-center gap-6px">
+                      <SvgIcon icon="mdi:volume-high" class="text-16px" />
+                      <span class="text-14px font-medium">语音交互音量</span>
+                    </div>
+                    <span class="volume-value">{{ model.backpack_volume }}%</span>
+                  </div>
+                  <NSlider v-model:value="model.backpack_volume" :min="0" :max="100" :step="1" :tooltip="false"
+                    :marks="{ 0: '0', 50: '50', 100: '100' }" />
+                </div>
+                <div class="volume-item">
+                  <div class="flex-y-center justify-between">
+                    <div class="flex-y-center gap-6px">
+                      <SvgIcon icon="mdi:music" class="text-16px" />
+                      <span class="text-14px font-medium">BGM 音量</span>
+                    </div>
+                    <span class="volume-value">{{ model.bgm_volume }}%</span>
+                  </div>
+                  <NSlider v-model:value="model.bgm_volume" :min="0" :max="100" :step="1" :tooltip="false"
+                    :marks="{ 0: '0', 50: '50', 100: '100' }" />
+                </div>
+              </div>
+            </NCard>
 
             <div class="mt-16px">
               <NButton v-if="hasAuth('robot:config:edit')" type="primary" :loading="saving"
@@ -599,6 +592,10 @@ onMounted(() => {
 
 .gap-8px {
   gap: 8px;
+}
+
+.gap-12px {
+  gap: 12px;
 }
 
 .w-full {
@@ -676,21 +673,6 @@ onMounted(() => {
 
 .gap-6px {
   gap: 6px;
-}
-
-.volume-panel {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: 100%;
-  padding: 12px;
-  border: 1px solid #e5e7eb;
-  border-radius: 6px;
-}
-
-.volume-title {
-  font-size: 14px;
-  font-weight: 600;
 }
 
 .volume-item {
