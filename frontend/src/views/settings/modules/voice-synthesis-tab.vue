@@ -36,10 +36,16 @@ const model = reactive<Api.RobotConfig.VoiceConfig>({
   tts_voice: 'female',
   tts_speed: 1.0,
   tts_volume: 80,
+  backpack_volume: 70,
+  bgm_volume: 30,
   greeting_mode: 'wave',
   wake_reply_mode: 'corpus',
   wake_reply_text: ''
 });
+
+/** 音量控制默认值 */
+const DEFAULT_BACKPACK_VOLUME = 70;
+const DEFAULT_BGM_VOLUME = 30;
 
 /** 唤醒词占位符：预设语料模板中的【唤醒词】在展示/推送时替换为实际唤醒词 */
 const WAKE_WORD_PLACEHOLDER = '【唤醒词】';
@@ -189,6 +195,8 @@ function resetModel() {
     tts_voice: 'female',
     tts_speed: 1.0,
     tts_volume: 80,
+    backpack_volume: DEFAULT_BACKPACK_VOLUME,
+    bgm_volume: DEFAULT_BGM_VOLUME,
     greeting_mode: 'wave',
     wake_reply_mode: 'corpus',
     wake_reply_text: ''
@@ -210,6 +218,13 @@ async function loadConfig(robotId: number) {
       }
       if (!model.wake_reply_mode) {
         model.wake_reply_mode = 'corpus';
+      }
+      // 兜底：旧数据可能返回 null/undefined，避免滑块失去绑定
+      if (model.backpack_volume === null || model.backpack_volume === undefined) {
+        model.backpack_volume = DEFAULT_BACKPACK_VOLUME;
+      }
+      if (model.bgm_volume === null || model.bgm_volume === undefined) {
+        model.bgm_volume = DEFAULT_BGM_VOLUME;
       }
       syncReplyTemplate();
     }
@@ -508,6 +523,37 @@ onMounted(() => {
                       <span class="text-13px text-gray-400">当前音量：{{ model.tts_volume }}</span>
                     </div>
                   </NFormItemGi>
+                  <!-- 音量控制 -->
+                  <NFormItemGi>
+                    <div class="volume-panel">
+                      <div class="volume-title">音量控制</div>
+                      <NText depth="3" class="text-13px leading-relaxed text-gray-700">
+                        分别调节背包音量与背景音乐音量，滑至 0 即为静音。
+                      </NText>
+                      <div class="volume-item">
+                        <div class="flex-y-center justify-between">
+                          <div class="flex-y-center gap-6px">
+                            <SvgIcon icon="mdi:volume-high" class="text-16px" />
+                            <span class="text-14px font-medium">背包音量</span>
+                          </div>
+                          <span class="volume-value">{{ model.backpack_volume }}%</span>
+                        </div>
+                        <NSlider v-model:value="model.backpack_volume" :min="0" :max="100" :step="1" :tooltip="false"
+                          :marks="{ 0: '0', 50: '50', 100: '100' }" />
+                      </div>
+                      <div class="volume-item">
+                        <div class="flex-y-center justify-between">
+                          <div class="flex-y-center gap-6px">
+                            <SvgIcon icon="mdi:music" class="text-16px" />
+                            <span class="text-14px font-medium">BGM 音量</span>
+                          </div>
+                          <span class="volume-value">{{ model.bgm_volume }}%</span>
+                        </div>
+                        <NSlider v-model:value="model.bgm_volume" :min="0" :max="100" :step="1" :tooltip="false"
+                          :marks="{ 0: '0', 50: '50', 100: '100' }" />
+                      </div>
+                    </div>
+                  </NFormItemGi>
                   <NFormItemGi>
                     <NSpace>
                       <NButton v-if="hasAuth('robot:config:edit')" type="primary" ghost size="small"
@@ -622,6 +668,42 @@ onMounted(() => {
 .flex-y-center {
   display: flex;
   align-items: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-6px {
+  gap: 6px;
+}
+
+.volume-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+}
+
+.volume-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.volume-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.volume-value {
+  font-size: 13px;
+  font-weight: 500;
+  color: #3b82f6;
 }
 
 @media (max-width: 1024px) {

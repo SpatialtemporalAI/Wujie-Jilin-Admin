@@ -77,9 +77,21 @@ async def _wrap_voice_wake(
 
 
 async def _wrap_voice_tts(
-    robot_id: int, tts_voice: str, tts_speed: float, tts_volume: int
+    robot_id: int,
+    tts_voice: str,
+    tts_speed: float,
+    tts_volume: int,
+    backpack_volume: int = 70,
+    bgm_volume: int = 30,
 ) -> RetryCallResult:
-    resp = await VoiceConfigClient.notify_tts(robot_id, tts_voice, tts_speed, tts_volume)
+    resp = await VoiceConfigClient.notify_tts(
+        robot_id,
+        tts_voice,
+        tts_speed,
+        tts_volume,
+        backpack_volume=backpack_volume,
+        bgm_volume=bgm_volume,
+    )
     return RetryCallResult(
         success=getattr(resp, "success", False),
         message=getattr(resp, "message", ""),

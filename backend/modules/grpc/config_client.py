@@ -232,13 +232,21 @@ class VoiceConfigClient:
 
     @classmethod
     async def notify_tts(
-        cls, robot_id: int, tts_voice: str, tts_speed: float, tts_volume: int
+        cls,
+        robot_id: int,
+        tts_voice: str,
+        tts_speed: float,
+        tts_volume: int,
+        backpack_volume: int = 70,
+        bgm_volume: int = 30,
     ) -> voice_pb2.TTSConfigChangedResponse:
         request = voice_pb2.TTSConfigChangedRequest(
             robot_id=robot_id,
             tts_voice=tts_voice,
             tts_speed=tts_speed,
             tts_volume=tts_volume,
+            backpack_volume=backpack_volume,
+            bgm_volume=bgm_volume,
         )
         return await _dispatch_with_target(
             robot_id=robot_id,

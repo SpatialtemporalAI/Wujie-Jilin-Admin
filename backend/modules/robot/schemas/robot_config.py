@@ -29,6 +29,12 @@ class RobotVoiceConfigSchema(BaseReqEntity):
     tts_voice: str = Field(..., description="音色", max_length=50)
     tts_speed: float = Field(..., description="语速（0.5-2.0，步长 0.1）", ge=0.5, le=2.0)
     tts_volume: int = Field(..., description="音量")
+    backpack_volume: Optional[int] = Field(
+        default=70, ge=0, le=100, description="背包音量（0-100，0 为静音）"
+    )
+    bgm_volume: Optional[int] = Field(
+        default=30, ge=0, le=100, description="背景音乐音量（0-100，0 为静音）"
+    )
     greeting_mode: Optional[Literal["wave", "no_wave"]] = Field(
         default="wave", description="打招呼模式：wave-招手模式，no_wave-无招手模式"
     )
@@ -40,6 +46,22 @@ class RobotVoiceConfigSchema(BaseReqEntity):
         description="唤醒回复语料：预设模板存原文（含【唤醒词】占位符），自定义存用户输入",
         max_length=1000,
     )
+
+    @field_validator("backpack_volume", mode="before")
+    @classmethod
+    def _normalize_backpack_volume(cls, value):
+        """未传或传 null/空字符串时兜底为默认背包音量，避免写入 null"""
+        if value is None or value == "":
+            return 70
+        return value
+
+    @field_validator("bgm_volume", mode="before")
+    @classmethod
+    def _normalize_bgm_volume(cls, value):
+        """未传或传 null/空字符串时兜底为默认背景音乐音量，避免写入 null"""
+        if value is None or value == "":
+            return 30
+        return value
 
     @field_validator("greeting_mode", mode="before")
     @classmethod
@@ -96,6 +118,12 @@ class RobotVoiceConfigResponse(BaseRespEntity):
     tts_voice: Optional[str] = Field(None, description="音色")
     tts_speed: Optional[float] = Field(None, description="语速（0.5-2.0）")
     tts_volume: Optional[int] = Field(None, description="音量")
+    backpack_volume: Optional[int] = Field(
+        70, description="背包音量（0-100，0 为静音）"
+    )
+    bgm_volume: Optional[int] = Field(
+        30, description="背景音乐音量（0-100，0 为静音）"
+    )
     greeting_mode: Optional[str] = Field(
         "wave", description="打招呼模式：wave-招手模式，no_wave-无招手模式"
     )
@@ -103,6 +131,22 @@ class RobotVoiceConfigResponse(BaseRespEntity):
         "corpus", description="唤醒回复方式：corpus-配置语料，llm-调用大模型"
     )
     wake_reply_text: Optional[str] = Field(None, description="唤醒回复语料")
+
+    @field_validator("backpack_volume", mode="before")
+    @classmethod
+    def _normalize_backpack_volume_response(cls, value):
+        """数据库旧数据可能为 null，返回时兜底为默认背包音量"""
+        if value is None or value == "":
+            return 70
+        return value
+
+    @field_validator("bgm_volume", mode="before")
+    @classmethod
+    def _normalize_bgm_volume_response(cls, value):
+        """数据库旧数据可能为 null，返回时兜底为默认背景音乐音量"""
+        if value is None or value == "":
+            return 30
+        return value
 
     @field_validator("greeting_mode", mode="before")
     @classmethod

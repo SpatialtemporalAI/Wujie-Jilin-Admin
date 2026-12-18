@@ -259,6 +259,19 @@
 - 前端：机器人卡片「会议模式」行与自启/蓝牙行同款交互（状态 tag + 开启/关闭按钮，按钮带 loading，成功后就地更新 `robot.meeting_mode`）；按钮需 `robot:manage:restart` 权限
 - agent 端需实现 `SetMeetingMode` RPC，未实现时切换提示「机器人当前不可达」（状态展示不受影响）
 
+## 参数配置 · 音量控制契约（2026-12-18）
+
+参数配置 → 语音合成设置新增「音量控制」区块：
+
+| 字段 | 类型 | 默认值 | 说明 |
+|------|------|--------|------|
+| `backpack_volume` | `int`（0-100） | `70` | 背包音量，滑至 0 即为静音 |
+| `bgm_volume` | `int`（0-100） | `30` | 背景音乐音量（BGM 音量），滑至 0 即为静音 |
+
+- 后端：`robot_voice_config` 新增两列（迁移 `0023`，非空 + server_default 兜底存量行）；`RobotVoiceConfigSchema` / `RobotVoiceConfigResponse` 增加两字段，null/空兜底为默认值，范围校验 0-100
+- gRPC：`voice.proto` 的 `TTSConfigChangedRequest` 新增 `backpack_volume = 5`、`bgm_volume = 6`（proto3 新增字段向后兼容），随 TTS 音色/语速/音量并入同一变更组推送 middleware（重试队列 payload 同步携带）
+- 前端：`Api.RobotConfig.VoiceConfig` 增加 `backpack_volume?` / `bgm_volume?`；`voice-synthesis-tab.vue` 语音合成设置卡片内新增两行滑块（右侧百分比展示），随「保存设置」一起提交
+
 ## 机器人与场景绑定契约
 
 ## 场景地图新增/编辑字段契约
