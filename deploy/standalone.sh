@@ -6,15 +6,15 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-APP_NAME="${APP_NAME:-smilex-cloud-standalone}"
-APP_USER="${APP_USER:-smilex}"
-APP_GROUP="${APP_GROUP:-smilex}"
-PROJECT_DIR="${PROJECT_DIR:-/opt/smilex-cloud}"
+APP_NAME="${APP_NAME:-wujie-cloud-standalone}"
+APP_USER="${APP_USER:-wujie}"
+APP_GROUP="${APP_GROUP:-wujie}"
+PROJECT_DIR="${PROJECT_DIR:-/opt/wujie-cloud}"
 BACKEND_DIR="${BACKEND_DIR:-${PROJECT_DIR}/backend}"
 STANDALONE_DIR="${STANDALONE_DIR:-${BACKEND_DIR}/standalone}"
 PREVIOUS_DIR="${PREVIOUS_DIR:-${BACKEND_DIR}/standalone.previous}"
 ENV_FILE="${ENV_FILE:-${BACKEND_DIR}/.env.prod}"
-LOG_DIR="${LOG_DIR:-/var/log/smilex_cloud}"
+LOG_DIR="${LOG_DIR:-/var/log/wujie_cloud}"
 BACKEND_HOST="${BACKEND_HOST:-127.0.0.1}"
 BACKEND_PORT="${BACKEND_PORT:-8000}"
 LOG_LEVEL="${LOG_LEVEL:-info}"
@@ -94,8 +94,8 @@ require_env() {
 }
 
 require_standalone() {
-    if [[ ! -f "${STANDALONE_DIR}/smilex-backend" ]]; then
-        error "后端程序不存在: ${STANDALONE_DIR}/smilex-backend"
+    if [[ ! -f "${STANDALONE_DIR}/wujie-backend" ]]; then
+        error "后端程序不存在: ${STANDALONE_DIR}/wujie-backend"
         exit 1
     fi
 }
@@ -115,8 +115,8 @@ require_package() {
     fi
 
     PACKAGE_FILE="$(cd "$(dirname "${package}")" && pwd)/$(basename "${package}")"
-    if ! tar -tzf "${PACKAGE_FILE}" standalone/smilex-backend &>/dev/null; then
-        error "部署包缺少 standalone/smilex-backend: ${PACKAGE_FILE}"
+    if ! tar -tzf "${PACKAGE_FILE}" standalone/wujie-backend &>/dev/null; then
+        error "部署包缺少 standalone/wujie-backend: ${PACKAGE_FILE}"
         exit 1
     fi
 }
@@ -127,21 +127,21 @@ stage_package() {
     tar -xzf "${PACKAGE_FILE}" -C "${STAGING_DIR}"
 
     info "检查新后端包"
-    run_binary "${STAGING_DIR}/standalone/smilex-backend" --check
-    run_binary "${STAGING_DIR}/standalone/smilex-backend" --migrate-heads
+    run_binary "${STAGING_DIR}/standalone/wujie-backend" --check
+    run_binary "${STAGING_DIR}/standalone/wujie-backend" --migrate-heads
 }
 
 install_service() {
     info "安装 systemd 服务: ${APP_NAME}"
     sed \
-        -e "s|/opt/smilex-cloud/backend|${BACKEND_DIR}|g" \
-        -e "s|/var/log/smilex_cloud|${LOG_DIR}|g" \
-        -e "s|User=smilex|User=${APP_USER}|g" \
-        -e "s|Group=smilex|Group=${APP_GROUP}|g" \
+        -e "s|/opt/wujie-cloud/backend|${BACKEND_DIR}|g" \
+        -e "s|/var/log/wujie_cloud|${LOG_DIR}|g" \
+        -e "s|User=wujie|User=${APP_USER}|g" \
+        -e "s|Group=wujie|Group=${APP_GROUP}|g" \
         -e "s|Environment=HOST=127.0.0.1|Environment=HOST=${BACKEND_HOST}|g" \
         -e "s|Environment=PORT=8000|Environment=PORT=${BACKEND_PORT}|g" \
         -e "s|Environment=LOG_LEVEL=info|Environment=LOG_LEVEL=${LOG_LEVEL}|g" \
-        "${SCRIPT_DIR}/smilex-cloud-standalone.service" \
+        "${SCRIPT_DIR}/wujie-cloud-standalone.service" \
         > "${SERVICE_FILE}"
     systemctl daemon-reload
 }
@@ -187,7 +187,7 @@ cmd_setup() {
     install_service
     info "执行包内数据库迁移"
     warn "请确认已备份数据库且目标为 ${ENV_FILE} 中配置的数据库"
-    run_binary "${STANDALONE_DIR}/smilex-backend" --migrate
+    run_binary "${STANDALONE_DIR}/wujie-backend" --migrate
     start_and_check
 }
 
@@ -223,7 +223,7 @@ cmd_deploy() {
 
     info "执行包内数据库迁移"
     warn "请确认已备份数据库且目标为 ${ENV_FILE} 中配置的数据库"
-    run_binary "${STANDALONE_DIR}/smilex-backend" --migrate
+    run_binary "${STANDALONE_DIR}/wujie-backend" --migrate
     install_service
     start_and_check
 }
@@ -236,7 +236,7 @@ cmd_rollback() {
     ensure_dirs
     require_env
     require_standalone
-    if [[ ! -f "${PREVIOUS_DIR}/smilex-backend" ]]; then
+    if [[ ! -f "${PREVIOUS_DIR}/wujie-backend" ]]; then
         error "没有可回滚的后端版本: ${PREVIOUS_DIR}"
         exit 1
     fi
@@ -255,8 +255,8 @@ cmd_check() {
     ensure_dirs
     require_env
     require_standalone
-    run_binary "${STANDALONE_DIR}/smilex-backend" --check
-    run_binary "${STANDALONE_DIR}/smilex-backend" --migrate-heads
+    run_binary "${STANDALONE_DIR}/wujie-backend" --check
+    run_binary "${STANDALONE_DIR}/wujie-backend" --migrate-heads
 }
 
 cmd_migrate() {
@@ -266,7 +266,7 @@ cmd_migrate() {
     ensure_dirs
     require_env
     require_standalone
-    run_binary "${STANDALONE_DIR}/smilex-backend" "${action}"
+    run_binary "${STANDALONE_DIR}/wujie-backend" "${action}"
 }
 
 cmd_health() {

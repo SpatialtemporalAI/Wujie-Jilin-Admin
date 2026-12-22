@@ -2646,9 +2646,9 @@
     "semantic_hash": ""
   },
   "build.sh": {
-    "mtime": 1797923307.1470215,
-    "seen": 1797923320.241133,
-    "ast_hash": "9deb8700951282e0595c985cf369553b",
+    "mtime": 1797928557.4982882,
+    "seen": 1797928588.9997718,
+    "ast_hash": "4cf73486fad136786c9f3f665715ea9e",
     "semantic_hash": ""
   },
   "deploy/deploy.sh": {
@@ -2658,9 +2658,9 @@
     "semantic_hash": ""
   },
   "deploy/standalone.sh": {
-    "mtime": 1797921308.3638203,
-    "seen": 1797922975.030745,
-    "ast_hash": "dc24092c9dec35a14ab4994e241013fc",
+    "mtime": 1797928557.498578,
+    "seen": 1797928588.9997928,
+    "ast_hash": "cf1f18961bb87e85ca14bd8c905751e4",
     "semantic_hash": ""
   },
   "face_recognition.py": {
@@ -5502,9 +5502,9 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1797921308.312455,
-    "seen": 1797922975.031007,
-    "ast_hash": "22b223eb747ba917b955640a25d35b58",
+    "mtime": 1797928557.4997618,
+    "seen": 1797928589.011818,
+    "ast_hash": "bc3a5d51a9f75fd680bfe0d1a4d04831",
     "semantic_hash": ""
   },
   "aiDoc/README.md": {
@@ -6630,9 +6630,9 @@
     "semantic_hash": ""
   },
   "aiDoc/memory/business/2026-12-21_frontend-build-package.md": {
-    "mtime": 1797923307.1653383,
-    "seen": 1797923320.2596328,
-    "ast_hash": "50f0a1a6445fe8e4b1e1a211dc34f9c8",
+    "mtime": 1797928557.6216733,
+    "seen": 1797928589.0160582,
+    "ast_hash": "b75c57a026b2d688604fae214700a5f3",
     "semantic_hash": ""
   },
   "aiDoc/memory/business/README.md": {
@@ -6684,9 +6684,9 @@
     "semantic_hash": ""
   },
   "aiDoc/memory/project-memory.md": {
-    "mtime": 1797923191.922659,
-    "seen": 1797923217.4817631,
-    "ast_hash": "208a87947dbb065ee04649228d1fb9af",
+    "mtime": 1797928557.6392736,
+    "seen": 1797928589.016253,
+    "ast_hash": "469a8ea9d88f209f2ffbef7e1359f370",
     "semantic_hash": ""
   },
   "aiDoc/modules/backend-layer-rules.md": {
@@ -6804,9 +6804,9 @@
     "semantic_hash": ""
   },
   "docs/standalone-deployment.md": {
-    "mtime": 1797923191.8824985,
-    "seen": 1797923217.482309,
-    "ast_hash": "640ee8c0867297e90ef618b235f53272",
+    "mtime": 1797928577.799121,
+    "seen": 1797928589.016653,
+    "ast_hash": "50127339b6e5614e319925b716021f5d",
     "semantic_hash": ""
   },
   "docs/superpowers/specs/2026-10-29-performance-task-detail-design.md": {

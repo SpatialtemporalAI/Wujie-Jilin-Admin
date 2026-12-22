@@ -313,7 +313,7 @@ Wujie-jilin-Admin/
    ./build.sh /srv/releases
    ```
 
-   Nuitka 需要在目标服务器兼容的 Linux 环境中构建。后端部署时将压缩包解压到后端目录，在同目录配置 `.env.prod`，然后运行 `./standalone/smilex-backend`；支持 `HOST`、`PORT`、`LOG_LEVEL`，默认监听 `0.0.0.0:8000`。Alembic 迁移模块已编译进后端包，使用 `./standalone/smilex-backend --migrate` 升级，无需外部迁移源码或 `alembic.ini`。可使用 `deploy/standalone.sh setup <后端包>` 完成首次安装，后续用 `deploy/standalone.sh deploy <后端包>` 升级。完整步骤见 [前后端 Standalone 部署指南](docs/standalone-deployment.md)。
+   Nuitka 需要在目标服务器兼容的 Linux 环境中构建。后端部署时将压缩包解压到后端目录，在同目录配置 `.env.prod`，然后运行 `./standalone/wujie-backend`；支持 `HOST`、`PORT`、`LOG_LEVEL`，默认监听 `0.0.0.0:8000`。Alembic 迁移模块已编译进后端包，使用 `./standalone/wujie-backend --migrate` 升级，无需外部迁移源码或 `alembic.ini`。可使用 `deploy/standalone.sh setup <后端包>` 完成首次安装，后续用 `deploy/standalone.sh deploy <后端包>` 升级。完整步骤见 [前后端 Standalone 部署指南](docs/standalone-deployment.md)。
 
 2. **生产模式启动（本地预览）**: 一条命令完成生产构建 + 预览
    ```bash

@@ -47,13 +47,14 @@
 - `.env.prod`、日志和上传文件外置，不写入部署压缩包。
 - Alembic 版本模块和迁移所需种子资源包含在后端包内，服务器无需 Python 源码、`alembic.ini` 或独立虚拟环境。
 - 新增 `deploy/standalone.sh` 和 systemd 模板，支持 setup、deploy、rollback、包内迁移、健康检查、状态和日志命令；staging 检查通过后才切换版本。
+- Standalone 使用 `wujie-backend` 可执行文件、`wujie-cloud-standalone` 服务和 `wujie` 运行用户，默认部署目录为 `/opt/wujie-cloud`，日志目录为 `/var/log/wujie_cloud`。
 - 独立脚本不接入传统 `deploy/deploy.sh`，不改变现有源码/Gunicorn 部署、迁移和服务重启流程。
 
 ## 相关文件
 
 - `build.sh`
 - `deploy/standalone.sh`
-- `deploy/smilex-cloud-standalone.service`
+- `deploy/wujie-cloud-standalone.service`
 - `.gitignore`
 - `README.md`
 - `docs/standalone-deployment.md`

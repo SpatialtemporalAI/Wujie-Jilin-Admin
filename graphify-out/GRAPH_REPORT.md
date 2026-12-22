@@ -1,7 +1,7 @@
 # Graph Report - Wujie-Jilin-Admin  (2026-12-22)
 
 ## Corpus Check
-- 1151 files · ~427,479 words
+- 1151 files · ~427,506 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 45 file(s) not represented in the graph (top: (none) 18, .proto 10, .lock 4)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7bb46853`
+- Built from commit: `79312fa9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -3034,7 +3034,7 @@ Nodes (3): 前端配置, 后端配置, 项目配置
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `vue` connect `vue` to `$t`, `defaultTransform`, `user-operate-drawer.vue`, `request`, `vertical-mix-menu.vue`, `theme/index.ts`, `@vueuse/core`, `scheduler/index.vue`, `naive-ui`, `admin-layout/index.vue`, `robot-log/index.vue`, `canvas-editor.vue`, `map-editor/index.vue`, `frontend/package.json`, `task-list-tab.vue`, `api/index.ts`, `scene-map-operate-drawer.vue`, `task/modules/task-operate-drawer.vue`, `route/index.ts`, `dependencies`, `file/index.vue`, `position-map-panel.vue`, `scene-map-annotation-modal.vue`, `pwd-login.vue`, `robots/index.vue`, `role-operate-drawer.vue`, `fetchGetAllRobots`, `voice-consultation/index.vue`, `request/index.ts`, `main.ts`, `config-operate-drawer.vue`, `property-panel.vue`, `notification-center.vue`, `useRouterPush`, `export-center.vue`, `voice-synthesis-tab.vue`, `minutes/index.vue`, `tab/index.ts`, `face-recognition-tab.vue`, `robot-grpc-config-drawer.vue`, `performance-music-select.vue`, `menu-operate-modal.vue`, `useRobotMonitor`, `global-tab/index.vue`, `scene-group-operate-drawer.vue`, `user-manual.vue`, `getFilePreviewUrl`, `meeting-audio.vue`, `robot-operate-drawer.vue`, `menu/index.vue`, `robot-status-card.vue`, `materials/package.json`, `useLiveKitVideo`, `base-layout/index.vue`, `battery-threshold-tab.vue`, `walking-speed-tab.vue`, `robot-status-drawer.vue`, `task-detail-drawer.vue`, `alert-panel.vue`, `tenant-operate-drawer.vue`, `svg-icon.vue`, `video-player.vue`, `use-request.ts`, `tenant-config/index.vue`, `better-scroll.vue`, `table-header-operation.vue`, `merchant-api-key-modal.vue`, `store/tenant.ts`, `table-column-setting.vue`, `App.vue`, `useMonitorData`, `multi_tenant/index.ts`, `count-to.vue`, `event-content-modal.vue`?**
-  _High betweenness centrality (0.108) - this node is a cross-community bridge._
+  _High betweenness centrality (0.096) - this node is a cross-community bridge._
 - **Are the 210 inferred relationships involving `SysUser` (e.g. with `main()` and `require_any_permission()`) actually correct?**
   _`SysUser` has 210 INFERRED edges - model-reasoned connections that need verification._
 - **What connects `ENVIR`, `BUILD_TIME`, `smilex-mcp-server` to the rest of the system?**
@@ -3042,8 +3042,8 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `FileService` be split into smaller, more focused modules?**
   _Cohesion score 0.11336032388663968 - nodes in this community are weakly interconnected._
 - **Why does `$t` connect `$t` to `defaultTransform`, `user-operate-drawer.vue`, `request`, `vertical-mix-menu.vue`, `theme/index.ts`, `@vueuse/core`, `scheduler/index.vue`, `naive-ui`, `robot-log/index.vue`, `map-editor/index.vue`, `task-list-tab.vue`, `api/index.ts`, `scene-map-operate-drawer.vue`, `task/modules/task-operate-drawer.vue`, `route/index.ts`, `file/index.vue`, `vue`, `pwd-login.vue`, `robots/index.vue`, `role-operate-drawer.vue`, `useMapEditor`, `voice-consultation/index.vue`, `request/index.ts`, `main.ts`, `config-operate-drawer.vue`, `notification-center.vue`, `useRouterPush`, `export-center.vue`, `minutes/index.vue`, `tab/index.ts`, `robot-grpc-config-drawer.vue`, `menu-operate-modal.vue`, `robot-operate-drawer.vue`, `menu/index.vue`, `robot-status-drawer.vue`, `table-header-operation.vue`, `merchant-api-key-modal.vue`, `table-column-setting.vue`, `layout-mode-card.vue`, `search-result.vue`?**
-  _High betweenness centrality (0.091) - this node is a cross-community bridge._
+  _High betweenness centrality (0.084) - this node is a cross-community bridge._
 - **Should `$t` be split into smaller, more focused modules?**
   _Cohesion score 0.02019799348880473 - nodes in this community are weakly interconnected._
 - **Why does `关键决策` connect `TaskService` to `defaultTransform`, `user-operate-drawer.vue`, `task-list-tab.vue`, `task/modules/task-operate-drawer.vue`, `setup_registry.py`, `2026-07-03 角色新增重名校验`, `任务管理 · 任务列表「复制」按钮 + 任务名唯一性校验`, `NotFoundError`?**
-  _High betweenness centrality (0.087) - this node is a cross-community bridge._
+  _High betweenness centrality (0.083) - this node is a cross-community bridge._

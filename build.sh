@@ -149,7 +149,7 @@ build_backend() {
         --assume-yes-for-downloads
         --remove-output
         "--jobs=${NUITKA_JOBS}"
-        --output-filename=smilex-backend
+        --output-filename=wujie-backend
         "--output-dir=${BACKEND_BUILD_DIR}"
         --include-package=app
         --include-package=core
@@ -183,16 +183,16 @@ build_backend() {
     )
 
     compiled_dir="${BACKEND_BUILD_DIR}/standalone_main.dist"
-    binary="${compiled_dir}/smilex-backend"
+    binary="${compiled_dir}/wujie-backend"
     if [[ ! -f "${binary}" && ! -f "${binary}.exe" ]]; then
-        error "后端编译产物不完整，未找到 smilex-backend"
+        error "后端编译产物不完整，未找到 wujie-backend"
         exit 1
     fi
 
     rm -rf "${BACKEND_BUILD_DIR}/standalone"
     mv "${compiled_dir}" "${BACKEND_BUILD_DIR}/standalone"
 
-    binary="${BACKEND_BUILD_DIR}/standalone/smilex-backend"
+    binary="${BACKEND_BUILD_DIR}/standalone/wujie-backend"
     if [[ -f "${binary}.exe" ]]; then
         binary="${binary}.exe"
     fi

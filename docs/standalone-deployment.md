@@ -77,7 +77,7 @@ git submodule update --init --recursive
 ```bash
 FRONTEND_DIR=/path/to/frontend \
 BACKEND_DIR=/path/to/backend \
-BACKEND_BUILD_DIR=/tmp/smilex-backend-build \
+BACKEND_BUILD_DIR=/tmp/wujie-backend-build \
 PACKAGE_DIR=/srv/releases \
 ./build.sh
 ```
@@ -103,32 +103,32 @@ PACKAGE_DIR=/srv/releases \
 以下示例沿用现有部署配置中的应用名和用户：
 
 ```text
-/opt/smilex-cloud/
+/opt/wujie-cloud/
 ├── backend/
 │   ├── .env.prod
 │   ├── standalone/
-│   │   ├── smilex-backend
+│   │   ├── wujie-backend
 │   │   ├── config/
 │   │   ├── static/
 │   │   └── ...
 │   └── uploads/
 └── dist-packages/                 # 可选，仅用于暂存上传的部署包
 
-/var/www/smilex-cloud/
+/var/www/wujie-cloud/
 ├── releases/                      # 前端历史版本
 └── current -> releases/<版本>/dist
 
-/var/log/smilex_cloud/              # 后端日志
+/var/log/wujie_cloud/              # 后端日志
 ```
 
-运行用户使用 `smilex`。目录、用户和端口可按实际环境调整，但 systemd、Nginx 和环境配置必须保持一致。
+运行用户使用 `wujie`。目录、用户和端口可按实际环境调整，但 systemd、Nginx 和环境配置必须保持一致。
 
 ## 5. 准备后端配置
 
 将后端环境文件放在：
 
 ```text
-/opt/smilex-cloud/backend/.env.prod
+/opt/wujie-cloud/backend/.env.prod
 ```
 
 该文件不属于部署包，需要在服务器上独立管理。关键配置包括：
@@ -155,34 +155,34 @@ JWT__SECRET_SALT=<另一个独立随机长字符串>
 SECURITY__ALLOWED_ORIGINS='["https://admin.example.com"]'
 SECURITY__ALLOWED_HOSTS='["api.example.com","127.0.0.1","localhost"]'
 
-LOG__DIR=/var/log/smilex_cloud
+LOG__DIR=/var/log/wujie_cloud
 UPLOAD_LOCAL__BASE_DIR=uploads
 ```
 
 限制配置文件权限：
 
 ```bash
-sudo chown root:smilex /opt/smilex-cloud/backend/.env.prod
-sudo chmod 640 /opt/smilex-cloud/backend/.env.prod
+sudo chown root:wujie /opt/wujie-cloud/backend/.env.prod
+sudo chmod 640 /opt/wujie-cloud/backend/.env.prod
 ```
 
 配置项的完整说明见 `docs/deployment.md` 和 `backend/core/config/settings_model.py`。真实密码、JWT 密钥和第三方服务密钥不得写入前端环境文件或部署压缩包。
 
 ## 6. 使用包内数据库迁移
 
-全部 Alembic 版本模块已编译进后端程序，服务器不需要 `backend/database` 源码目录、`alembic.ini`、Python 或独立虚拟环境。迁移连接直接读取 `/opt/smilex-cloud/backend/.env.prod` 中的 `DATABASE__*` 配置。
+全部 Alembic 版本模块已编译进后端程序，服务器不需要 `backend/database` 源码目录、`alembic.ini`、Python 或独立虚拟环境。迁移连接直接读取 `/opt/wujie-cloud/backend/.env.prod` 中的 `DATABASE__*` 配置。
 
 ```bash
-cd /opt/smilex-cloud/backend
+cd /opt/wujie-cloud/backend
 
 # 查看新部署包内的最新迁移版本，不连接数据库
-./standalone/smilex-backend --migrate-heads
+./standalone/wujie-backend --migrate-heads
 
 # 查看数据库当前版本，只读
-./standalone/smilex-backend --migrate-current
+./standalone/wujie-backend --migrate-current
 
 # 备份并确认目标数据库后，升级到包内最新版本
-./standalone/smilex-backend --migrate
+./standalone/wujie-backend --migrate
 ```
 
 首次部署和后端升级前，仍须备份数据库并核对 `DATABASE__HOST`、`DATABASE__DATABASE` 是否指向预期目标。`--migrate` 会修改数据库结构或数据，不会启动 Web 服务。
@@ -193,46 +193,48 @@ cd /opt/smilex-cloud/backend
 
 ## 7. 安装后端 standalone 程序
 
-将 `deploy/standalone.sh` 和 `deploy/smilex-cloud-standalone.service` 一起放到部署机的 `deploy/` 目录，并准备好 `.env.prod`。首次安装直接执行：
+将 `deploy/standalone.sh` 和 `deploy/wujie-cloud-standalone.service` 一起放到部署机的 `deploy/` 目录，并准备好 `.env.prod`。首次安装直接执行：
 
 ```bash
-sudo deploy/standalone.sh setup /path/to/backend-<UTC时间戳>-<Git版本>.tar.gz
+sudo bash deploy/standalone.sh setup /path/to/backend-版本.tar.gz
 ```
 
 脚本会创建运行用户和目录、在临时目录检查新包、安装 standalone、生成 systemd 服务、执行包内迁移，最后启动服务并做健康检查。脚本顶部的 `PROJECT_DIR`、`BACKEND_DIR`、`ENV_FILE`、`BACKEND_HOST`、`BACKEND_PORT`、`HEALTH_CHECK_URL` 等配置均可通过同名环境变量覆盖。
 
+使用新服务名首次部署时，请重新构建后端包。已有 standalone 部署的服务器应先迁移 `.env.prod` 和上传目录，更新 `LOG__DIR` 和 Nginx 静态目录，并在启动新服务前停用占用同一端口的原服务。
+
 下面是等价的手工安装步骤，便于理解目录结构：
 
 ```bash
-sudo install -d -o smilex -g smilex \
-  /opt/smilex-cloud/backend \
-  /opt/smilex-cloud/backend/uploads \
-  /var/log/smilex_cloud
+sudo install -d -o wujie -g wujie \
+  /opt/wujie-cloud/backend \
+  /opt/wujie-cloud/backend/uploads \
+  /var/log/wujie_cloud
 
 sudo tar -xzf backend-<UTC时间戳>-<Git版本>.tar.gz \
-  -C /opt/smilex-cloud/backend
+  -C /opt/wujie-cloud/backend
 
-sudo chown -R root:smilex /opt/smilex-cloud/backend/standalone
+sudo chown -R root:wujie /opt/wujie-cloud/backend/standalone
 ```
 
 后端包解压后应存在：
 
 ```text
-/opt/smilex-cloud/backend/standalone/smilex-backend
+/opt/wujie-cloud/backend/standalone/wujie-backend
 ```
 
 先检查应用加载，不启动监听服务：
 
 ```bash
-cd /opt/smilex-cloud/backend
-sudo -u smilex ./standalone/smilex-backend --check
+cd /opt/wujie-cloud/backend
+sudo -u wujie ./standalone/wujie-backend --check
 ```
 
 检查成功时会输出已注册的路由数量。该检查验证 Python 模块、路由和静态导入，不替代数据库、Redis 和业务接口联调。
 
 ## 8. 配置 systemd
 
-部署脚本使用 `deploy/smilex-cloud-standalone.service` 模板生成 `/etc/systemd/system/smilex-cloud-standalone.service`，并替换后端目录、运行用户、日志目录、监听地址和端口。模板内容如下：
+部署脚本使用 `deploy/wujie-cloud-standalone.service` 模板生成 `/etc/systemd/system/wujie-cloud-standalone.service`，并替换后端目录、运行用户、日志目录、监听地址和端口。模板内容如下：
 
 ```ini
 [Unit]
@@ -242,15 +244,15 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-User=smilex
-Group=smilex
-WorkingDirectory=/opt/smilex-cloud/backend
-EnvironmentFile=/opt/smilex-cloud/backend/.env.prod
+User=wujie
+Group=wujie
+WorkingDirectory=/opt/wujie-cloud/backend
+EnvironmentFile=/opt/wujie-cloud/backend/.env.prod
 Environment=ENVIR=prod
 Environment=HOST=127.0.0.1
 Environment=PORT=8000
 Environment=LOG_LEVEL=info
-ExecStart=/opt/smilex-cloud/backend/standalone/smilex-backend
+ExecStart=/opt/wujie-cloud/backend/standalone/wujie-backend
 Restart=always
 RestartSec=5
 KillMode=mixed
@@ -261,7 +263,7 @@ NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=true
-ReadWritePaths=/opt/smilex-cloud/backend /var/log/smilex_cloud
+ReadWritePaths=/opt/wujie-cloud/backend /var/log/wujie_cloud
 
 [Install]
 WantedBy=multi-user.target
@@ -272,19 +274,19 @@ WantedBy=multi-user.target
 启动并检查：
 
 ```bash
-sudo deploy/standalone.sh check
-sudo deploy/standalone.sh health
-sudo deploy/standalone.sh status
-sudo deploy/standalone.sh logs
+sudo bash deploy/standalone.sh check
+sudo bash deploy/standalone.sh health
+sudo bash deploy/standalone.sh status
+sudo bash deploy/standalone.sh logs
 ```
 
 也可直接操作系统服务：
 
 ```bash
 sudo systemctl daemon-reload
-sudo systemctl enable --now smilex-cloud-standalone
-sudo systemctl status smilex-cloud-standalone --no-pager
-sudo journalctl -u smilex-cloud-standalone -n 100 --no-pager
+sudo systemctl enable --now wujie-cloud-standalone
+sudo systemctl status wujie-cloud-standalone --no-pager
+sudo journalctl -u wujie-cloud-standalone -n 100 --no-pager
 ```
 
 如果生产配置关闭了 OpenAPI，需要将下面的健康检查地址替换为实际可用的只读接口；如果启用，可执行：
@@ -303,14 +305,14 @@ curl -f http://127.0.0.1:8000/openapi.json > /dev/null
 VERSION="web-<UTC时间戳>-<Git版本>"
 
 sudo install -d -o www-data -g www-data \
-  "/var/www/smilex-cloud/releases/${VERSION}"
+  "/var/www/wujie-cloud/releases/${VERSION}"
 
 sudo tar -xzf frontend-<UTC时间戳>-<Git版本>.tar.gz \
-  -C "/var/www/smilex-cloud/releases/${VERSION}"
+  -C "/var/www/wujie-cloud/releases/${VERSION}"
 
 sudo ln -sfn \
-  "/var/www/smilex-cloud/releases/${VERSION}/dist" \
-  /var/www/smilex-cloud/current
+  "/var/www/wujie-cloud/releases/${VERSION}/dist" \
+  /var/www/wujie-cloud/current
 ```
 
 前端 Nginx 站点的核心配置：
@@ -320,7 +322,7 @@ server {
     listen 80;
     server_name admin.example.com;
 
-    root /var/www/smilex-cloud/current;
+    root /var/www/wujie-cloud/current;
     index index.html;
 
     location / {
@@ -358,7 +360,7 @@ sudo systemctl reload nginx
 后端替换直接使用部署脚本：
 
 ```bash
-sudo deploy/standalone.sh deploy /path/to/backend-<新版本>.tar.gz
+sudo bash deploy/standalone.sh deploy /path/to/backend-<新版本>.tar.gz
 ```
 
 脚本保留当前版本为 `standalone.previous`，上一份回滚版本转为 `standalone.retired`。迁移或健康检查失败时，脚本不会自动执行数据库回滚；应根据错误日志和数据库状态处理。
@@ -368,7 +370,7 @@ sudo deploy/standalone.sh deploy /path/to/backend-<新版本>.tar.gz
 ### 11.1 后端
 
 ```bash
-sudo deploy/standalone.sh rollback
+sudo bash deploy/standalone.sh rollback
 ```
 
 脚本将当前版本保存为 `standalone.failed`，再把 `standalone.previous` 恢复为当前版本并启动健康检查。数据库迁移不会因程序目录回滚而自动撤销。涉及不兼容结构或数据变更时，需要使用事先准备的数据库恢复或 downgrade 方案。
@@ -377,8 +379,8 @@ sudo deploy/standalone.sh rollback
 
 ```bash
 sudo ln -sfn \
-  /var/www/smilex-cloud/releases/<上一个可用版本>/dist \
-  /var/www/smilex-cloud/current
+  /var/www/wujie-cloud/releases/<上一个可用版本>/dist \
+  /var/www/wujie-cloud/current
 sudo nginx -t
 sudo systemctl reload nginx
 ```
@@ -389,7 +391,7 @@ sudo systemctl reload nginx
 
 - [ ] 前端包包含 `dist/index.html` 和 `dist/assets/`。
 - [ ] 前端包不包含 `.map` 文件。
-- [ ] 后端包包含 `standalone/smilex-backend`。
+- [ ] 后端包包含 `standalone/wujie-backend`。
 - [ ] 后端包包含 `standalone/config/`、`standalone/static/captcha/`、`standalone/grpc/generated/` 和 `standalone/database/seed_assets/`。
 - [ ] 编译后的后端程序执行 `--check` 和 `--migrate-heads` 成功。
 - [ ] 两个压缩包均不包含 `.env.prod`、`alembic.ini`、外部迁移源码、上传文件、运行日志、`graphify-out/` 或 `.graphify_*` 文件。
@@ -430,6 +432,6 @@ sudo systemctl reload nginx
 - `backend/pyproject.toml`：Nuitka 所在的 `build` 依赖组。
 - `backend/uv.lock`：后端及构建依赖锁定文件。
 - `deploy/standalone.sh`：standalone 安装、升级、迁移、回滚和运维入口。
-- `deploy/smilex-cloud-standalone.service`：部署脚本使用的 systemd 模板。
+- `deploy/wujie-cloud-standalone.service`：部署脚本使用的 systemd 模板。
 - `deploy/nginx.conf`：后端反向代理参考。
 - `docs/deployment.md`：传统源码、Gunicorn 和完整配置说明。

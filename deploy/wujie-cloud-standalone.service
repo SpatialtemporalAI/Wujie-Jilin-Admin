@@ -5,15 +5,15 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-User=smilex
-Group=smilex
-WorkingDirectory=/opt/smilex-cloud/backend
-EnvironmentFile=/opt/smilex-cloud/backend/.env.prod
+User=wujie
+Group=wujie
+WorkingDirectory=/opt/wujie-cloud/backend
+EnvironmentFile=/opt/wujie-cloud/backend/.env.prod
 Environment=ENVIR=prod
 Environment=HOST=127.0.0.1
 Environment=PORT=8000
 Environment=LOG_LEVEL=info
-ExecStart=/opt/smilex-cloud/backend/standalone/smilex-backend
+ExecStart=/opt/wujie-cloud/backend/standalone/wujie-backend
 Restart=always
 RestartSec=5
 KillMode=mixed
@@ -24,7 +24,7 @@ NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=true
-ReadWritePaths=/opt/smilex-cloud/backend /var/log/smilex_cloud
+ReadWritePaths=/opt/wujie-cloud/backend /var/log/wujie_cloud
 
 [Install]
 WantedBy=multi-user.target
