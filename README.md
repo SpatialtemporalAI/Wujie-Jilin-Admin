@@ -291,19 +291,39 @@ Wujie-jilin-Admin/
 
 ### 前端部署
 
-1. **生产模式启动（本地预览）**: 一条命令完成生产构建 + 预览
+1. **编译并打包生产产物**: 在项目根目录执行
+   ```bash
+   ./build.sh
+   ```
+   脚本会同时构建前后端，并在 `dist-packages/` 生成名称中带 UTC 时间戳和 Git 版本的 `frontend-*.tar.gz`、`backend-*.tar.gz`。前端包包含 `dist/`，后端包包含 Nuitka standalone 编译后的 `standalone/`。
+
+   可分别构建前端或后端：
+   ```bash
+   ./build.sh --frontend-only
+   ./build.sh --backend-only
+   ```
+
+   可通过环境变量配置源码、后端构建和默认输出位置：
+   ```bash
+   FRONTEND_DIR=/path/to/frontend BACKEND_DIR=/path/to/backend \
+     BACKEND_BUILD_DIR=/tmp/backend-build PACKAGE_DIR=/srv/releases ./build.sh
+   ```
+   也可通过命令行参数临时指定输出位置，该参数优先于 `PACKAGE_DIR`：
+   ```bash
+   ./build.sh /srv/releases
+   ```
+
+   Nuitka 需要在目标服务器兼容的 Linux 环境中构建。后端部署时将压缩包解压到后端目录，在同目录配置 `.env.prod`，然后运行 `./standalone/smilex-backend`；支持 `HOST`、`PORT`、`LOG_LEVEL`，默认监听 `0.0.0.0:8000`。Alembic 迁移模块已编译进后端包，使用 `./standalone/smilex-backend --migrate` 升级，无需外部迁移源码或 `alembic.ini`。可使用 `deploy/standalone.sh setup <后端包>` 完成首次安装，后续用 `deploy/standalone.sh deploy <后端包>` 升级。完整步骤见 [前后端 Standalone 部署指南](docs/standalone-deployment.md)。
+
+2. **生产模式启动（本地预览）**: 一条命令完成生产构建 + 预览
    ```bash
    cd frontend && pnpm start:prod
    ```
    等价于 `vite build --mode prod && vite preview`，构建产物到 `dist/` 后启动 vite 预览服务器。
 
-2. **正式部署**: 将构建产物部署到 Nginx 或其他静态服务器
-   ```bash
-   cd frontend && pnpm build      # 产物位于 dist/
-   ```
-   然后将 `dist/` 内容拷贝到 Nginx 静态目录，参考 `deploy/nginx.conf` 配置反向代理。
+3. **正式部署**: 解压 `build.sh` 生成的压缩包，将 `dist/` 内容拷贝到 Nginx 静态目录，参考 `deploy/nginx.conf` 配置反向代理。也可只执行 `cd frontend && pnpm build` 生成未压缩产物。
 
-3. **配置**: 在 Nginx 中将 `/api` 等后端路径代理到后端服务地址（生产环境前请确认 `frontend/.env.prod` 中 `VITE_SERVICE_BASE_URL` 已替换为真实后端）。
+4. **配置**: 在 Nginx 中将 `/api` 等后端路径代理到后端服务地址（生产环境前请确认 `frontend/.env.prod` 中 `VITE_SERVICE_BASE_URL` 已替换为真实后端）。
 
 ## 项目配置
 

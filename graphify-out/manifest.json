@@ -25,8 +25,8 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\main.py": {
-    "mtime": 1783674383.3160708,
-    "ast_hash": "35238c6e2b3e68854e3c715f32ad7112",
+    "mtime": 1797829189.4263852,
+    "ast_hash": "9e8b1ba68c05d43f145e61486cb7b49e",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\settings.json": {
@@ -65,13 +65,13 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\core\\config\\settings.py": {
-    "mtime": 1787737623.5870552,
-    "ast_hash": "ed6ad6533ae6ce8a7552980b6fc6ee37",
+    "mtime": 1797829189.421329,
+    "ast_hash": "f531177ee602876abb07f8abaa6e8328",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\core\\config\\settings_model.py": {
-    "mtime": 1787737603.9610598,
-    "ast_hash": "4cd7d051b4a3c3f7d8e76b1448a4389f",
+    "mtime": 1797829189.4223268,
+    "ast_hash": "424a18656c1bbb1eb8b2aee40bfa9c27",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\core\\config\\__init__.py": {
@@ -335,8 +335,8 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\admin\\router.py": {
-    "mtime": 1787709995.3288033,
-    "ast_hash": "5c6f6c369cdb21097134f3216eab9caf",
+    "mtime": 1797829189.4283853,
+    "ast_hash": "92700c58f4f2049b498ecdff0ebb4d42",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\admin\\deps\\auth\\permission.py": {
@@ -595,8 +595,8 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\admin\\services\\sys\\file_service.py": {
-    "mtime": 1782201121.7212236,
-    "ast_hash": "cbc35a14822792169b1542ecadb26928",
+    "mtime": 1797829189.4309058,
+    "ast_hash": "e00549a0cdf0c6ad14a7aadbf323e720",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\admin\\services\\sys\\ip_blacklist_service.py": {
@@ -655,8 +655,8 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\admin\\services\\sys\\route_service.py": {
-    "mtime": 1784001962.3402572,
-    "ast_hash": "ee931bfeec71faee01d13cf63846b091",
+    "mtime": 1797829189.4329078,
+    "ast_hash": "21251a23333c0d874995af6628dd1341",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\admin\\services\\sys\\user_service.py": {
@@ -1590,13 +1590,13 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\locales\\langs\\en-us.ts": {
-    "mtime": 1792054911.0572455,
-    "ast_hash": "502c2bb8006a65bad4b9cac9211722f9",
+    "mtime": 1797829189.8227198,
+    "ast_hash": "038a025376d6f4751b8dfc1f6d86049c",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\locales\\langs\\zh-cn.ts": {
-    "mtime": 1792054911.0670722,
-    "ast_hash": "797f9eb01fe036ee4cda88b57a0eb1ba",
+    "mtime": 1797829189.8247218,
+    "ast_hash": "f2d443ecf9c7ce67a3cacb57fb7b5c3c",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\plugins\\app.ts": {
@@ -1640,18 +1640,18 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\router\\elegant\\imports.ts": {
-    "mtime": 1793603996.8597713,
-    "ast_hash": "c7a10b023cca2aea2c10355448650276",
+    "mtime": 1797836161.3130894,
+    "ast_hash": "f87451464d39cd65ca5c0b5cf893879b",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\router\\elegant\\routes.ts": {
-    "mtime": 1793603997.4342306,
-    "ast_hash": "5619106eb20c1a79692156776557955d",
+    "mtime": 1797836161.7819898,
+    "ast_hash": "a8bc5a817a8d91d6d139b6ba92bd3412",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\router\\elegant\\transform.ts": {
-    "mtime": 1793603996.8515484,
-    "ast_hash": "38ab4bf66e7e804a5c7fe6e9b92cae1c",
+    "mtime": 1797836161.2950244,
+    "ast_hash": "40618d7a36d503e3b4b72099d435e24f",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\router\\guard\\index.ts": {
@@ -1695,8 +1695,8 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\service\\api\\index.ts": {
-    "mtime": 1787709995.4803905,
-    "ast_hash": "cb83937090053d080cac756672bfbdcd",
+    "mtime": 1797829189.8302429,
+    "ast_hash": "c8006a5c6a21787ca9d4c58b76e13792",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\service\\api\\log.ts": {
@@ -1760,13 +1760,13 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\store\\modules\\route\\index.ts": {
-    "mtime": 1783563736.7780502,
-    "ast_hash": "de6e0a43b841c5322f00cd193fda821d",
+    "mtime": 1797829189.8323822,
+    "ast_hash": "3359252a601e7f152ec7ac577dda7982",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\store\\modules\\route\\shared.ts": {
-    "mtime": 1783333990.2093723,
-    "ast_hash": "04b44cab58d6f019c98f3e34959ff36d",
+    "mtime": 1797829189.8343828,
+    "ast_hash": "ae770a0b8ff569f211f5acb3810d09ea",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\store\\modules\\tab\\index.ts": {
@@ -1835,13 +1835,13 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\typings\\components.d.ts": {
-    "mtime": 1793585769.4655938,
-    "ast_hash": "357c1ad8f514ced6ef6580923d1a9f6e",
+    "mtime": 1797836274.805379,
+    "ast_hash": "6efc1c12d819b169f106151e34118f21",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\typings\\elegant-router.d.ts": {
-    "mtime": 1793603996.8515484,
-    "ast_hash": "57dd590ac2f921732ea1b7b55e0d0ace",
+    "mtime": 1797836161.2950244,
+    "ast_hash": "1f013139ca78b87205397437956b59c6",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\typings\\global.d.ts": {
@@ -2360,8 +2360,8 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\README.md": {
-    "mtime": 1782201121.6351285,
-    "ast_hash": "48fb21c49f05ae677c4f410ecbdad80a",
+    "mtime": 1797912260.1474595,
+    "ast_hash": "12828dbfc09905ca87848c2e2086ed7a",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\todo.md": {
@@ -2480,8 +2480,8 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\aiDoc\\frontend-backend\\boundary.md": {
-    "mtime": 1793697036.6765625,
-    "ast_hash": "3102d802b825a65d02255d756a82f438",
+    "mtime": 1797829189.4125757,
+    "ast_hash": "0be578cef8f03d078d2f0212acc28b91",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\aiDoc\\frontend-backend\\frontend-rules.md": {
@@ -2495,8 +2495,8 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\aiDoc\\memory\\project-memory.md": {
-    "mtime": 1793697036.6765625,
-    "ast_hash": "34316551471b0cb406b51d3ec0b24f24",
+    "mtime": 1797836091.0975251,
+    "ast_hash": "8173c5c440c7606b9b918076857a5c74",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\aiDoc\\memory\\README.md": {
@@ -2510,8 +2510,8 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\aiDoc\\memory\\business\\README.md": {
-    "mtime": 1793585294.6648142,
-    "ast_hash": "8a8795e047f4e882f2a74b40fb5620a4",
+    "mtime": 1797836091.084352,
+    "ast_hash": "6f5385c588677a294bf2360dd854440b",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\aiDoc\\memory\\business\\TEMPLATE.md": {
@@ -2760,8 +2760,8 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\database\\models\\business\\__init__.py": {
-    "mtime": 1788924226.2701662,
-    "ast_hash": "76c90e09e347b78602999572afb5699d",
+    "mtime": 1797829276.296082,
+    "ast_hash": "539153ec5b9e622ed8e6cdac9501406e",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\database\\models\\sys\\association_tables.py": {
@@ -3045,8 +3045,8 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\deploy\\deploy.sh": {
-    "mtime": 1785469537.6446905,
-    "ast_hash": "c1e273d66e0add5619284c4614a38449",
+    "mtime": 1797829189.457553,
+    "ast_hash": "05e3ee1c1accda883af59631ece4d1ec",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\doc\\db\\init.sql": {
@@ -3210,8 +3210,8 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\database\\models\\business\\robot_voice_config.py": {
-    "mtime": 1792117472.4767978,
-    "ast_hash": "50be3e8afbdd4d04970d0ce67359c019",
+    "mtime": 1797829276.310705,
+    "ast_hash": "9825054409436b196159706ab128115c",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\database\\models\\business\\scene_group.py": {
@@ -3260,8 +3260,8 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\robot\\endpoints\\robot.py": {
-    "mtime": 1793585294.6668131,
-    "ast_hash": "7a52bba3259a2e7490fb3acc4b86db0a",
+    "mtime": 1794212351.0786533,
+    "ast_hash": "03f893e3c99fc9312d7d9db7d9e72913",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\robot\\endpoints\\robot_config.py": {
@@ -3290,8 +3290,8 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\robot\\schemas\\robot_config.py": {
-    "mtime": 1792117242.2699711,
-    "ast_hash": "a3261c3911f72764ec5c7635a7b6012f",
+    "mtime": 1797829189.4535303,
+    "ast_hash": "ac01b6259dd8de86cb7de253f9eb1af1",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\robot\\schemas\\robot_model.py": {
@@ -3310,8 +3310,8 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\robot\\services\\robot_config_service.py": {
-    "mtime": 1792490914.490271,
-    "ast_hash": "10d700d1c4f65e9c84b7561188501190",
+    "mtime": 1797829189.4555435,
+    "ast_hash": "e351ba53f8ba108443ad93e84cdd8886",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\robot\\services\\robot_model_service.py": {
@@ -3605,8 +3605,8 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\service\\api\\robot.ts": {
-    "mtime": 1793585294.6810515,
-    "ast_hash": "7db953bdc72f4b22b16ab534479811fc",
+    "mtime": 1794212351.0952103,
+    "ast_hash": "0d10357f968aee2bf5fbc357412fdf80",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\service\\api\\scene.ts": {
@@ -3620,8 +3620,8 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\typings\\api\\robot-config.d.ts": {
-    "mtime": 1792117206.8796608,
-    "ast_hash": "99978608c8c1c9eda1b0976140f90c4d",
+    "mtime": 1797829189.8363824,
+    "ast_hash": "7e78e197ec78c3675b831c50f672f89e",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\typings\\api\\robot.d.ts": {
@@ -3725,8 +3725,8 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\views\\settings\\modules\\voice-synthesis-tab.vue": {
-    "mtime": 1792490914.5351365,
-    "ast_hash": "a7c549176167394fb689007fb5b3d5ea",
+    "mtime": 1797829189.8474057,
+    "ast_hash": "11bb5d81511f2c13c6fe8bf56bbe114c",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\views\\settings\\modules\\walking-speed-tab.vue": {
@@ -3760,12 +3760,12 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\views\\task\\modules\\task-list-tab.vue": {
-    "mtime": 1793696513.9408977,
-    "ast_hash": "69e0a313330c2997bf44cf12f3650535",
+    "mtime": 1797829189.848404,
+    "ast_hash": "778aaba3af6c687544c67f8dede607e1",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\views\\task\\modules\\task-operate-drawer.vue": {
-    "mtime": 1793696515.2124512,
+    "mtime": 1794979868.1937492,
     "ast_hash": "c36e3399b0614bdfcd4aaa7b13bb1504",
     "semantic_hash": ""
   },
@@ -4100,8 +4100,8 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\grpc\\generated\\config\\voice_pb2.py": {
-    "mtime": 1792117423.9085953,
-    "ast_hash": "fb4a440e3403c7c49585d2aff5d7afe3",
+    "mtime": 1797829297.043506,
+    "ast_hash": "bd5a1658e76f55919034194297e16c4d",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\grpc\\generated\\config\\voice_pb2_grpc.py": {
@@ -4135,8 +4135,8 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\grpc\\config_client.py": {
-    "mtime": 1793585294.6658165,
-    "ast_hash": "494d9ed4508fb93d8f170826c72840e5",
+    "mtime": 1797829189.4357133,
+    "ast_hash": "2b2ec889adcdb7e0964bcfb4129765e9",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\grpc\\converter.py": {
@@ -4145,8 +4145,8 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\grpc\\retry_service.py": {
-    "mtime": 1792117374.6150403,
-    "ast_hash": "06276b3e05ee700eca48b7a31ada1893",
+    "mtime": 1797829189.4377072,
+    "ast_hash": "ab61729548f68103dc4a82a2a1aca976",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\grpc\\__init__.py": {
@@ -4559,11 +4559,6 @@
     "ast_hash": "3ed5f0eb51d00362595a2ce8591f85d9",
     "semantic_hash": ""
   },
-  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\assets\\imgs\\set.svg": {
-    "mtime": 1782465801.583583,
-    "ast_hash": "d5dfd1a9f5ee5d62c561ecbd042af076",
-    "semantic_hash": ""
-  },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\assets\\svg-icon\\dashboadr.svg": {
     "mtime": 1782461549.3051593,
     "ast_hash": "09bd012d7b1baf8da02004881cefcad3",
@@ -4615,8 +4610,8 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\views\\robots\\index.vue": {
-    "mtime": 1793676412.9881198,
-    "ast_hash": "d70f3a122f0602ec02bcc6d601ebb5b9",
+    "mtime": 1797829189.845414,
+    "ast_hash": "1fc7046952fc2dfe13a38967c1a9ddfe",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\views\\robots\\modules\\robot-grpc-config-drawer.vue": {
@@ -5579,21 +5574,6 @@
     "ast_hash": "225881d5a98d8d1e653f7a2345dd2ac0",
     "semantic_hash": ""
   },
-  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\\u5546\u6237\u5f00\u653eAPI\u63a5\u5165\u6587\u6863.md": {
-    "mtime": 1785490009.5295646,
-    "ast_hash": "e5003891c18ea032f655fc3694bd2edf",
-    "semantic_hash": ""
-  },
-  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\\u673a\u5668\u4ebaWIFI\u914d\u7f51\u6307\u5357.md": {
-    "mtime": 1785490009.5300808,
-    "ast_hash": "a1f419464fc7ffd8be86f6891eb60bb5",
-    "semantic_hash": ""
-  },
-  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\\u8bed\u97f3\u80cc\u5305wifi\u914d\u7f51\u64cd\u4f5c\u6307\u5357.md": {
-    "mtime": 1785490009.531093,
-    "ast_hash": "d55b4dd4653505424634027b4dd8c93a",
-    "semantic_hash": ""
-  },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\assets\\manual-files\\\u5546\u6237\u5f00\u653eAPI\u63a5\u5165\u6587\u6863.md": {
     "mtime": 1785490009.534143,
     "ast_hash": "e5003891c18ea032f655fc3694bd2edf",
@@ -5605,8 +5585,8 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\assets\\manual-files\\\u673a\u5668\u4eba\u7ba1\u7406\u7cfb\u7edf\u7528\u6237\u624b\u518c.md": {
-    "mtime": 1792400112.420403,
-    "ast_hash": "e3183c4fcd605d3b7b91382243fcc244",
+    "mtime": 1797829189.8202038,
+    "ast_hash": "95aa0123fa8ae8fc0e9deb7ebb034715",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\assets\\manual-files\\\u8bed\u97f3\u80cc\u5305wifi\u914d\u7f51\u64cd\u4f5c\u6307\u5357.md": {
@@ -5615,133 +5595,133 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 1.png": {
-    "mtime": 1792054910.585218,
-    "ast_hash": "34053f0f33389cc7fa2525c87eb172f6",
+    "mtime": 1797829189.465801,
+    "ast_hash": "3545590ce02c3402ebdcfe419c22bd93",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 10.png": {
-    "mtime": 1792054910.5993538,
-    "ast_hash": "9799af696031af9f1c5c4772b14d50be",
+    "mtime": 1797829189.47374,
+    "ast_hash": "71faec2cf18b4a2b958db66202b39049",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 11.png": {
-    "mtime": 1792054910.6272285,
-    "ast_hash": "fd5fb5003e431725c42a9a03c558133a",
+    "mtime": 1797829189.4864323,
+    "ast_hash": "11acccb894f02b2564938e9a2e6df7cc",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 12.png": {
-    "mtime": 1792054910.6451895,
-    "ast_hash": "7f63720840a7bb7dd5b5de5cf96b5955",
+    "mtime": 1797829189.49937,
+    "ast_hash": "4652e602086725212024ec898aa9be9b",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 13.png": {
-    "mtime": 1792054910.6592417,
-    "ast_hash": "c29e74e44448662a8a7d6426a12c0fea",
+    "mtime": 1797829189.5130248,
+    "ast_hash": "f21fdb5eb1ed407ed5d311d48f74d91c",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 14.png": {
-    "mtime": 1792054910.6727066,
-    "ast_hash": "9323adad3b76835d6b9f8aa93bb59060",
+    "mtime": 1797829189.5278811,
+    "ast_hash": "a567026cdc23721b0416c3ce28d99b19",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 15.png": {
-    "mtime": 1792054910.6887121,
-    "ast_hash": "a4c001e0b819b948442a0f94226ee736",
+    "mtime": 1797829189.544485,
+    "ast_hash": "ce23433a3e9932f54594850fcd10f9cd",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 16.png": {
-    "mtime": 1792054910.7040076,
-    "ast_hash": "2683f1ba48e98036ae99808e8a8cb11f",
+    "mtime": 1797829189.552581,
+    "ast_hash": "f419df92aa0fa103db4610a09f004fcb",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 17.png": {
-    "mtime": 1792054910.7124014,
-    "ast_hash": "57dcae74c071524cba4d417d2d2a4ed9",
+    "mtime": 1797829189.5601065,
+    "ast_hash": "0ffb598b9f14ed9289711bfbbd684fee",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 18.png": {
-    "mtime": 1792054910.7221239,
-    "ast_hash": "89a3474b5e472816a9858cc065ad656b",
+    "mtime": 1797829189.5693235,
+    "ast_hash": "eac428ed2a49897256876db4c721446e",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 19.png": {
-    "mtime": 1792054910.726428,
-    "ast_hash": "7996920ac891f8450d80badd787e6424",
+    "mtime": 1797829189.576194,
+    "ast_hash": "1c13c454b2e3814f0f0949d2feb2a802",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 2.png": {
-    "mtime": 1792054910.7408676,
-    "ast_hash": "b85fe2f47cb6b550c597d9a4a6326ec7",
+    "mtime": 1797829189.5837183,
+    "ast_hash": "e693c60691e15e9148b4a46d4cc9835a",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 20.png": {
-    "mtime": 1792054910.7567372,
-    "ast_hash": "433984d6752a107d620e6ffb16153725",
+    "mtime": 1797829189.5892162,
+    "ast_hash": "070e78ebe4c1e8b17d90705e8610b7fb",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 21.png": {
-    "mtime": 1792054910.7651038,
-    "ast_hash": "4a24baa2b058f125f59cb3293addd830",
+    "mtime": 1797829189.6023653,
+    "ast_hash": "3357e5394d8764c0afad30221962b07e",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 22.png": {
-    "mtime": 1792054910.7808938,
-    "ast_hash": "f302bb8fa0fb9493a5012b9ee501c4a2",
+    "mtime": 1797829189.6119156,
+    "ast_hash": "0633123223024af37e7f4aeba194a91a",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 23.png": {
-    "mtime": 1792054910.8025186,
-    "ast_hash": "149c1b054f5cf1dd743e8abb57c8f623",
+    "mtime": 1797829189.620428,
+    "ast_hash": "fa69a30f8579abc6931ad7b31aaa3f76",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 24.png": {
-    "mtime": 1792054910.829371,
-    "ast_hash": "24eb6dda4a0e444954d827237d36d71b",
+    "mtime": 1797829189.6329908,
+    "ast_hash": "85de39f3814608569d638072fc508917",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 25.png": {
-    "mtime": 1792054910.8495631,
-    "ast_hash": "c47f3144ee7883ec7532adfd445ceba9",
+    "mtime": 1797829189.6470337,
+    "ast_hash": "06a1a1220023b6927940e0118de9c10b",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 3.png": {
-    "mtime": 1792054910.903012,
-    "ast_hash": "de7b737ea101fb9045bb998d895d7cc2",
-    "semantic_hash": ""
-  },
-  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 4.png": {
-    "mtime": 1792054910.9138327,
-    "ast_hash": "e082556ae1875c5af18dd42c09555a2b",
-    "semantic_hash": ""
-  },
-  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 5.png": {
-    "mtime": 1792054910.9293668,
-    "ast_hash": "47bb326d29e7c402bc95003b38763f06",
-    "semantic_hash": ""
-  },
-  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 6.png": {
-    "mtime": 1792054910.9441779,
-    "ast_hash": "87a2caf64b8cb7e5f0a742831af0f48d",
-    "semantic_hash": ""
-  },
-  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 7.png": {
-    "mtime": 1792054910.96304,
-    "ast_hash": "d6e2618432fe50405f05ee9e6155bfab",
-    "semantic_hash": ""
-  },
-  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 8.png": {
-    "mtime": 1792054910.9695506,
+    "mtime": 1797829189.723621,
     "ast_hash": "c9d682606a2c907327ad8c9a3c37b37b",
     "semantic_hash": ""
   },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 4.png": {
+    "mtime": 1797829189.7494006,
+    "ast_hash": "7ca7a01f6d358e8d8e1a6c96c58d7969",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 5.png": {
+    "mtime": 1797829189.7563846,
+    "ast_hash": "55bb71632a8ecf24478b60e36967613d",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 6.png": {
+    "mtime": 1797829189.765427,
+    "ast_hash": "bea02d6334c23a5b63abf3b43fc48d8b",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 7.png": {
+    "mtime": 1797829189.7704453,
+    "ast_hash": "c177cf8a4d18d0cfcafd17c02304e67a",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 8.png": {
+    "mtime": 1797829189.783511,
+    "ast_hash": "2f908539ca985ec7f076e39fa3bf44e9",
+    "semantic_hash": ""
+  },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 9.png": {
-    "mtime": 1792054910.9742024,
-    "ast_hash": "3a047f440bf3000ba17f2cccb745cabc",
+    "mtime": 1797829189.7885103,
+    "ast_hash": "635e7de262ccc393356bb8f1b5ecb08d",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image.png": {
-    "mtime": 1792054910.9893959,
-    "ast_hash": "53cc9a20c9b33f54a82e4db900d24184",
+    "mtime": 1797829189.818137,
+    "ast_hash": "433984d6752a107d620e6ffb16153725",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\aiDoc\\memory\\business\\2026-08-03_map-save-push-concurrent.md": {
@@ -5955,28 +5935,28 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\graphify-out\\converted\\voice_consultations_20260910_155808_9189fecb.md": {
-    "mtime": 1793697056.3158114,
+    "mtime": 1797912440.0556245,
     "ast_hash": "30f6245da10afe404c746d0c7fd93a4c",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\graphify-out\\converted\\voice_consultations_20260910_164208_c9ecf51e.md": {
-    "mtime": 1793697056.6598513,
+    "mtime": 1797912445.5497901,
     "ast_hash": "747734aa8ee6a402cb10b2de6af3ef04",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\graphify-out\\converted\\voice_consultations_20260910_164215_2f8da1af.md": {
-    "mtime": 1793697057.0340176,
+    "mtime": 1797912452.6525362,
     "ast_hash": "bb4c6a44e5cccdb1a67290c5782d1a60",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 26.png": {
-    "mtime": 1792054910.8675852,
-    "ast_hash": "0b4c7b9b0c9728cf91cc68443df1bece",
+    "mtime": 1797829189.6550741,
+    "ast_hash": "7996920ac891f8450d80badd787e6424",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 27.png": {
-    "mtime": 1792054910.8859196,
-    "ast_hash": "7d3946af83c401878b8e6cef83342abc",
+    "mtime": 1797829189.6844144,
+    "ast_hash": "22661b9d44f1e864251de069c188ceac",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\aiDoc\\memory\\business\\2026-10-13_task-action-options-add-back-5.md": {
@@ -6030,8 +6010,8 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\database\\alembic\\versions\\0019_seed_performance_preset_music.py": {
-    "mtime": 1793678176.1778057,
-    "ast_hash": "d050f1e2b54727c80b48ef87062d9bf7",
+    "mtime": 1797842285.9793274,
+    "ast_hash": "bdc935213201b121f7ac3eae45e9e3eb",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\task\\services\\performance_music_service.py": {
@@ -6040,7 +6020,7 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\views\\task\\modules\\performance-music-select.vue": {
-    "mtime": 1793696512.2959287,
+    "mtime": 1794979867.133286,
     "ast_hash": "8044fa9c1240cdb21bdf7b8c746111a4",
     "semantic_hash": ""
   },
@@ -6085,12 +6065,12 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\database\\alembic\\versions\\0020_seed_builtin_baduanjin_task.py": {
-    "mtime": 1793678176.1833644,
-    "ast_hash": "42754aa614766e15e84a911e81b098fa",
+    "mtime": 1797829276.220719,
+    "ast_hash": "966a3e2e5dd8436141d64da69dd21655",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\aiDoc\\memory\\business\\2026-10-30_builtin-baduanjin-task.md": {
-    "mtime": 1793697036.6752799,
+    "mtime": 1794979863.9532926,
     "ast_hash": "7d24f641580445a8a3c037f2f48b9855",
     "semantic_hash": ""
   },
@@ -6100,23 +6080,23 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\grpc\\generated\\config\\meeting_mode_pb2.py": {
-    "mtime": 1793585466.3099728,
+    "mtime": 1794212499.853888,
     "ast_hash": "ac60d5ec3364199353cfc8b23e3c8119",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\grpc\\generated\\config\\meeting_mode_pb2_grpc.py": {
-    "mtime": 1793585466.3205626,
+    "mtime": 1794212499.8707564,
     "ast_hash": "2197b8e4d7b9924591622a792ec86e82",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\grpc\\generated\\config\\mic_bluetooth_pb2.py": {
-    "mtime": 1793585466.3205626,
-    "ast_hash": "a9a83a238f59f590f3d0184ef32fc1d1",
+    "mtime": 1794212499.8717704,
+    "ast_hash": "5d6e0f538ace9a0b1ae9741e53b36cf0",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\grpc\\generated\\config\\mic_bluetooth_pb2_grpc.py": {
-    "mtime": 1793585466.321568,
-    "ast_hash": "c4fff8a652c54d64a4673dfd9a926916",
+    "mtime": 1794212499.8717704,
+    "ast_hash": "5488f4ef4b21a0ce254306b28dcddbfc",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\robot\\services\\robot_meeting_mode_service.py": {
@@ -6125,8 +6105,8 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\robot\\services\\robot_mic_bluetooth_service.py": {
-    "mtime": 1793585294.668819,
-    "ast_hash": "f61999d0442c519e2e172a0c16f4532d",
+    "mtime": 1794212351.0821836,
+    "ast_hash": "f601ff6d55878d79a6d90996b7955686",
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\aiDoc\\memory\\business\\2026-10-29_robot-mic-bluetooth-status.md": {
@@ -6140,8 +6120,208 @@
     "semantic_hash": ""
   },
   "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\aiDoc\\memory\\long-term\\git-commit-message.md": {
-    "mtime": 1793676412.8790367,
-    "ast_hash": "eb858e775c1a79b74f0cfa9727d50ab5",
+    "mtime": 1797829189.4181006,
+    "ast_hash": "08c13fd2a4d00f09667aafe5dfe5699d",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\build.sh": {
+    "mtime": 1797909067.1089087,
+    "ast_hash": "c0c001a80eabc67b6d0c9ad660d824c3",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\database\\alembic\\versions\\0021_add_meeting_minute_tables.py": {
+    "mtime": 1797829276.2365525,
+    "ast_hash": "a4261f2cafc50559fe8eb71bc757cbfa",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\database\\alembic\\versions\\0022_seed_meeting_minutes_menu.py": {
+    "mtime": 1797829276.25684,
+    "ast_hash": "1e87c7947d3759a51ea004f5dd711fe0",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\database\\alembic\\versions\\0023_remove_meeting_voiceprint_bluetooth_menu.py": {
+    "mtime": 1797829276.2738674,
+    "ast_hash": "c8dbd7941d3abdb34559c821e22db5df",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\database\\alembic\\versions\\0024_add_volume_control_to_robot_voice_config.py": {
+    "mtime": 1797829276.2826102,
+    "ast_hash": "28c3e698e02f7c49e27c757ea5c08160",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\database\\models\\business\\meeting_minute.py": {
+    "mtime": 1797829276.2966015,
+    "ast_hash": "1037d62136e9c23f43afc5c3c8d9d234",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\database\\models\\business\\meeting_minute_segment.py": {
+    "mtime": 1797829276.2976086,
+    "ast_hash": "6b58d2171a58929ea536815dab88138c",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\database\\models\\business\\meeting_minute_speaker.py": {
+    "mtime": 1797829276.3097024,
+    "ast_hash": "18da8d76b774090ee3beb5414be76426",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\meeting\\router.py": {
+    "mtime": 1797829189.444995,
+    "ast_hash": "0211811fe8b544b617fd616251b0a7e9",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\meeting\\__init__.py": {
+    "mtime": 1797829189.4392195,
+    "ast_hash": "33171c06566abdcccd4865dce99810bb",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\meeting\\endpoints\\agent.py": {
+    "mtime": 1797829189.441233,
+    "ast_hash": "d83b3a8245d00c5b2edfb3dad414670b",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\meeting\\endpoints\\minutes.py": {
+    "mtime": 1797829189.443232,
+    "ast_hash": "05e98b34f8339d22b8b551c27607e63e",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\meeting\\endpoints\\__init__.py": {
+    "mtime": 1797829189.4402323,
+    "ast_hash": "27ce6fa2adf4de5aefc74dae1b03349b",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\meeting\\schemas\\agent.py": {
+    "mtime": 1797829189.4480088,
+    "ast_hash": "776ab9e8680b91f3ea7baa118562eb2f",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\meeting\\schemas\\minutes.py": {
+    "mtime": 1797829189.4480088,
+    "ast_hash": "23c277f763af44608d088ce1f5f096fe",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\meeting\\schemas\\__init__.py": {
+    "mtime": 1797829189.4470088,
+    "ast_hash": "33171c06566abdcccd4865dce99810bb",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\meeting\\services\\minute_service.py": {
+    "mtime": 1797829189.451532,
+    "ast_hash": "71c9974639dc22cde61bf5609fe845cd",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\modules\\meeting\\services\\__init__.py": {
+    "mtime": 1797829189.4505336,
+    "ast_hash": "33171c06566abdcccd4865dce99810bb",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\components\\custom\\meeting-audio.vue": {
+    "mtime": 1797829189.8207738,
+    "ast_hash": "a174b5c07b77f65fae6f8912e63a4496",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\service\\api\\meeting.ts": {
+    "mtime": 1797829189.831243,
+    "ast_hash": "7dd55ccca8cc01a078e31e3d06654e25",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\typings\\api\\meeting.d.ts": {
+    "mtime": 1797829189.8343828,
+    "ast_hash": "ae7e7244d5933d5ab92abe4d0d9de520",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\utils\\meeting.ts": {
+    "mtime": 1797829189.8398874,
+    "ast_hash": "a9219924878ad849fafadeec403c17a0",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\src\\views\\meeting\\minutes\\index.vue": {
+    "mtime": 1797829189.842407,
+    "ast_hash": "6122bfafc91e39695ef5263b382caf16",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\aiDoc\\memory\\business\\2026-11-09_robot-mic-bluetooth-connect-disconnect.md": {
+    "mtime": 1794212351.0580678,
+    "ast_hash": "4d130bc2bf6eed0d7a75df6e7b3045d2",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\aiDoc\\memory\\business\\2026-12-01_meeting-minutes-2.0.md": {
+    "mtime": 1797829189.4135756,
+    "ast_hash": "659054c998ca670e2e78e2e94cc74bc0",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\aiDoc\\memory\\business\\2026-12-18_volume-control.md": {
+    "mtime": 1797829189.4140856,
+    "ast_hash": "7394ec60a417d340fd2309fdb21568a5",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\aiDoc\\memory\\business\\2026-12-21_frontend-build-package.md": {
+    "mtime": 1797912260.2587397,
+    "ast_hash": "9bcb4cdf89d778de60e73654949645f5",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\docs\\deployment.md": {
+    "mtime": 1797909159.6644664,
+    "ast_hash": "31071136a3575d96ca600a76bde3dce1",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 28.png": {
+    "mtime": 1797829189.696597,
+    "ast_hash": "a2e4b6d2575ad548bd4f2d5958508279",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 29.png": {
+    "mtime": 1797829189.7134187,
+    "ast_hash": "b0a11be90dc0c701f48ade1b363de589",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 30.png": {
+    "mtime": 1797829189.729143,
+    "ast_hash": "41f05fcaad0cde40e5cb6bf707bb611f",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 31.png": {
+    "mtime": 1797829189.7356706,
+    "ast_hash": "a076e0e16bd0d5db3904d7659a5c91f2",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 32.png": {
+    "mtime": 1797829189.7396903,
+    "ast_hash": "e9a2121f3418807e9824c5b374b84cc2",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\frontend\\public\\manual-files\\\u56fe\u7247\u548c\u9644\u4ef6\\image 33.png": {
+    "mtime": 1797829189.7447078,
+    "ast_hash": "1aed77a836079d7e1e487492ab6a9c3a",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\migration_runner.py": {
+    "mtime": 1797842266.537639,
+    "ast_hash": "c3d375412f7c5c8d9708a40683164551",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\backend\\standalone_main.py": {
+    "mtime": 1797842275.6954787,
+    "ast_hash": "8c6932718328af01106af5020abdaa52",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\doc\\db\\database-design.md": {
+    "mtime": 1797836273.403364,
+    "ast_hash": "7f70a1c930929216ec69b0f0a9cf3127",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\docs\\standalone-deployment.md": {
+    "mtime": 1797912299.5381112,
+    "ast_hash": "9f002e796cd884f026c11bff581e8a95",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\doc\\db\\database-design.pdf": {
+    "mtime": 1797841551.7586913,
+    "ast_hash": "9187f1f054488ac8a91d822e91d0e442",
+    "semantic_hash": ""
+  },
+  "D:\\project\\SpatialtemporalAi\\Wujie-Jilin-Admin\\deploy\\standalone.sh": {
+    "mtime": 1797912295.4074743,
+    "ast_hash": "dc24092c9dec35a14ab4994e241013fc",
     "semantic_hash": ""
   }
 }

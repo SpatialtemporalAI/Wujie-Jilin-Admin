@@ -8,6 +8,7 @@
 
 ## 业务需求记忆
 
+- [2026-12-21 前后端编译打包与位置配置](./business/2026-12-21_frontend-build-package.md) — `build.sh` 分别生成前端 Vite 产物与后端 Nuitka standalone 压缩包，支持源码、构建和输出位置配置
 - [2026-12-18 参数配置·语音合成新增「音量控制」](./business/2026-12-18_volume-control.md) — `robot_voice_config` 加 `backpack_volume`(70)/`bgm_volume`(30)（3.0 迁移 0023 / 2.0 迁移 0024）；独立「音量控制」卡片（语音交互音量 + BGM 音量，0-100，0 静音），移除原 TTS 音量滑块；TTSConfigChangedRequest 加 5/6 号字段随 TTS 推送
 - [2026-10-30 固定 ID 的内置八段锦任务](./business/2026-10-30_builtin-baduanjin-task.md) — 0020 将八段锦1111迁移为 id=1/八段锦/is_builtin=true 并种子化；任务管理仅允许启动和 robot_ids 更新，执行列表暂停/恢复/停止同普通任务；列表内置优先，编辑抽屉仅机器人可改；2026-11-02 内置标签改蓝、背景音乐选择器禁用
 - [2026-10-29 表演任务执行详情展示任务内容和步骤](./business/2026-10-29_performance-task-detail-steps.md) — 详情抽屉时间线展示动作/音乐/播放次数/套间间隔并复用巡逻 points_status 显示步骤执行状态；后端将历史快照 sets 规范化为 performance_steps，保留新格式且不覆盖历史；选项失败回退原始标识

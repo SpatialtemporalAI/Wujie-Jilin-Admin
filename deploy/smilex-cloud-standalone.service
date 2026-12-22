@@ -1,0 +1,30 @@
+[Unit]
+Description=Wujie-Jilin-Admin Standalone Backend
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=smilex
+Group=smilex
+WorkingDirectory=/opt/smilex-cloud/backend
+EnvironmentFile=/opt/smilex-cloud/backend/.env.prod
+Environment=ENVIR=prod
+Environment=HOST=127.0.0.1
+Environment=PORT=8000
+Environment=LOG_LEVEL=info
+ExecStart=/opt/smilex-cloud/backend/standalone/smilex-backend
+Restart=always
+RestartSec=5
+KillMode=mixed
+KillSignal=SIGINT
+TimeoutStopSec=30
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/smilex-cloud/backend /var/log/smilex_cloud
+
+[Install]
+WantedBy=multi-user.target

@@ -48,6 +48,11 @@ dependencies = [
     "imageio-ffmpeg>=0.6.0",
 ]
 
+[dependency-groups]
+build = [
+    "nuitka>=2.7",
+]
+
 [tool.uv.workspace]
 members = [
     "Wujie-jilin-admin",

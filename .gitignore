@@ -16,6 +16,8 @@ node_modules
 # 构建产物
 dist
 dist-ssr
+dist-packages
+backend/.nuitka/
 
 # 测试覆盖
 coverage
