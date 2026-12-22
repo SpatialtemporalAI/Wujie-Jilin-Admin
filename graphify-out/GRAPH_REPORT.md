@@ -1,16 +1,16 @@
 # Graph Report - Wujie-Jilin-Admin  (2026-12-22)
 
 ## Corpus Check
-- 1129 files · ~1,428,665 words
+- 1129 files · ~1,428,707 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 12843 nodes · 23878 edges · 1953 communities (987 shown, 966 thin omitted)
+- 12843 nodes · 23878 edges · 1955 communities (989 shown, 966 thin omitted)
 - Extraction: 67% EXTRACTED · 33% INFERRED · 0% AMBIGUOUS · INFERRED: 7841 edges (avg confidence: 0.52)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a3f70c54`
+- Built from commit: `f201c69c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -1596,8 +1596,10 @@
 - [[_COMMUNITY_Community 1889|Community 1889]]
 - [[_COMMUNITY_Community 1890|Community 1890]]
 - [[_COMMUNITY_Community 1891|Community 1891]]
+- [[_COMMUNITY_Community 1892|Community 1892]]
 - [[_COMMUNITY_Community 1893|Community 1893]]
 - [[_COMMUNITY_Community 1894|Community 1894]]
+- [[_COMMUNITY_Community 1895|Community 1895]]
 - [[_COMMUNITY_Community 1900|Community 1900]]
 - [[_COMMUNITY_Community 1901|Community 1901]]
 - [[_COMMUNITY_Community 1905|Community 1905]]
@@ -1690,7 +1692,7 @@
 - **App Branding and Identity Assets** — favicon_app_brand_icon, logo_sidebar_brand, banner_dashboard_hero, soybean_mascot [INFERRED 0.80]
 - **Feather-style Action Icons** — activity_heartbeat_icon, copy_clipboard_icon, cast_screencast_icon, heart_favorite_icon, wind_airflow_icon, at_sign_email_icon [INFERRED 0.85]
 
-## Communities (1953 total, 966 thin omitted)
+## Communities (1955 total, 966 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.05
@@ -1777,8 +1779,8 @@ Cohesion: 0.05
 Nodes (60): str, str, int, BaseEntity, 按 meeting_no 幂等上报：已存在则覆盖更新，不存在则新建, report_meeting_minute(), AgentMinuteReportPayload, AgentMinuteReportResponse (+52 more)
 
 ### Community 21 - "Community 21"
-Cohesion: 0.11
-Nodes (69): AsyncSession, int, MyNoticeQueryParams, PageRequest, Request, SysNoticeCreate, SysNoticeQueryParams, SysNoticeUpdate (+61 more)
+Cohesion: 0.10
+Nodes (74): str, AsyncSession, int, MyNoticeQueryParams, PageRequest, Request, SysNoticeCreate, SysNoticeQueryParams (+66 more)
 
 ### Community 22 - "Community 22"
 Cohesion: 0.07
@@ -1794,7 +1796,7 @@ Nodes (34): _is_multi_tenant_enabled(), 获取当前认证的用户（同一请�
 
 ### Community 25 - "Community 25"
 Cohesion: 0.08
-Nodes (30): async_sessionmaker, AsyncEngine, Any, AsyncSession, bool, DatabaseModel, str, AsyncDatabaseManager (+22 more)
+Nodes (28): async_sessionmaker, AsyncEngine, Any, AsyncSession, bool, DatabaseModel, str, AsyncDatabaseManager (+20 more)
 
 ### Community 26 - "Community 26"
 Cohesion: 0.29
@@ -1913,8 +1915,8 @@ Cohesion: 0.07
 Nodes (27): int, PointProgressStatus, ProgressDetail, 启动任务结果（多机器人逐个下发 gRPC 后的聚合）      播报任务关联多台机器人时，无需全部在线：在线机器人逐个下发，     离线/gRPC 失败, 任务执行记录查询参数      注意：字段统一使用最基础的 Optional[str] 而非 Annotated[Optional[int], Before, 启动任务结果（多机器人逐个下发 gRPC 后的聚合）      播报任务关联多台机器人时，无需全部在线：在线机器人逐个下发，     离线/gRPC 失败, 启动任务结果（多机器人逐个下发 gRPC 后的聚合）      播报任务关联多台机器人时，无需全部在线：在线机器人逐个下发，     离线/gRPC 失败, 执行记录详情响应（task_definition 完整展开） (+19 more)
 
 ### Community 55 - "Community 55"
-Cohesion: 0.13
-Nodes (17): Any, DatabaseModel, str, Any, DatabaseModel, 构建数据库连接关键字参数          Returns:             连接参数字典, 构建数据库连接关键字参数          Returns:             连接参数字典, 构建数据库连接关键字参数          Returns:             连接参数字典 (+9 more)
+Cohesion: 0.12
+Nodes (19): Any, DatabaseModel, str, Any, DatabaseModel, 构建数据库连接关键字参数          Returns:             连接参数字典, 构建数据库连接关键字参数          Returns:             连接参数字典, 构建数据库连接关键字参数          Returns:             连接参数字典 (+11 more)
 
 ### Community 56 - "Community 56"
 Cohesion: 0.11
@@ -1930,11 +1932,11 @@ Nodes (29): AuthorizationError, Any, Exception, FastAPI, HTTPException, str, byt
 
 ### Community 59 - "Community 59"
 Cohesion: 0.07
-Nodes (92): AsyncSession, int, PageRequest, Request, 获取当前用户可分配的菜单权限树（含按钮）。     用于角色权限分配时，只展示当前用户自身拥有的菜单和按钮。, SysMenuCreate, SysMenuQueryParams, SysMenuUpdate (+84 more)
+Nodes (89): AsyncSession, int, PageRequest, Request, 获取当前用户可分配的菜单权限树（含按钮）。     用于角色权限分配时，只展示当前用户自身拥有的菜单和按钮。, SysMenuCreate, SysMenuQueryParams, SysMenuUpdate (+81 more)
 
 ### Community 60 - "Community 60"
-Cohesion: 0.18
-Nodes (10): str, McpContext, str, TextContent, ToolParam, McpHttpClient, QueryDictionaries, tool_description() (+2 more)
+Cohesion: 0.24
+Nodes (8): McpContext, str, TextContent, ToolParam, QueryDictionaries, tool_description(), tool_name(), tool_params()
 
 ### Community 61 - "Community 61"
 Cohesion: 0.12
@@ -1977,8 +1979,8 @@ Cohesion: 0.12
 Nodes (17): compilerOptions, allowSyntheticDefaultImports, baseUrl, esModuleInterop, forceConsistentCasingInFileNames, jsx, lib, module (+9 more)
 
 ### Community 71 - "Community 71"
-Cohesion: 0.16
-Nodes (13): McpContext, TextContent, McpContext, str, TextContent, ToolParam, McpContext, McpTool (+5 more)
+Cohesion: 0.18
+Nodes (10): str, McpContext, str, TextContent, ToolParam, McpHttpClient, CreateMenu, tool_description() (+2 more)
 
 ### Community 72 - "Community 72"
 Cohesion: 0.12
@@ -1997,8 +1999,8 @@ Cohesion: 0.13
 Nodes (20): FastMCP, str, str, create_manage_app(), get_all_tools(), get_tool(), register_tool(), tool_description() (+12 more)
 
 ### Community 76 - "Community 76"
-Cohesion: 0.07
-Nodes (89): 创建一个权限校验依赖项      Args:         permission_code: 权限标识码，如 "sys:menu:add"      Retu, 创建一个权限校验依赖项      Args:         permission_code: 权限标识码，如 "sys:menu:add", 创建一个权限校验依赖项，只要拥有任意一个权限码即通过（OR 关系）。      用于同一接口被多个页面共享、且各自有独立权限码的场景，     例如 sc, require_any_permission(), require_permission(), str, AsyncSession, int (+81 more)
+Cohesion: 0.08
+Nodes (77): AsyncSession, int, PageRequest, Request, SysRoleCreate, SysRoleQueryParams, SysRoleUpdate, SysUser (+69 more)
 
 ### Community 77 - "Community 77"
 Cohesion: 0.15
@@ -2029,8 +2031,8 @@ Cohesion: 0.20
 Nodes (9): 任务场景筛选显示与地图编辑器场景名, 前端, 后端, 涉及范围, 状态, 相关文件, 约束与备注, 记录日期 (+1 more)
 
 ### Community 84 - "Community 84"
-Cohesion: 0.17
-Nodes (13): str, TextContent, McpContext, str, TextContent, ToolParam, text_result(), text_result_error() (+5 more)
+Cohesion: 0.16
+Nodes (13): McpContext, TextContent, McpContext, str, TextContent, ToolParam, McpContext, McpTool (+5 more)
 
 ### Community 85 - "Community 85"
 Cohesion: 0.26
@@ -2169,8 +2171,8 @@ Cohesion: 0.17
 Nodes (7): FastAPI, str, _import_model(), MultiTenantPlugin, 在 alembic autogenerate 前调用。         导入插件模型 → 注册到 Base.metadata。         给已有模型的, 安装：创建默认租户，迁移现有数据，分配超级管理员，种子菜单。         要求 alembic 迁移已执行（表和列已存在）。, PluginBase
 
 ### Community 119 - "Community 119"
-Cohesion: 0.24
-Nodes (8): McpContext, str, TextContent, ToolParam, CodeExecute, tool_description(), tool_name(), tool_params()
+Cohesion: 0.17
+Nodes (13): str, TextContent, McpContext, str, TextContent, ToolParam, text_result(), text_result_error() (+5 more)
 
 ### Community 120 - "Community 120"
 Cohesion: 0.24
@@ -2657,8 +2659,8 @@ Cohesion: 0.05
 Nodes (36): 1. 接入流程, 2.1 统一响应结构, 2.2 错误码, 2. 通用约定, 3.1 请求头, 3.2 签名算法, 3.3 防重放, 3. 鉴权机制（HMAC-SHA256） (+28 more)
 
 ### Community 538 - "Community 538"
-Cohesion: 0.20
-Nodes (10): dragStartSliderX, dragStartX, endDrag(), getMaxX(), handleRefresh(), isDragging, onDrag(), resetSlider() (+2 more)
+Cohesion: 0.22
+Nodes (9): dragStartSliderX, dragStartX, getMaxX(), handleRefresh(), isDragging, onDrag(), resetSlider(), sliderX (+1 more)
 
 ### Community 539 - "Community 539"
 Cohesion: 0.18
@@ -2861,8 +2863,8 @@ Cohesion: 0.20
 Nodes (9): 任务固化场景地图字段, 前端, 后端, 涉及范围, 状态, 相关文件, 约束与备注, 记录日期 (+1 more)
 
 ### Community 589 - "Community 589"
-Cohesion: 0.16
-Nodes (14): handleClickMask(), add(), batchDelete(), canShowDelete, refresh(), emit(), locateRobot(), formData (+6 more)
+Cohesion: 0.15
+Nodes (15): handleClickMask(), add(), batchDelete(), canShowDelete, refresh(), endDrag(), emit(), locateRobot() (+7 more)
 
 ### Community 590 - "Community 590"
 Cohesion: 0.25
@@ -4308,6 +4310,10 @@ Nodes (11): 7.1 机器人 gRPC 配置, 7.2 播报步骤, 7.3 表演步骤, 7.4 �
 Cohesion: 0.33
 Nodes (4): str, str, sanitize_rich_text(), sanitize_content()
 
+### Community 1892 - "Community 1892"
+Cohesion: 0.33
+Nodes (5): 创建一个权限校验依赖项      Args:         permission_code: 权限标识码，如 "sys:menu:add"      Retu, 创建一个权限校验依赖项      Args:         permission_code: 权限标识码，如 "sys:menu:add", 创建一个权限校验依赖项，只要拥有任意一个权限码即通过（OR 关系）。      用于同一接口被多个页面共享、且各自有独立权限码的场景，     例如 sc, require_any_permission(), require_permission()
+
 ### Community 1893 - "Community 1893"
 Cohesion: 0.36
 Nodes (8): str, batch_fix_imports(), batch_generate_grpc(), fix_imports(), 修复生成文件中的导入路径，精确匹配import和from...import语法, 批量生成指定目录下所有.proto文件的Python代码      :param proto_dir: 存放.proto文件的目录     :param, main(), Path
@@ -4315,6 +4321,10 @@ Nodes (8): str, batch_fix_imports(), batch_generate_grpc(), fix_imports(), 修�
 ### Community 1894 - "Community 1894"
 Cohesion: 0.50
 Nodes (3): blob, link, url
+
+### Community 1895 - "Community 1895"
+Cohesion: 0.80
+Nodes (5): Select, SysUserQueryParams, _apply_user_filters(), build_user_list_query(), build_user_query()
 
 ### Community 1900 - "Community 1900"
 Cohesion: 0.67
