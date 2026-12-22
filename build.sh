@@ -71,7 +71,12 @@ package_artifact() {
         exit 1
     fi
 
-    if ! tar -czf "${temp_package}" -C "${source_parent}" "${source_name}"; then
+    if ! tar \
+        --exclude='graphify-out' \
+        --exclude='*/graphify-out' \
+        --exclude='.graphify_*' \
+        --exclude='*/.graphify_*' \
+        -czf "${temp_package}" -C "${source_parent}" "${source_name}"; then
         rm -f "${temp_package}"
         error "打包失败: ${artifact_prefix}"
         exit 1

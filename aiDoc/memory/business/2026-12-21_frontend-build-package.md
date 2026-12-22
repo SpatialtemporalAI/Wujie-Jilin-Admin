@@ -34,6 +34,7 @@
 - `NUITKA_JOBS` 配置 C 编译并发，默认 2，避免 Windows 高并发编译耗尽资源。
 - `PACKAGE_DIR` 配置默认压缩包目录，命令行参数 `output_dir` 可临时覆盖。
 - 后端编译后自动执行 `--check` 和 `--migrate-heads`，确认应用路由及包内迁移版本能够加载。
+- 压缩时显式排除 `graphify-out/` 和 `.graphify_*`，知识图谱不进入部署包。
 - 更新 `README.md`、`.gitignore` 和业务需求索引。
 
 ## 约束与备注

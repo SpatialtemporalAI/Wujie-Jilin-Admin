@@ -392,7 +392,7 @@ sudo systemctl reload nginx
 - [ ] 后端包包含 `standalone/smilex-backend`。
 - [ ] 后端包包含 `standalone/config/`、`standalone/static/captcha/`、`standalone/grpc/generated/` 和 `standalone/database/seed_assets/`。
 - [ ] 编译后的后端程序执行 `--check` 和 `--migrate-heads` 成功。
-- [ ] 两个压缩包均不包含 `.env.prod`、`alembic.ini`、外部迁移源码、上传文件或运行日志。
+- [ ] 两个压缩包均不包含 `.env.prod`、`alembic.ini`、外部迁移源码、上传文件、运行日志、`graphify-out/` 或 `.graphify_*` 文件。
 
 ### 运行验收
 
