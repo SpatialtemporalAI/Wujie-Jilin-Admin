@@ -50,7 +50,8 @@ dependencies = [
 
 [dependency-groups]
 build = [
-    "nuitka>=2.7",
+    # Nuitka 4.4 treats ldd's exit code for the static FFmpeg wheel binary as fatal.
+    "nuitka>=2.7,<4.4",
 ]
 
 [tool.uv.workspace]

@@ -17,7 +17,8 @@
 - `backend/pyproject.toml` 新增独立 `build` 依赖组，引入 Nuitka；生产默认依赖组不增加该构建工具。
 - 新增 `backend/migration_runner.py`，将 0001–0024 Alembic 版本模块注册为编译后的 RevisionMap，通过 `--migrate-current`、`--migrate-heads`、`--migrate` 查询和执行迁移，无需外部迁移源码或 `alembic.ini`。
 - 数据库连接读取后端现有 `.env.prod`，包内迁移支持全部历史升级路径和 0019 音频种子资源。
-- 构建时显式包含动态加载的第一方模块、gRPC 生成模块、日志配置、验证码静态资源及 imageio-ffmpeg 数据。
+- 构建时显式包含动态加载的第一方模块、gRPC 生成模块、日志配置及验证码静态资源。FFmpeg 由 Nuitka 自带的 imageio-ffmpeg 配置作为可执行文件收集。
+- Nuitka 锁定在 4.3.5。4.4 起会因静态 FFmpeg 的 `ldd` 返回非零退出码而中止 Linux 构建，升级前需重新验证 standalone 打包及包内 FFmpeg 执行。
 
 ### 前端
 

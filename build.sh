@@ -157,7 +157,6 @@ build_backend() {
         --include-package=modules
         --include-package=plugins
         --include-package=imageio_ffmpeg
-        --include-package-data=imageio_ffmpeg
         --include-package-data=aliyunsdkcore
         "--include-data-dir=${BACKEND_DIR}/config=config"
         "--include-data-dir=${BACKEND_DIR}/static=static"

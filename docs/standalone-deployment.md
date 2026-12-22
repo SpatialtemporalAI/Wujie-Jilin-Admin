@@ -410,6 +410,7 @@ sudo systemctl reload nginx
 | 现象 | 检查位置 |
 | --- | --- |
 | Nuitka 提示找不到动态模块 | 在 `build.sh` 的 Nuitka 参数中补充对应 `--include-module` 或 `--include-package` |
+| Nuitka 对 `ffmpeg-linux-*` 报 `ldd` 失败 | 在仓库根目录运行 `bash build.sh --backend-only`，脚本会同步 `backend/uv.lock` 锁定的 Nuitka 4.3.5。Nuitka 4.4 会把静态 FFmpeg 的 `ldd` 非零退出码视为致命错误 |
 | 新增迁移后 `--migrate-heads` 未变化 | 将新模块路径加入 `backend/migration_runner.py` 的 `MIGRATION_MODULES`，重新构建后端包 |
 | 启动后提示缺少配置或图片 | 检查 `standalone/config/`、`standalone/static/` 以及对应 `--include-data-dir` |
 | gRPC 生成模块加载失败 | 检查 `standalone/grpc/generated/` 和 `backend/app/grpc/generated/` 路径桥接 |
