@@ -8,8 +8,9 @@ import asyncio
 import json
 import logging
 import os
+import types
 from datetime import datetime, timezone
-from typing import List, Tuple
+from typing import List, Tuple, Union, get_args, get_origin
 
 from sqlalchemy import select, func, update
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -35,6 +36,31 @@ EXPORT_TIMEOUT_SECONDS = 600
 
 def _ensure_export_dir():
     os.makedirs(EXPORT_DIR, exist_ok=True)
+
+
+def _is_str_annotation(annotation) -> bool:
+    if annotation is str:
+        return True
+    origin = get_origin(annotation)
+    if origin in (Union, types.UnionType):
+        return str in get_args(annotation)
+    return False
+
+
+def _normalize_query_params_dict(params_cls, raw: dict) -> dict:
+    """JSON 查询参数里数字型 ID 可能以 int 提交（如 robot_id），
+    而 QueryParams 中声明为 str 的字段在 Pydantic v2 下不会自动 int→str，
+    这里按字段注解统一转成字符串，避免异步导出任务重建参数时校验失败。
+    """
+    normalized = dict(raw)
+    model_fields = getattr(params_cls, "model_fields", None)
+    if not model_fields:
+        return normalized
+    for name, field in model_fields.items():
+        value = normalized.get(name)
+        if value is not None and not isinstance(value, str) and _is_str_annotation(field.annotation):
+            normalized[name] = str(value)
+    return normalized
 
 
 def _resolve_columns_and_config(db: AsyncSession, task: SysExportTask):
@@ -165,6 +191,8 @@ class ExportTaskService:
                 else:
                     query_params_dict = json.loads(task.query_params_json)
                     params_cls = config.query_params_class
+                    if params_cls:
+                        query_params_dict = _normalize_query_params_dict(params_cls, query_params_dict)
                     query_params = params_cls(**query_params_dict) if params_cls else query_params_dict
                     query = config.build_query_fn(query_params)
                     result = await db.execute(query)

@@ -8,6 +8,7 @@
 
 ## 业务需求记忆
 
+- [2026-12-23 导出异步任务查询参数数字型 ID 兼容](./business/2026-12-23_export-query-params-type-coercion.md) — 导出任务重建 QueryParams 前按字段注解把 `str`/`Optional[str]` 字段的非字符串标量转成字符串，修复语音问诊 `robot_id` 等 int 值导致的异步导出失败
 - [2026-12-23 登录密码校验与修改密码校验统一](./business/2026-12-23_login-password-validation-aligned.md) — 登录页密码规则由 `REG_PWD`（`\w{6,18}`）改为与修改密码一致：必填 + 6-20 位、不限字符集，修复特殊字符/长密码改密后无法登录
 - [2026-12-23 任务列表新增「定时/无定时」筛选](./business/2026-12-23_task-schedule-filter.md) — `TaskQueryParams` 新增 `schedule_enabled`（`1` 定时 / `2` 无定时，parse_optional_bool_value 解析）→ `Task.schedule_enabled` 过滤；前端 task-search 新增「定时状态」下拉
 - [2026-12-23 任务筛选·地图与机器人筛选项解除关联](./business/2026-12-23_task-filter-map-robot-independent.md) — 任务列表与执行记录筛选的地图/机器人下拉改为互相独立：移除按地图过滤机器人、切换地图清空机器人的联动，均直接使用全量选项
