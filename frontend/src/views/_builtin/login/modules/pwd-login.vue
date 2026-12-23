@@ -69,11 +69,19 @@ watch(rememberMe, checked => {
 
 const rules = computed<Record<keyof FormModel, App.Global.FormRule[]>>(() => {
   // inside computed to make locale reactive, if not apply i18n, you can define it without computed
-  const { formRules } = useFormRules();
+  const { formRules, defaultRequiredRule } = useFormRules();
 
   return {
     userName: formRules.userName,
-    password: formRules.pwd
+    password: [
+      defaultRequiredRule,
+      {
+        min: 6,
+        max: 20,
+        trigger: ['input', 'blur'],
+        message: $t('page.manage.user.form.passwordLength')
+      }
+    ]
   };
 });
 

@@ -8,6 +8,7 @@
 
 ## 业务需求记忆
 
+- [2026-12-23 登录密码校验与修改密码校验统一](./business/2026-12-23_login-password-validation-aligned.md) — 登录页密码规则由 `REG_PWD`（`\w{6,18}`）改为与修改密码一致：必填 + 6-20 位、不限字符集，修复特殊字符/长密码改密后无法登录
 - [2026-12-23 任务列表新增「定时/无定时」筛选](./business/2026-12-23_task-schedule-filter.md) — `TaskQueryParams` 新增 `schedule_enabled`（`1` 定时 / `2` 无定时，parse_optional_bool_value 解析）→ `Task.schedule_enabled` 过滤；前端 task-search 新增「定时状态」下拉
 - [2026-12-23 任务筛选·地图与机器人筛选项解除关联](./business/2026-12-23_task-filter-map-robot-independent.md) — 任务列表与执行记录筛选的地图/机器人下拉改为互相独立：移除按地图过滤机器人、切换地图清空机器人的联动，均直接使用全量选项
 - [2026-12-18 参数配置·语音合成新增「音量控制」](./business/2026-12-18_volume-control.md) — `robot_voice_config` 加 `backpack_volume`(70)/`bgm_volume`(30)（迁移 0023）；语音合成设置卡片新增音量控制区块（0-100，0 静音）；TTSConfigChangedRequest 加 5/6 号字段随 TTS 推送
