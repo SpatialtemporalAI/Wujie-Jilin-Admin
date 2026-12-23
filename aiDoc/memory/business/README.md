@@ -122,3 +122,4 @@
 - [2026-12-23 任务列表新增「定时/无定时」筛选](./2026-12-23_task-schedule-filter.md) — 后端 TaskQueryParams 加 schedule_enabled（1 定时 / 2 无定时）并过滤 Task.schedule_enabled；前端任务列表筛选新增「定时状态」下拉
 - [2026-12-23 登录密码校验与修改密码校验统一](./2026-12-23_login-password-validation-aligned.md) — 登录页密码规则不再用 REG_PWD（\w{6,18}），改为与修改密码一致的必填 + 6-20 位长度校验（无字符集限制）
 - [2026-12-23 导出异步任务查询参数数字型 ID 兼容](./2026-12-23_export-query-params-type-coercion.md) — export_task_service 重建 QueryParams 前把 str/Optional[str] 字段的非字符串值转字符串，修复语音问诊/机器人事件日志等导出把数字 ID 提交为 int 时的 Pydantic 校验失败
+- [2026-12-23 会议模块按钮级权限显隐优化](./2026-12-23_meeting-button-permission-guards.md) — 声纹注册无 `meeting:voiceprint:add` 隐藏注册表单（保留列表与会议模式查看）；会议纪要无 `meeting:minutes:detail` 隐藏「详情」按钮

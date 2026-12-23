@@ -23,6 +23,9 @@ defineOptions({
 const message = useMessage();
 const { hasAuth } = useAuth();
 
+/** 无新增权限时隐藏注册表单，仅保留列表与会议模式查看 */
+const canRegister = computed(() => hasAuth('meeting:voiceprint:add'));
+
 const ROLE_TYPES = ['主持人', '发言人', '记录员', '旁听'];
 const STATUS_OPTIONS = [
   { label: '注册成功', value: 'success' },
@@ -491,9 +494,12 @@ onBeforeUnmount(() => {
     <NAlert type="info" :bordered="false">
       开启会议模式前，需为每位发言人录入声纹并注册角色，用于会中区分发言人身份。
     </NAlert>
+    <NAlert v-if="!canRegister" type="warning" :bordered="false">
+      当前账号无新增声纹权限，仅支持查看声纹记录与会议模式状态。
+    </NAlert>
 
     <NGrid :cols="24" :x-gap="16" :y-gap="16" responsive="screen" item-responsive>
-      <NGridItem span="24 s:24 m:14">
+      <NGridItem v-if="canRegister" span="24 s:24 m:14">
         <NCard :bordered="false" size="small" class="h-full card-wrapper">
           <template #header>
             <div class="flex-y-center gap-8px">
@@ -575,7 +581,7 @@ onBeforeUnmount(() => {
         </NCard>
       </NGridItem>
 
-      <NGridItem span="24 s:24 m:10">
+      <NGridItem :span="canRegister ? '24 s:24 m:10' : '24'">
         <NCard :bordered="false" size="small" class="h-full card-wrapper">
           <template #header>
             <div class="flex-y-center gap-8px">
