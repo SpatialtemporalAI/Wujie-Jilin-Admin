@@ -168,9 +168,11 @@ const {
 
         return (
           <div class="flex-center gap-8px">
-            <NButton type="primary" ghost size="small" onClick={() => openDetail(row.id)}>
-              详情
-            </NButton>
+            {hasAuth('meeting:minutes:detail') && (
+              <NButton type="primary" ghost size="small" onClick={() => openDetail(row.id)}>
+                详情
+              </NButton>
+            )}
             {hasAuth('meeting:minutes:export') && (
               <NButton size="small" onClick={() => handleExport(row.id)}>
                 导出
