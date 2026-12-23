@@ -8,6 +8,7 @@
 
 ## 业务需求记忆
 
+- [2026-12-23 2.0 角色权限树/菜单树过滤残留声纹与蓝牙菜单](./business/2026-12-23_menu-tree-filter-unsupported-meeting.md) — `MenuService` 所有树/列表查询统一过滤 `meeting_voiceprint*`、`meeting_bluetooth*`，修复角色权限树出现原始 route key
 - [2026-12-23 会议模块按钮级权限显隐优化](./business/2026-12-23_meeting-button-permission-guards.md) — 声纹注册无 `meeting:voiceprint:add` 时隐藏注册表单并提示只读；会议纪要无 `meeting:minutes:detail` 时隐藏「详情」按钮，避免点击才报权限错误
 - [2026-12-23 导出异步任务查询参数数字型 ID 兼容](./business/2026-12-23_export-query-params-type-coercion.md) — 导出任务重建 QueryParams 前按字段注解把 `str`/`Optional[str]` 字段的非字符串标量转成字符串，修复语音问诊 `robot_id` 等 int 值导致的异步导出失败
 - [2026-12-23 登录密码校验与修改密码校验统一](./business/2026-12-23_login-password-validation-aligned.md) — 登录页密码规则由 `REG_PWD`（`\w{6,18}`）改为与修改密码一致：必填 + 6-20 位、不限字符集，修复特殊字符/长密码改密后无法登录

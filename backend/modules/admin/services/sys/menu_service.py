@@ -28,6 +28,25 @@ from modules.admin.schemas.sys.menu import (
 
 logger = logging.getLogger(__name__)
 
+# 2.0 未移植 3.0 的「声纹注册」「蓝牙设备连接」页面。
+# 2.0 与 3.0 共用数据库时 sys_menu 会残留这两条菜单及其按钮，
+# 侧边栏路由已在 RouteService 过滤，这里对菜单/权限树接口统一过滤，
+# 避免角色编辑权限树、菜单管理树出现无法解析的 route.meeting_voiceprint 等原始 key。
+_UNSUPPORTED_MENU_PREFIXES = ("meeting_voiceprint", "meeting_bluetooth")
+_UNSUPPORTED_MENU_COMPONENTS = frozenset({"view.meeting_voiceprint", "view.meeting_bluetooth"})
+_UNSUPPORTED_MENU_PATHS = ("/meeting/voiceprint", "/meeting/bluetooth")
+
+
+def _is_unsupported_menu(menu: SysMenu) -> bool:
+    name = (menu.name or "").strip()
+    if name.startswith(_UNSUPPORTED_MENU_PREFIXES):
+        return True
+    component = (menu.component or "").strip()
+    if component in _UNSUPPORTED_MENU_COMPONENTS:
+        return True
+    path = (menu.path or "").strip()
+    return path.startswith(_UNSUPPORTED_MENU_PATHS)
+
 
 def _type_to_str(menu_type: MenuType) -> str:
     mapping = {MenuType.CATALOG: "1", MenuType.MENU: "2", MenuType.EXTERNAL: "2", MenuType.BUTTON: "3"}
@@ -147,6 +166,8 @@ class MenuService:
         is_system = parse_optional_bool_value(query_params.is_system)
         if is_system is not None:
             conditions.append(SysMenu.is_system == is_system)
+        # 过滤 2.0 未移植的声纹/蓝牙菜单及其按钮
+        conditions.extend(~SysMenu.name.like(f"{prefix}%") for prefix in _UNSUPPORTED_MENU_PREFIXES)
 
         if conditions:
             base_query = base_query.where(and_(*conditions))
@@ -230,7 +251,7 @@ class MenuService:
             base_query = base_query.where(SysMenu.status == status_flag)
 
         result = await db.execute(base_query)
-        menus = result.scalars().all()
+        menus = [m for m in result.scalars().all() if not _is_unsupported_menu(m)]
 
         # 构建菜单字典映射
         menu_map = {}
@@ -703,6 +724,7 @@ class MenuService:
             menus = result.scalars().all()
 
         # 构建菜单树
+        menus = [menu for menu in menus if not _is_unsupported_menu(menu)]
         menu_map = {}
         root_menus = []
 
@@ -815,6 +837,7 @@ class MenuService:
             menus = result.scalars().all()
 
         # 构建菜单树
+        menus = [menu for menu in menus if not _is_unsupported_menu(menu)]
         menu_map = {}
         root_menus = []
 
@@ -911,7 +934,7 @@ class MenuService:
         ).order_by(SysMenu.sort, SysMenu.id)
 
         result = await db.execute(base_query)
-        menus = result.scalars().all()
+        menus = [m for m in result.scalars().all() if not _is_unsupported_menu(m)]
 
         # 转换为响应模型
         menu_map: dict[int, SysMenuResponseData] = {}
