@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import { useDebounceFn } from '@vueuse/core';
 import { fetchGetAllRobots, fetchGetSceneMapList } from '@/service/api';
 
@@ -26,12 +26,7 @@ const enabledOptions = [
 ];
 
 const mapOptions = ref<{ label: string; value: number }[]>([]);
-const robotOptions = ref<{ label: string; value: number; map_id: number | null }[]>([]);
-
-const filteredRobotOptions = computed(() => {
-  if (!model.value.map_id) return robotOptions.value;
-  return robotOptions.value.filter(robot => robot.map_id === model.value.map_id);
-});
+const robotOptions = ref<{ label: string; value: number }[]>([]);
 
 async function loadOptions() {
   const [mapResult, robotResult] = await Promise.all([
@@ -44,20 +39,9 @@ async function loadOptions() {
   if (!robotResult.error && robotResult.data) {
     robotOptions.value = (robotResult.data || []).map(robot => ({
       label: `${robot.name}`,
-      value: robot.id,
-      map_id: robot.map_id ?? null
+      value: robot.id
     }));
   }
-}
-
-function handleMapChange() {
-  if (model.value.robot_id) {
-    const robot = robotOptions.value.find(item => item.value === model.value.robot_id);
-    if (robot?.map_id !== model.value.map_id) {
-      model.value.robot_id = null;
-    }
-  }
-  handleSearch();
 }
 
 function handleSearch() {
@@ -106,11 +90,11 @@ onMounted(() => {
       filterable
       clearable
       :style="{ width: '160px' }"
-      @update:value="handleMapChange"
+      @update:value="handleSearch"
     />
     <NSelect
       v-model:value="model.robot_id"
-      :options="filteredRobotOptions"
+      :options="robotOptions"
       placeholder="机器人"
       filterable
       clearable

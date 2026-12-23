@@ -8,6 +8,7 @@
 
 ## 业务需求记忆
 
+- [2026-12-23 任务筛选·地图与机器人筛选项解除关联](./business/2026-12-23_task-filter-map-robot-independent.md) — 任务列表与执行记录筛选的地图/机器人下拉改为互相独立：移除按地图过滤机器人、切换地图清空机器人的联动，均直接使用全量选项
 - [2026-12-18 参数配置·语音合成新增「音量控制」](./business/2026-12-18_volume-control.md) — `robot_voice_config` 加 `backpack_volume`(70)/`bgm_volume`(30)（迁移 0023）；语音合成设置卡片新增音量控制区块（0-100，0 静音）；TTSConfigChangedRequest 加 5/6 号字段随 TTS 推送
 - [2026-11-25 会议管理（声纹注册 / 会议纪要 / 蓝牙设备连接）](./business/2026-11-25_meeting-management.md) — 新增 meeting 模块与 4 张表（迁移 0021/0022）；浏览器录音→下发 agent 建模；agent 经 `/openapi/v1/meeting/*`（X-Agent-Token）上报音频与纪要（meeting_no 幂等全量覆盖）；三个前端页面 + 权限码与 i18n；蓝牙仅占位
 - [2026-10-30 固定 ID 的内置八段锦任务](./business/2026-10-30_builtin-baduanjin-task.md) — 0020 将八段锦1111迁移为 id=1/八段锦/is_builtin=true 并种子化；任务管理仅允许启动和 robot_ids 更新，执行列表暂停/恢复/停止同普通任务；列表内置优先，编辑抽屉仅机器人可改；2026-11-02 内置标签改蓝、背景音乐选择器禁用
