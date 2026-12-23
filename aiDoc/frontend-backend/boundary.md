@@ -204,6 +204,13 @@
 - 前端：`task-operate-drawer.vue` 巡逻任务单选 `NSelect`（受场景地图约束），播报任务 `multiple` 多选（不受场景约束，且隐藏场景地图输入框与 NAlert 提示）
 - 类型：`robot_ids` 仍为 `number[]`
 
+## 任务管理 · 列表筛选契约
+
+`GET /task/manage/list`（`TaskQueryParams`）支持 `name` / `task_type` / `enabled` / `map_id` / `robot_id` / `schedule_enabled`，各筛选项互相独立组合：
+
+- `schedule_enabled`：`1`（定时，`task.schedule_enabled=true`）/ `2`（无定时，`false`），与 `enabled` 同为 bool→`"1"/"2"` 字符串桥接，后端 `parse_optional_bool_value` 解析、空值/脏值收敛为 None
+- 前端 `task-search.vue` 新增「定时状态」下拉（定时 / 无定时），`task-list-tab.vue` 搜索参数默认 `schedule_enabled: null`
+
 ## 任务管理 · 表演任务契约（养生操/八段锦）
 
 `task_type` 新增取值 `performance`（前后端字符串约定，无枚举类）。行为与播报任务同型：机器人多选、不绑定场景地图、复用定时配置。

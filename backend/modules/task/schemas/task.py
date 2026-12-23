@@ -140,6 +140,7 @@ class TaskQueryParams(BaseReqEntity):
     enabled: Optional[str] = Field(None, description="启用状态")
     robot_id: Optional[str] = Field(None, description="关联机器人ID")
     map_id: Optional[str] = Field(None, description="关联场景地图ID")
+    schedule_enabled: Optional[str] = Field(None, description="定时状态: 1-定时(启用调度), 2-无定时(未启用调度)")
 
 
 class TaskCreate(BaseReqEntity):

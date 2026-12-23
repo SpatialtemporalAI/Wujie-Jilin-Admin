@@ -119,3 +119,4 @@
 - [2026-11-25 会议管理（声纹注册 / 会议纪要 / 蓝牙设备连接）](./2026-11-25_meeting-management.md) — 新增 meeting 模块与 4 张表（迁移 0021/0022）；浏览器录音→下发 agent 建模；agent 经 `/openapi/v1/meeting/*`（X-Agent-Token）上报音频与纪要（meeting_no 幂等全量覆盖）；三个前端页面 + 权限码与 i18n；蓝牙仅占位
 - [2026-12-18 参数配置·语音合成新增「音量控制」](./2026-12-18_volume-control.md) — `robot_voice_config` 加 `backpack_volume`(70)/`bgm_volume`(30)（迁移 0023）；语音合成设置卡片新增音量控制区块（0-100，0 静音）；TTSConfigChangedRequest 加 5/6 号字段随 TTS 推送
 - [2026-12-23 任务筛选：地图与机器人筛选项解除关联](./2026-12-23_task-filter-map-robot-independent.md) — task-search / task-history-search 移除地图与机器人下拉联动（不再按地图过滤机器人、不再切换地图清空机器人），改为互相独立
+- [2026-12-23 任务列表新增「定时/无定时」筛选](./2026-12-23_task-schedule-filter.md) — 后端 TaskQueryParams 加 schedule_enabled（1 定时 / 2 无定时）并过滤 Task.schedule_enabled；前端任务列表筛选新增「定时状态」下拉

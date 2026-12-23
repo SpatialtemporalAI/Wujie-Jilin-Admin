@@ -25,6 +25,11 @@ const enabledOptions = [
   { label: '禁用', value: '2' }
 ];
 
+const scheduleOptions = [
+  { label: '定时', value: '1' },
+  { label: '无定时', value: '2' }
+];
+
 const mapOptions = ref<{ label: string; value: number }[]>([]);
 const robotOptions = ref<{ label: string; value: number }[]>([]);
 
@@ -79,6 +84,14 @@ onMounted(() => {
       v-model:value="model.enabled"
       :options="enabledOptions"
       placeholder="启用状态"
+      clearable
+      :style="{ width: '140px' }"
+      @update:value="handleSearch"
+    />
+    <NSelect
+      v-model:value="model.schedule_enabled"
+      :options="scheduleOptions"
+      placeholder="定时状态"
       clearable
       :style="{ width: '140px' }"
       @update:value="handleSearch"

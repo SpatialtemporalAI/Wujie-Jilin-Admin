@@ -58,6 +58,9 @@ class TaskService:
         enabled = parse_optional_bool_value(query_params.enabled)
         if enabled is not None:
             conditions.append(Task.enabled == enabled)
+        schedule_enabled = parse_optional_bool_value(query_params.schedule_enabled)
+        if schedule_enabled is not None:
+            conditions.append(Task.schedule_enabled == schedule_enabled)
         map_id = parse_optional_int_value(query_params.map_id)
         if map_id is not None:
             conditions.append(Task.map_id == map_id)

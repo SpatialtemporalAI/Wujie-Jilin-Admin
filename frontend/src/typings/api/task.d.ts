@@ -118,6 +118,7 @@ declare namespace Api {
     type TaskSearchParams = CommonType.RecordNullable<
       Pick<Task, 'name' | 'task_type'> & {
         enabled: string | null;
+        schedule_enabled: string | null;
         robot_id?: number;
         map_id?: number;
       } & CommonSearchParams
