@@ -2,7 +2,8 @@
 import { ref } from 'vue';
 import { fetchChangeOwnPassword } from '@/service/api/auth';
 import { useAuthStore } from '@/store/modules/auth';
-import { useFormRules, useNaiveForm } from '@/hooks/common/form';
+import { createPasswordNoChineseRule, useFormRules, useNaiveForm } from '@/hooks/common/form';
+import { allowPasswordInput } from '@/constants/reg';
 import { $t } from '@/locales';
 
 defineOptions({
@@ -31,7 +32,7 @@ const model = ref<Model>({
 });
 
 const rules: Record<keyof Model, App.Global.FormRule[]> = {
-  oldPassword: [defaultRequiredRule],
+  oldPassword: [defaultRequiredRule, createPasswordNoChineseRule()],
   newPassword: [
     defaultRequiredRule,
     {
@@ -39,10 +40,12 @@ const rules: Record<keyof Model, App.Global.FormRule[]> = {
       max: 20,
       trigger: 'blur',
       message: $t('page.manage.user.form.passwordLength')
-    }
+    },
+    createPasswordNoChineseRule()
   ],
   confirmPassword: [
     defaultRequiredRule,
+    createPasswordNoChineseRule(),
     {
       validator: (rule, value) => {
         if (value !== model.value.newPassword) {
@@ -95,6 +98,7 @@ async function handleSubmit() {
           type="password"
           show-password-on="click"
           :maxlength="20"
+          :allow-input="allowPasswordInput"
           :placeholder="$t('page.manage.user.form.oldPassword')"
         />
       </NFormItem>
@@ -104,6 +108,7 @@ async function handleSubmit() {
           type="password"
           show-password-on="click"
           :maxlength="20"
+          :allow-input="allowPasswordInput"
           :placeholder="$t('page.manage.user.form.newPassword')"
         />
       </NFormItem>
@@ -113,6 +118,7 @@ async function handleSubmit() {
           type="password"
           show-password-on="click"
           :maxlength="20"
+          :allow-input="allowPasswordInput"
           :placeholder="$t('page.manage.user.form.confirmPassword')"
         />
       </NFormItem>

@@ -2,9 +2,9 @@
 import { computed, ref, watch } from 'vue';
 import { jsonClone } from '@sa/utils';
 import { enableStatusOptions, userGenderOptions } from '@/constants/business';
-import { REG_EMAIL, REG_PHONE } from '@/constants/reg';
+import { REG_EMAIL, REG_PHONE, allowPasswordInput } from '@/constants/reg';
 import { fetchCreateUser, fetchGetAllRoles, fetchUpdateUser } from '@/service/api';
-import { useFormRules, useNaiveForm } from '@/hooks/common/form';
+import { createPasswordNoChineseRule, useFormRules, useNaiveForm } from '@/hooks/common/form';
 import { $t } from '@/locales';
 
 defineOptions({
@@ -92,7 +92,8 @@ const rules: Record<RuleKey, App.Global.FormRule | App.Global.FormRule[]> = {
       max: 20,
       trigger: ['input', 'blur'],
       message: $t('page.manage.user.form.passwordLength')
-    }
+    },
+    createPasswordNoChineseRule()
   ],
   confirmPassword: [
     {
@@ -106,6 +107,7 @@ const rules: Record<RuleKey, App.Global.FormRule | App.Global.FormRule[]> = {
       trigger: ['input', 'blur'],
       message: $t('page.manage.user.form.passwordLength')
     },
+    createPasswordNoChineseRule(),
     {
       validator: (rule, value) => {
         if (model.value.password !== value) {
@@ -243,6 +245,7 @@ watch(visible, () => {
             v-model:value="model.password"
             type="password"
             :maxlength="20"
+            :allow-input="allowPasswordInput"
             :placeholder="$t('page.manage.user.form.newPassword')"
           />
         </NFormItem>
@@ -255,6 +258,7 @@ watch(visible, () => {
             v-model:value="model.confirmPassword"
             type="password"
             :maxlength="20"
+            :allow-input="allowPasswordInput"
             :placeholder="$t('page.manage.user.form.confirmPassword')"
           />
         </NFormItem>

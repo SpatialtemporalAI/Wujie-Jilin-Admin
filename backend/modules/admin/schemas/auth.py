@@ -2,9 +2,10 @@
 # -*- coding: utf-8 -*-
 
 from typing import Optional, List
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from app.models.common.base import BaseReqEntity
+from .validators import validate_password_no_chinese
 
 
 class LoginPwdModel(BaseReqEntity):
@@ -13,6 +14,11 @@ class LoginPwdModel(BaseReqEntity):
     username: str = Field(..., description="用户名")
     password: str = Field(..., description="密码")
     captcha_token: str | None = Field(None, description="滑块验证码令牌")
+
+    @field_validator("password")
+    @classmethod
+    def validate_password_no_chinese(cls, v: str) -> str:
+        return validate_password_no_chinese(v)
 
 
 class TenantBrief(BaseModel):

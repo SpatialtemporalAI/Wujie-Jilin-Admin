@@ -4,10 +4,13 @@
 
 ## 长期记忆
 
+- [版本与数据库强绑定](./long-term/version-database-isolation.md) — `main`=2.0→`wujie_jinlin_2_0`，`dev3.0`=3.0→`wujie_jinlin_3_0`；真源 `backend/core/version.py`，运行时/Alembic 统一强制归一化
 - [MappedAsDataclass 模型 Optional 字段需 default=None](./long-term/mappedasdataclass-optional-field-default.md) — 否则 dataclass __init__ 把 Optional 字段当必填位置参数，实例化时报 missing、接口 500
 
 ## 业务需求记忆
 
+- [2026-12-23 2.0 / 3.0 版本数据库强制隔离](./business/2026-12-23_version-database-isolation.md) — `core/version.py` 唯一真源 + 子模块 validator 归一化 + Alembic 统一从配置构建 URL + 自动建库 + deploy.sh 打印校验目标库；旧库需一次性 `CREATE DATABASE ... WITH TEMPLATE wujie_jinlin` 复制
+- [2026-12-23 密码输入禁止中文](./business/2026-12-23_password-no-chinese.md) — 前后端双重拦截：后端 Pydantic 校验登录/新增用户/改密字段，前端 `allowPasswordInput` + `createPasswordNoChineseRule` 覆盖登录、改密、用户管理密码入口
 - [2026-12-23 会议模块按钮级权限显隐优化](./business/2026-12-23_meeting-button-permission-guards.md) — 声纹注册无 `meeting:voiceprint:add` 时隐藏注册表单并提示只读；会议纪要无 `meeting:minutes:detail` 时隐藏「详情」按钮，避免点击才报权限错误
 - [2026-12-23 导出异步任务查询参数数字型 ID 兼容](./business/2026-12-23_export-query-params-type-coercion.md) — 导出任务重建 QueryParams 前按字段注解把 `str`/`Optional[str]` 字段的非字符串标量转成字符串，修复语音问诊 `robot_id` 等 int 值导致的异步导出失败
 - [2026-12-23 登录密码校验与修改密码校验统一](./business/2026-12-23_login-password-validation-aligned.md) — 登录页密码规则由 `REG_PWD`（`\w{6,18}`）改为与修改密码一致：必填 + 6-20 位、不限字符集，修复特殊字符/长密码改密后无法登录

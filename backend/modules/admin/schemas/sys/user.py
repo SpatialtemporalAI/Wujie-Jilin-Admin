@@ -7,6 +7,7 @@ from datetime import datetime
 import re
 from app.models.common.base import BaseRespEntity, BaseEntity, BoolField
 from app.models.common.page import PageRequest
+from ..validators import validate_password_no_chinese
 
 
 class SysUserQueryParams(PageRequest):
@@ -58,6 +59,11 @@ class SysUserCreate(BaseEntity):
     avatar: Optional[str] = Field(None, description="头像URL")
     status: bool = Field(True, description="用户状态：True-启用，False-禁用")
     role_ids: List[int] = Field([], description="角色ID列表")
+
+    @field_validator("password")
+    @classmethod
+    def validate_password_no_chinese(cls, v: str) -> str:
+        return validate_password_no_chinese(v)
 
     @field_validator("email")
     @classmethod
@@ -133,6 +139,11 @@ class SysUserPasswordUpdate(BaseEntity):
 
     old_password: Optional[str] = Field(None, description="旧密码")
     new_password: str = Field(..., description="新密码", min_length=6, max_length=20)
+
+    @field_validator("new_password")
+    @classmethod
+    def validate_password_no_chinese(cls, v: str) -> str:
+        return validate_password_no_chinese(v)
 
 
 class SysUserSimpleResponse(BaseRespEntity):

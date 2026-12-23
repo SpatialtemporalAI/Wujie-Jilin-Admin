@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { fetchChangeUserPassword } from '@/service/api/system-manage';
-import { useFormRules, useNaiveForm } from '@/hooks/common/form';
+import { createPasswordNoChineseRule, useFormRules, useNaiveForm } from '@/hooks/common/form';
+import { allowPasswordInput } from '@/constants/reg';
 import { $t } from '@/locales';
 
 interface Props {
@@ -44,10 +45,12 @@ const rules: Record<keyof Model, App.Global.FormRule[]> = {
       max: 20,
       trigger: 'blur',
       message: $t('page.manage.user.form.passwordLength')
-    }
+    },
+    createPasswordNoChineseRule()
   ],
   confirmPassword: [
     defaultRequiredRule,
+    createPasswordNoChineseRule(),
     {
       validator: (rule, value) => {
         if (value !== model.value.newPassword) {
@@ -97,6 +100,7 @@ async function handleSubmit() {
             v-model:value="model.newPassword"
             type="password"
             :maxlength="20"
+            :allow-input="allowPasswordInput"
             :placeholder="$t('page.manage.user.form.newPassword')"
           />
         </NFormItem>
@@ -105,6 +109,7 @@ async function handleSubmit() {
             v-model:value="model.confirmPassword"
             type="password"
             :maxlength="20"
+            :allow-input="allowPasswordInput"
             :placeholder="$t('page.manage.user.form.confirmPassword')"
           />
         </NFormItem>

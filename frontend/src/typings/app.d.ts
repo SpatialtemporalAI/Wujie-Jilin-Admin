@@ -823,6 +823,7 @@ declare namespace App {
               passwordNotMatch: string;
               usernameLength: string;
               passwordLength: string;
+              passwordNoChinese: string;
               emailFormat: string;
               phoneFormat: string;
             };

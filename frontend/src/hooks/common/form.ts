@@ -1,7 +1,7 @@
 import { ref, toValue } from 'vue';
 import type { ComputedRef, Ref } from 'vue';
 import type { FormInst } from 'naive-ui';
-import { REG_CODE_SIX, REG_EMAIL, REG_PHONE, REG_PWD, REG_USER_NAME } from '@/constants/reg';
+import { REG_CHINESE, REG_CODE_SIX, REG_EMAIL, REG_PHONE, REG_PWD, REG_USER_NAME } from '@/constants/reg';
 import { $t } from '@/locales';
 
 export function useFormRules() {
@@ -75,6 +75,19 @@ export function useFormRules() {
     defaultRequiredRule,
     createRequiredRule,
     createConfirmPwdRule
+  };
+}
+
+/** 密码禁止包含中文的校验规则 */
+export function createPasswordNoChineseRule(): App.Global.FormRule {
+  return {
+    validator: (rule, value) => {
+      if (value && REG_CHINESE.test(value)) {
+        return new Error($t('page.manage.user.form.passwordNoChinese'));
+      }
+      return true;
+    },
+    trigger: ['input', 'blur']
   };
 }
 

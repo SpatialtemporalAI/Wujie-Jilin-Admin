@@ -10,6 +10,8 @@
 
 ## 需求索引
 
+- [2026-12-23 2.0 / 3.0 版本数据库强制隔离](./2026-12-23_version-database-isolation.md) — `core/version.py` 版本常量 + `resolve_version_database()` 强制归一化库名，Alembic/运行时/deploy.sh 统一绑定并自动建库
+- [2026-12-23 密码输入禁止中文](./2026-12-23_password-no-chinese.md) — 前后端禁止中文密码：Pydantic 校验 + 前端输入拦截与表单规则，覆盖登录/改密/用户管理
 - [2026-05-24 API 限流 / IP 黑名单](./2026-05-24_rate_limit_blacklist.md) — Redis 多维度限流 + DB 持久化 IP 黑名单 + 自动拉黑
 - [2026-05-31 多租户插件](./2026-05-31_multi_tenant_plugin.md) — 可选多租户插件，行级隔离，JWT 识别租户
 - [2026-05-31 租户表隔离与权限设计](./2026-05-31_tenant_table_permissions.md) — strict/optional/全局三级隔离 + 权限分级

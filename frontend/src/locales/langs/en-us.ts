@@ -719,6 +719,7 @@ const local: App.I18n.Schema = {
           passwordNotMatch: 'The two passwords do not match',
           usernameLength: 'user name length must be between 4 and 20 characters',
           passwordLength: 'password length must be between 6 and 20 characters',
+          passwordNoChinese: 'Password cannot contain Chinese characters',
           emailFormat: 'Email format is incorrect',
           phoneFormat: 'Phone number format is incorrect'
         },

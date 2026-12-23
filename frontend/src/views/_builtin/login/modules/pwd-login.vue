@@ -3,7 +3,8 @@ import { computed, reactive, ref, watch } from 'vue';
 import { loginModuleRecord } from '@/constants/app';
 import { useAuthStore } from '@/store/modules/auth';
 import { useRouterPush } from '@/hooks/common/router';
-import { useFormRules, useNaiveForm } from '@/hooks/common/form';
+import { createPasswordNoChineseRule, useFormRules, useNaiveForm } from '@/hooks/common/form';
+import { allowPasswordInput } from '@/constants/reg';
 import { useSliderCaptcha } from '@/hooks/business/slider-captcha';
 import { localStg } from '@/utils/storage';
 import { $t } from '@/locales';
@@ -80,7 +81,8 @@ const rules = computed<Record<keyof FormModel, App.Global.FormRule[]>>(() => {
         max: 20,
         trigger: ['input', 'blur'],
         message: $t('page.manage.user.form.passwordLength')
-      }
+      },
+      createPasswordNoChineseRule()
     ]
   };
 });
@@ -170,6 +172,7 @@ async function handleAccountLogin(account: Account) {
         v-model:value="model.password"
         type="password"
         show-password-on="click"
+        :allow-input="allowPasswordInput"
         :placeholder="$t('page.login.common.passwordPlaceholder')"
       />
     </NFormItem>
