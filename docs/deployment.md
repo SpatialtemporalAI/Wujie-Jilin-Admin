@@ -60,12 +60,12 @@ Node.js 和 pnpm 只需安装在构建机；如果将构建产物复制到应用
 
 部署脚本只允许以下分支，并会校验 `backend/database` 子模块：
 
-| 主仓库分支 | 业务版本 | `backend/database` 应属分支 |
-| --- | --- | --- |
-| `main` | 2.0 | `feat/meeting-minutes-2.0` |
-| `dev3.0` | 3.0 | `main` |
+| 主仓库分支 | 业务版本 | 专属数据库 | `backend/database` 应属分支 |
+| --- | --- | --- | --- |
+| `main` | 2.0 | `wujie_jinlin_2_0` | `feat/volume-control-2.0` |
+| `dev3.0` | 3.0 | `wujie_jinlin_3_0` | `main` |
 
-2.0 与 3.0 必须使用相互独立的数据库。`backend/grpc` 和 `backend/database` 都是 Git 子模块，克隆和更新时不能遗漏：
+2.0 与 3.0 必须使用相互独立的数据库。数据库名由分支代码 `backend/core/version.py` 强制绑定：运行时配置加载、Alembic 源码迁移和 standalone 包内迁移都会把 `DATABASE__DATABASE` 自动归一化为当前版本的专属库名，即使环境文件里仍写着旧库名 `wujie_jinlin`，部署 2.0 也只会连接 `wujie_jinlin_2_0`，部署 3.0 也只会连接 `wujie_jinlin_3_0`。`backend/grpc` 和 `backend/database` 都是 Git 子模块，克隆和更新时不能遗漏：
 
 ```bash
 git submodule update --init --recursive
@@ -153,29 +153,36 @@ UPLOAD_LOCAL__MAX_FILE_SIZE=52428800
 
 **健康检查依赖说明：** 当前 `deploy/deploy.sh` 和参考 Nginx `/health` 都请求 `/openapi.json`。生产环境默认关闭 OpenAPI，因此使用现有脚本时需设置 `SERVICE__OPENAPI_ENABLE_IN_PROD=true`。若设为 `false`，必须先同步修改脚本与 Nginx 的健康检查地址，否则脚本会将正常服务判定为部署失败。
 
-### 3.3 核对 Alembic 目标数据库
+### 3.3 核对目标数据库（按版本自动隔离）
 
-当前 Alembic 从 `backend/database/alembic.ini` 的 `sqlalchemy.url` 获取迁移连接，不会自动复用 `.env.prod` 的数据库地址。运行首次部署或更新前，必须确认两处配置指向同一个目标库：
+Alembic 不再从 `backend/database/alembic.ini` 读取写死的 `sqlalchemy.url`，而是与后端应用共用 `.env.prod` 的 `DATABASE__*` 配置，并按 `backend/core/version.py` 自动绑定当前版本的专属数据库：
 
-```ini
-# /opt/wujie-cloud/backend/database/alembic.ini
-sqlalchemy.url = postgresql://<数据库用户>:<URL 编码后的密码>@<数据库地址>:5432/<数据库名>
+- `main`（2.0）→ `wujie_jinlin_2_0`
+- `dev3.0`（3.0）→ `wujie_jinlin_3_0`
+
+部署脚本会打印实际生效的目标数据库；如果 `.env.prod` 里写的还是 `wujie_jinlin`，脚本会提示已自动归一化。目标数据库不存在时会自动 `CREATE DATABASE`，无需手工建库。
+
+**历史数据一次性迁移**：如果旧库 `wujie_jinlin` 中已有生产数据，切换到版本专属库前必须先备份，并把旧库数据复制到对应版本的库（需先停止后端服务，确保源库无活动连接）：
+
+```bash
+sudo -u postgres psql -c 'CREATE DATABASE wujie_jinlin_2_0 WITH TEMPLATE wujie_jinlin OWNER postgres;'
+# 3.0 部署则改为:
+# sudo -u postgres psql -c 'CREATE DATABASE wujie_jinlin_3_0 WITH TEMPLATE wujie_jinlin OWNER postgres;'
 ```
 
-密码包含 `@`、`:`、`/`、`%` 等保留字符时需进行 URL 编码。不要提交或对外输出生成的生产连接串。该文件的本地修改可能与后续 `git pull` 冲突，应纳入服务器的配置管理流程。
+之后 2.0 与 3.0 各自只连接自己的专属库，不再共用 `wujie_jinlin`。
 
-在服务器上预先创建空数据库并授予迁移账号必要权限，然后备份已有数据。可先手动检查连接和迁移版本：
+可手动检查连接和迁移版本（从 `backend` 目录执行，确保加载 `.env.prod`）：
 
 ```bash
 cd /opt/wujie-cloud/backend
 uv sync --frozen
 
-cd /opt/wujie-cloud/backend/database
-../.venv/bin/alembic current
-../.venv/bin/alembic heads
+ENVIR=prod ./.venv/bin/alembic -c database/alembic.ini current
+ENVIR=prod ./.venv/bin/alembic -c database/alembic.ini heads
 ```
 
-`current` 能正常返回说明连接可用；全新数据库可能显示为空。确认无误后再继续，避免脚本自动迁移到错误数据库。
+输出首行会打印 `[alembic] 目标数据库: <host>:<port>/<版本专属库名>`，确认无误后再继续。
 
 ### 3.4 安装后端服务并执行迁移
 
@@ -190,7 +197,7 @@ sudo deploy/deploy.sh setup
 2. 创建 `wujie-cloud` 用户、日志目录和上传目录。
 3. 初始化并校验子模块。
 4. 执行 `uv sync --frozen`。
-5. 在 `backend/database` 执行 `alembic upgrade head`。
+5. 在 `backend` 目录以 `ENVIR=prod` 执行 `alembic -c database/alembic.ini upgrade head`（自动绑定当前版本的专属数据库）。
 6. 安装 `wujie-cloud.service` 和 `/etc/logrotate.d/wujie-cloud`。
 7. 设置服务开机自启，但不会自动启动。
 
@@ -335,7 +342,7 @@ sudo deploy/deploy.sh deploy
 
 脚本会自动拉取当前分支、更新子模块、校验数据库子模块、更新 Python 依赖、执行数据库迁移、重启后端并请求健康检查。
 
-如果主仓库 commit 没有变化，脚本会跳过本次部署。脚本输出中会显示更新前后的 commit 和 `.env.prod` 配置的目标数据库名；仍需确保 Alembic 连接与其一致。
+如果主仓库 commit 没有变化，脚本会跳过本次部署。脚本输出中会显示更新前后的 commit，以及按当前分支自动解析出的版本专属目标数据库名（如 `wujie_jinlin_2_0`）。
 
 ### 4.2 更新前端
 
@@ -436,7 +443,7 @@ cd /opt/wujie-cloud/backend
 | 上传返回 413 | 同时检查 Nginx `client_max_body_size`、后端上传上限和全局请求体限制。 |
 | 前端子页面刷新 404 | 确认前端 Nginx `location /` 含 `try_files $uri $uri/ /index.html;`。 |
 | 应用日志未滚动 | 确认 `.env.prod` 的 `LOG__DIR=/var/log/wujie-cloud`，并检查 logrotate 配置和目录权限。 |
-| 更新时 `alembic.ini` 冲突 | 该文件包含服务器本地迁移连接；先妥善保留本地配置，再处理 Git 冲突，禁止覆盖生产连接串。 |
+| 更新时 `alembic.ini` 冲突 | 迁移连接已改为读取 `.env.prod`，`alembic.ini` 不再保存数据库连接；如有本地改动可直接放弃，保持与仓库一致。 |
 | 修改前端环境变量后仍请求旧地址 | 前端环境变量在构建时固化，需重新执行 `pnpm build` 并发布新产物。 |
 
 ## 8. 发布检查清单
@@ -444,8 +451,7 @@ cd /opt/wujie-cloud/backend
 发布前：
 
 - [ ] 主仓库分支、业务版本和 database 子模块分支匹配。
-- [ ] 2.0 与 3.0 使用独立数据库。
-- [ ] `.env.prod` 与 `alembic.ini` 指向同一目标库。
+- [ ] 2.0 与 3.0 使用独立数据库（部署输出中的目标库名分别为 `wujie_jinlin_2_0` / `wujie_jinlin_3_0`）。
 - [ ] 已完成数据库备份，并评估迁移是否可回滚。
 - [ ] 前端生产 API 地址、后端 Host/CORS 白名单和 HTTPS 域名一致。
 - [ ] 生产密钥已替换，环境文件权限已收紧。

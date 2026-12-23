@@ -8,6 +8,7 @@ import os
 import importlib
 from pathlib import Path
 from .settings import GlobalSetting
+from core.version import BUSINESS_VERSION, resolve_version_database
 # from core.log import logger
 # ------------------------------
 # 核心配置：环境标识与配置类的映射
@@ -115,7 +116,13 @@ def load_config() -> BaseSettings:
     env_files = (".env", f".env.{current_env}")
     print(f"[config] 加载配置文件（按顺序，后者覆盖前者）：{list(env_files)}")
     # 步骤3：实例化配置类
-    return GlobalSetting(_env_file=env_files, _env_file_encoding="utf-8")
+    settings = GlobalSetting(_env_file=env_files, _env_file_encoding="utf-8")
+    # 按业务版本强制绑定专属数据库，避免 2.0/3.0 共用同一个库
+    settings.DATABASE.database = resolve_version_database(settings.DATABASE.database)
+    print(
+        f"[config] 业务版本: {BUSINESS_VERSION} | 目标数据库: {settings.DATABASE.database}"
+    )
+    return settings
 # ------------------------------
 # 单例配置对象：全局唯一，项目中直接导入使用
 # ------------------------------

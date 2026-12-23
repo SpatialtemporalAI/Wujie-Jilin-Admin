@@ -705,6 +705,7 @@ const local: App.I18n.Schema = {
           passwordNotMatch: '两次输入的密码不一致',
           usernameLength: '用户名长度必须在4-20个字符之间',
           passwordLength: '密码长度必须在6-20个字符之间',
+          passwordNoChinese: '密码不能包含中文',
           emailFormat: '邮箱格式不正确',
           phoneFormat: '手机号格式不正确'
         },

@@ -11,6 +11,14 @@ export const REG_PHONE =
  */
 export const REG_PWD = /^\w{6,18}$/;
 
+/** 中文字符（密码禁止输入中文） */
+export const REG_CHINESE = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/;
+
+/** 密码输入框 allow-input：拦截包含中文的输入 */
+export function allowPasswordInput(value: string) {
+  return !REG_CHINESE.test(value);
+}
+
 /** Email reg */
 export const REG_EMAIL = /^\w+([-+.]\w+)*@\w+([-.]\w+)*\.\w+([-.]\w+)*$/;
 

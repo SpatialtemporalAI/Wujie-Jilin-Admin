@@ -9,7 +9,8 @@ from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.pool import NullPool
 
-from database.config import settings
+from core.version import BUSINESS_VERSION
+from database.config import ensure_database_exists, settings
 
 MIGRATION_MODULES = (
     "database.alembic.versions.0001_initial_schema",
@@ -51,6 +52,13 @@ def _script_directory() -> ScriptDirectory:
     return script
 
 
+def _database_label() -> str:
+    return (
+        f"{settings.database.host}:{settings.database.port}/{settings.database.database}"
+        f"（业务版本 {BUSINESS_VERSION}）"
+    )
+
+
 def _create_engine() -> Engine:
     return create_engine(
         settings.database.build_url(async_mode=False),
@@ -64,6 +72,7 @@ def show_heads() -> None:
 
 
 def show_current() -> None:
+    print(f"目标数据库: {_database_label()}")
     engine = _create_engine()
     try:
         with engine.connect() as connection:
@@ -79,6 +88,8 @@ def show_current() -> None:
 
 
 def upgrade() -> None:
+    print(f"目标数据库: {_database_label()}")
+    ensure_database_exists(settings.database)
     script = _script_directory()
     heads = script.get_heads()
     engine = _create_engine()

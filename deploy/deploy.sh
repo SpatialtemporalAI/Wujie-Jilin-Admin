@@ -42,7 +42,7 @@ ERROR_LOG="${LOG_DIR}/error.log"
 ENV_FILE="${BACKEND_DIR}/.env.prod"
 
 # Git：部署分支与版本严格绑定，禁止跨版本拉取
-#   main   -> 2.0（database 子模块必须属于 feat/meeting-minutes-2.0 分支）
+#   main   -> 2.0（database 子模块必须属于 feat/volume-control-2.0 分支）
 #   dev3.0 -> 3.0（database 子模块必须属于 main 分支）
 DEPLOY_BRANCH=""
 
@@ -74,10 +74,42 @@ branch_version() {
 # 主仓库分支 -> database 子模块应所属的分支
 database_branch() {
     case "$1" in
-        main)   echo "feat/meeting-minutes-2.0" ;;
+        main)   echo "feat/volume-control-2.0" ;;
         dev3.0) echo "main" ;;
         *)      echo "" ;;
     esac
+}
+
+# 主仓库分支 -> 数据库名版本后缀（与 backend/core/version.py 保持一致）
+version_db_suffix() {
+    case "$1" in
+        main)   echo "_2_0" ;;
+        dev3.0) echo "_3_0" ;;
+        *)      echo "" ;;
+    esac
+}
+
+# 按部署分支把配置的库名归一化为版本专属数据库名（与后端运行时逻辑一致）
+resolve_target_database() {
+    local configured="${1:-wujie_jinlin}"
+    local suffix s
+    suffix="$(version_db_suffix "${DEPLOY_BRANCH}")"
+    for s in _2_0 _2.0 _2-0 _3_0 _3.0 _3-0; do
+        if [[ "${configured}" == *"${s}" ]]; then
+            configured="${configured%${s}}"
+            break
+        fi
+    done
+    echo "${configured}${suffix}"
+}
+
+read_configured_database() {
+    local db_name=""
+    if [[ -f "${ENV_FILE}" ]]; then
+        db_name=$(grep -iE '^[[:space:]]*DATABASE__DATABASE[[:space:]]*=' "${ENV_FILE}" | tail -1 \
+            | sed -E 's/^[^=]*=//; s/^[[:space:]]*//; s/[[:space:]]*$//; s/^"//; s/"$//')
+    fi
+    echo "${db_name}"
 }
 
 resolve_deploy_branch() {
@@ -120,14 +152,25 @@ check_database_branch() {
 
 # 打印部署目标数据库，便于确认 2.0/3.0 未指向同一个库
 show_target_database() {
-    local db_name=""
+    local db_name resolved
+    db_name="$(read_configured_database)"
+    resolved="$(resolve_target_database "${db_name}")"
 
-    if [[ -f "${ENV_FILE}" ]]; then
-        db_name=$(grep -iE '^[[:space:]]*DATABASE__DATABASE[[:space:]]*=' "${ENV_FILE}" | tail -1 \
-            | sed -E 's/^[^=]*=//; s/^[[:space:]]*//; s/[[:space:]]*$//; s/^"//; s/"$//')
+    info "目标数据库: ${resolved}（分支 ${DEPLOY_BRANCH}，配置值 ${db_name:-未配置}）"
+    if [[ -n "${db_name}" && "${db_name}" != "${resolved}" ]]; then
+        warn "配置的 DATABASE__DATABASE=${db_name} 已按版本自动归一化为 ${resolved}"
     fi
+}
 
-    info "目标数据库: ${db_name:-未配置（${ENV_FILE}）}"
+# 统一执行数据库迁移：从 backend 目录运行 alembic，确保读取 .env.prod，
+# 且连接由 backend/core/version.py 自动绑定到当前版本的专属数据库
+run_migrations() {
+    local resolved
+    resolved="$(resolve_target_database "$(read_configured_database)")"
+    info "运行数据库迁移（目标数据库: ${resolved}）"
+    cd "${BACKEND_DIR}"
+    ENVIR=prod "${VENV_DIR}/bin/alembic" -c "${DATABASE_DIR}/alembic.ini" upgrade head
+    info "数据库迁移完成"
 }
 
 # ---- 前置检查 ----
@@ -206,6 +249,7 @@ cmd_setup() {
     resolve_deploy_branch
     git submodule update --init --recursive
     check_database_branch "${DEPLOY_BRANCH}"
+    show_target_database
 
     # 安装 Python 依赖
     info "安装 Python 依赖"
@@ -223,11 +267,7 @@ cmd_setup() {
     info "环境配置: ${ENV_FILE}"
 
     # 数据库迁移（alembic.ini 位于 backend/database 子模块）
-    info "运行数据库迁移"
-    cd "${DATABASE_DIR}"
-    source "${VENV_DIR}/bin/activate"
-    alembic upgrade head
-    info "数据库迁移完成"
+    run_migrations
 
     # 安装 systemd 服务
     info "安装 systemd 服务"
@@ -323,11 +363,7 @@ cmd_deploy() {
     uv sync --frozen
 
     # 数据库迁移（alembic.ini 位于 backend/database 子模块）
-    info "运行数据库迁移"
-    cd "${DATABASE_DIR}"
-    source "${VENV_DIR}/bin/activate"
-    alembic upgrade head
-    info "数据库迁移完成"
+    run_migrations
 
     # 重启服务
     info "重启服务"
@@ -352,6 +388,9 @@ cmd_rollback() {
     info "========== 回滚部署 =========="
     cd "${PROJECT_DIR}"
 
+    resolve_deploy_branch
+    show_target_database
+
     info "回滚到: ${target}"
     git log --oneline -1 "${target}"
 
@@ -364,10 +403,7 @@ cmd_rollback() {
     uv sync --frozen
 
     # 数据库迁移（回滚到匹配版本，alembic.ini 位于 backend/database 子模块）
-    info "运行数据库迁移"
-    cd "${DATABASE_DIR}"
-    source "${VENV_DIR}/bin/activate"
-    alembic upgrade head
+    run_migrations
 
     # 重启服务
     info "重启服务"

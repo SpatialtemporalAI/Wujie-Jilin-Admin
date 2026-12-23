@@ -142,7 +142,7 @@ DATABASE__HOST=<数据库地址>
 DATABASE__PORT=5432
 DATABASE__USERNAME=<数据库用户>
 DATABASE__PASSWORD=<数据库密码>
-DATABASE__DATABASE=<数据库名>
+DATABASE__DATABASE=<数据库名；2.0 包自动归一化为 wujie_jinlin_2_0，3.0 包自动归一化为 wujie_jinlin_3_0>
 
 REDIS__HOST=<Redis地址>
 REDIS__PORT=6379
@@ -185,7 +185,7 @@ cd /opt/wujie-cloud/backend
 ./standalone/wujie-backend --migrate
 ```
 
-首次部署和后端升级前，仍须备份数据库并核对 `DATABASE__HOST`、`DATABASE__DATABASE` 是否指向预期目标。`--migrate` 会修改数据库结构或数据，不会启动 Web 服务。
+迁移会按部署包版本自动绑定专属数据库：2.0 包连接 `wujie_jinlin_2_0`，3.0 包连接 `wujie_jinlin_3_0`，即使 `.env.prod` 中仍写 `DATABASE__DATABASE=wujie_jinlin` 也不会串库；`--migrate` 与 `--migrate-current` 会先打印实际目标数据库（含业务版本），目标库不存在时会自动创建。首次部署和后端升级前，仍须备份数据库并核对 `DATABASE__HOST` 与版本是否匹配。`--migrate` 会修改数据库结构或数据，不会启动 Web 服务。
 
 当前部署包内置 0001–0024 的完整迁移链。后续新增迁移文件时，需要同步把模块路径加入 `backend/migration_runner.py` 的 `MIGRATION_MODULES`，再重新执行 `./build.sh --backend-only`。构建脚本会将这些模块编译进 standalone，并自动执行 `--migrate-heads` 检查。
 
