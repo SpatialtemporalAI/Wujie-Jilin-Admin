@@ -223,9 +223,17 @@ cmd_deploy() {
 
     info "执行包内数据库迁移"
     warn "请确认已备份数据库且目标为 ${ENV_FILE} 中配置的数据库"
-    run_binary "${STANDALONE_DIR}/wujie-backend" --migrate
+    if ! run_binary "${STANDALONE_DIR}/wujie-backend" --migrate; then
+        error "数据库迁移失败，自动回滚到上一版本并重启服务"
+        cmd_rollback || true
+        exit 1
+    fi
     install_service
-    start_and_check
+    if ! start_and_check; then
+        error "新版本健康检查失败，自动回滚到上一版本并重启服务"
+        cmd_rollback || true
+        exit 1
+    fi
 }
 
 cmd_rollback() {

@@ -11,6 +11,7 @@ import asyncio
 from fastapi import FastAPI
 from core.config import settings  # 导入配置
 from logging import getLogger
+from database.config import ensure_database_exists, settings as database_settings
 from database.db_manager import init_pool, close_pool
 from database.manager.async_manager import get_session
 from core.redis import RedisPool
@@ -28,6 +29,11 @@ logger = getLogger(__name__)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     loop = asyncio.get_running_loop()
+    # 确保版本专属数据库存在（不存在时自动从旧库复制或创建空库）
+    try:
+        ensure_database_exists(database_settings.database)
+    except Exception as exc:
+        logger.error("自动检查/创建版本专属数据库异常: %s", exc)
     # 初始化数据库连接池
     logger.info("初始化数据库连接池")
     await init_pool()

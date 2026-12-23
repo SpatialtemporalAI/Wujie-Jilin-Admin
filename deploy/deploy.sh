@@ -351,11 +351,10 @@ cmd_deploy() {
     after_commit=$(git rev-parse --short HEAD)
 
     if [[ "${before_commit}" == "${after_commit}" ]]; then
-        info "代码无变化，跳过部署"
-        exit 0
+        info "代码无变化（${after_commit}），继续执行迁移与重启以恢复/校验服务"
+    else
+        info "更新版本: ${before_commit} -> ${after_commit}"
     fi
-
-    info "更新版本: ${before_commit} -> ${after_commit}"
 
     # 更新依赖
     info "更新 Python 依赖"

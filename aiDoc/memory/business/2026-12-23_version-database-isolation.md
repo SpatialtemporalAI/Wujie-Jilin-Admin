@@ -15,7 +15,10 @@
 - 新增 `backend/core/version.py` 作为唯一真源：`BUSINESS_VERSION`、`DATABASE_NAME_SUFFIX`、`resolve_version_database()`（剥离旧后缀后强制追加版本后缀）
   - main（2.0）：`BUSINESS_VERSION = "2.0"`、`DATABASE_NAME_SUFFIX = "_2_0"` → `wujie_jinlin_2_0`
   - dev3.0（3.0）：`BUSINESS_VERSION = "3.0"`、`DATABASE_NAME_SUFFIX = "_3_0"` → `wujie_jinlin_3_0`
-- `backend/database/config.py`（子模块）：`DatabaseModel.database` 增加 `field_validator`，通过父仓库 `core.version.resolve_version_database` 归一化库名（兼容 Nuitka standalone 加载）；`_resolve_env_file()` 兼容从子目录运行 alembic；新增 `ensure_database_exists()` 自动建 PostgreSQL 库
+- `backend/database/config.py`（子模块）：`DatabaseModel.database` 增加 `field_validator`，通过父仓库 `core.version.resolve_version_database` 归一化库名（兼容 Nuitka standalone 加载）；`_resolve_env_file()` 兼容从子目录运行 alembic；新增 `ensure_database_exists()` 自动建 PostgreSQL 库，目标库不存在时优先从旧共享库 `wujie_jinlin` 复制存量数据（必要时终止旧库连接重试）
+- `backend/main.py`：应用启动（lifespan）在 `init_pool()` 前自动调用 `ensure_database_exists()`，避免未先跑迁移时因版本专属库不存在导致启动失败
+- 存量兼容：2.0 的 `0024` 迁移改为幂等（字段已存在不重复加列）并补充清理 3.0 专属声纹/蓝牙菜单（避免旧库 alembic_version 撞号跳过 0023）
+- 部署恢复：`deploy/deploy.sh` 代码无变化时不再直接跳过，仍执行迁移与重启；`deploy/standalone.sh` 迁移或健康检查失败时自动回滚上一版本并重启
 - `backend/database/alembic/env.py`：不再读取 `alembic.ini` 的 `sqlalchemy.url`，改由 `database.config.settings.database.build_url()` 构建，并打印目标库；online 模式先 `ensure_database_exists()`
 - `backend/database/alembic.ini`：移除硬编码的明文数据库 URL
 - `backend/core/config/config.py`、`backend/migration_runner.py`：加载后统一归一化并打印「业务版本 | 目标数据库」；迁移前自动建库
