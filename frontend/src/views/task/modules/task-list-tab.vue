@@ -27,6 +27,7 @@ const searchParams: Api.Task.TaskSearchParams = reactive({
   name: null,
   task_type: null,
   enabled: null,
+  schedule_enabled: null,
   robot_id: null,
   map_id: null
 });

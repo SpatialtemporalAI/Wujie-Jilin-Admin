@@ -120,3 +120,4 @@
 - [2026-12-01 会议纪要移植到 2.0](./2026-12-01_meeting-minutes-2.0.md) — 从 dev3.0 移植会议纪要（管理接口+agent 上报+菜单迁移 0021/0022）；2.0 隐藏发言人数、逐字稿与会议总结展示，底层表与上报协议保留；deploy.sh 绑定分支版本（main=2.0 / dev3.0=3.0）
 - [2026-12-18 参数配置·语音合成新增「音量控制」](./2026-12-18_volume-control.md) — `robot_voice_config` 加 `backpack_volume`(70)/`bgm_volume`(30)（3.0 迁移 0023 / 2.0 迁移 0024）；独立「音量控制」卡片（语音交互音量 + BGM 音量，0-100，0 静音），移除原 TTS 音量滑块；TTSConfigChangedRequest 加 5/6 号字段随 TTS 推送
 - [2026-12-23 任务筛选：地图与机器人筛选项解除关联](./2026-12-23_task-filter-map-robot-independent.md) — task-search / task-history-search 移除地图与机器人下拉联动（不再按地图过滤机器人、不再切换地图清空机器人），改为互相独立
+- [2026-12-23 任务列表新增「定时/无定时」筛选](./2026-12-23_task-schedule-filter.md) — 后端 TaskQueryParams 加 schedule_enabled（1 定时 / 2 无定时）并过滤 Task.schedule_enabled；前端任务列表筛选新增「定时状态」下拉
