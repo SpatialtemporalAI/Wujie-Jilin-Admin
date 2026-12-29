@@ -128,4 +128,4 @@
 - [2026-12-23 会议模块按钮级权限显隐优化](./2026-12-23_meeting-button-permission-guards.md) — 声纹注册无 `meeting:voiceprint:add` 隐藏注册表单（保留列表与会议模式查看）；会议纪要无 `meeting:minutes:detail` 隐藏「详情」按钮
 - [2026-12-23 2.0 角色权限树/菜单树过滤残留声纹与蓝牙菜单](./2026-12-23_menu-tree-filter-unsupported-meeting.md) — MenuService 的列表/树接口统一过滤 2.0 未移植的声纹、蓝牙菜单及按钮，修复角色编辑权限树出现 `route.meeting_voiceprint*` 原始 key
 - [2026-12-29 上传文件持久化目录与历史目录兼容](./2026-12-29_upload-persistent-storage.md) — 生产本地存储主目录改到 `${LOG__DIR}/uploads`（部署目录外），读取兼容并回写历史 uploads；修复部署清理导致的历史图片全部 404
-- [2026-12-29 部署时自动发布前端静态产物](./2026-12-29_frontend-auto-publish-on-deploy.md) — 真实 Spug 链路只在 bak2 下 build 不发布；`backend/start_prod.sh` 启动时自动查找最新 dist 调 `deploy/frontend.sh publish-dist` 发布到 Nginx 静态目录（识别 `root`/`alias` 或软链模式），`deploy.sh`/`standalone.sh` 同步接入，修复线上前端停留在 12-22 旧构建
+- [2026-12-29 部署时自动发布前端静态产物](./2026-12-29_frontend-auto-publish-on-deploy.md) — 新增 `deploy/frontend.sh publish`，`deploy.sh`/`standalone.sh` 部署后端成功后自动发布前端（同批次前端包或源码构建）并切换 `current` 软链接，修复部署后前端仍为 12-22 旧构建

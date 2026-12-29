@@ -357,8 +357,7 @@ sudo bash deploy/frontend.sh publish
 
 1. 指定参数或环境变量 `FRONTEND_PACKAGE` 指定的前端压缩包；`standalone.sh` 还会自动查找与后端包同批次同目录的 `frontend-<相同后缀>.tar.gz`。
 2. 本机存在 `frontend/package.json` 且已安装 `node`、`pnpm` 时，在 `frontend/` 执行 `pnpm install --frozen-lockfile` 与 `pnpm build`；默认以 `VITE_SERVICE_BASE_URL=""`（与页面同源）构建，需要跨域后端时可通过环境变量 `FRONTEND_BASE_URL` 覆盖。
-3. 将产物复制到 `/var/www/wujie-cloud/releases/web-<UTC时间戳>-<短commit>` 并切换 `/var/www/wujie-cloud/current` 软链接；若该目录不存在，则从 `nginx -T` / `/etc/nginx/**` 中读取 `root`/`alias` 指向且 `index.html` 含 `name="buildTime"` 的本项目站点目录直接覆盖发布（可用 `WEB_TARGET` 显式指定，`FALLBACK_TARGET` 兜底）。
-4. `backend/start_prod.sh start` 在启动 gunicorn 前会自动查找最新前端产物（部署目录 `frontend/dist` 及同级 `bak*/<构建号>/frontend/dist` 中 mtime 最新者）并调用 `deploy/frontend.sh publish-dist` 发布，找不到或发布失败只输出 `[WARN]`，不阻断后端启动；这覆盖了外部部署平台（如 Spug）只构建 `dist` 但不发布到 Nginx 静态目录的场景。
+3. 将产物复制到 `/var/www/wujie-cloud/releases/web-<UTC时间戳>-<短commit>` 并切换 `/var/www/wujie-cloud/current` 软链接。
 
 如果部署机既没有前端压缩包，也没有 `node/pnpm` 与前端源码，脚本会输出 `[ERROR]` / `[WARN]`，此时请先在构建机执行 `./build.sh --frontend-only`，把生成的 `frontend-*.tar.gz` 上传到服务器后执行 `sudo bash deploy/frontend.sh publish <压缩包路径>`。也可以在 `frontend/` 手工执行 `pnpm install --frozen-lockfile && pnpm build` 后参考第 3.5 节的发布步骤。
 
