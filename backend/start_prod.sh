@@ -79,7 +79,67 @@ current_pid() {
     fi
 }
 
+# 查找最新的前端构建产物目录（dist）
+# Spug 外部 post-deploy 只会在 bak*/<构建号>/frontend 下执行 vite build，不会发布到 Nginx 静态目录
+find_latest_frontend_dist() {
+    local deploy_root="$1"
+    local base_dir="$2"
+    local candidate best="" best_mtime=-1 mtime
+    local dir
+
+    for candidate in "${deploy_root}/frontend/dist" \
+        "${base_dir}"/bak*/[0-9]*/frontend/dist \
+        "${base_dir}"/[0-9]*/frontend/dist; do
+        [[ -f "${candidate}/index.html" ]] || continue
+        mtime="$(stat -c %Y "${candidate}/index.html" 2>/dev/null || echo 0)"
+        if [[ "${mtime}" -gt "${best_mtime}" ]]; then
+            best="${candidate}"
+            best_mtime="${mtime}"
+        fi
+    done
+    [[ -n "${best}" ]] && echo "${best}"
+}
+
+publish_frontend() {
+    local deploy_root base_dir dist script fallback=""
+
+    deploy_root="$(cd "${SCRIPT_DIR}/.." && pwd)"
+    base_dir="$(dirname "${deploy_root}")"
+
+    dist="$(find_latest_frontend_dist "${deploy_root}" "${base_dir}" || true)"
+    if [[ -z "${dist}" ]]; then
+        echo "[WARN] 未找到前端构建产物（frontend/dist），跳过前端发布"
+        return 0
+    fi
+
+    script="${deploy_root}/deploy/frontend.sh"
+    if [[ ! -f "${script}" ]]; then
+        script="$(ls -t "${base_dir}"/bak*/[0-9]*/deploy/frontend.sh 2>/dev/null | head -1 || true)"
+    fi
+    if [[ -z "${script}" || ! -f "${script}" ]]; then
+        echo "[WARN] 未找到 deploy/frontend.sh，跳过前端发布"
+        return 0
+    fi
+
+    # Nginx 配置无法识别时，兜底覆盖部署目录里已有的前端 index.html 所在目录
+    if [[ -f "${deploy_root}/frontend/dist/index.html" && "${deploy_root}/frontend/dist" != "${dist}" ]]; then
+        fallback="${deploy_root}/frontend/dist"
+    elif [[ -f "${deploy_root}/frontend/index.html" ]]; then
+        fallback="${deploy_root}/frontend"
+    fi
+
+    echo "[INFO] 前端发布: 产物=${dist}"
+    if FALLBACK_TARGET="${fallback}" PROJECT_DIR="${deploy_root}" bash "${script}" publish-dist "${dist}"; then
+        echo "[INFO] 前端发布完成"
+    else
+        echo "[WARN] 前端发布失败，线上前端可能仍是旧版本"
+    fi
+    return 0
+}
+
 start() {
+    publish_frontend
+
     local pid
     pid="$(current_pid)"
     if [[ -n "${pid}" ]]; then

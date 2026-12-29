@@ -9,7 +9,7 @@
 
 ## 业务需求记忆
 
-- [2026-12-29 部署时自动发布前端静态产物](./business/2026-12-29_frontend-auto-publish-on-deploy.md) — 新增 `deploy/frontend.sh publish`，`deploy.sh`/`standalone.sh` 部署后端成功后自动发布前端并切换 `current` 软链接，修复线上前端停留在 12-22 旧构建
+- [2026-12-29 部署时自动发布前端静态产物](./business/2026-12-29_frontend-auto-publish-on-deploy.md) — Spug 外部 post-deploy 只 build 不发布前端；`backend/start_prod.sh` 启动时自动取最新 dist 调 `deploy/frontend.sh publish-dist`，按 Nginx `root` 覆盖静态站点（或 `/var/www/wujie-cloud` 软链），`deploy.sh`/`standalone.sh` 同步接入
 - [2026-12-29 上传文件持久化目录与历史目录兼容](./business/2026-12-29_upload-persistent-storage.md) — 生产本地存储主目录改到 `${LOG__DIR}/uploads`（部署目录外），读取兼容并回写历史 uploads
 - [2026-12-23 2.0 / 3.0 版本数据库强制隔离](./business/2026-12-23_version-database-isolation.md) — `core/version.py` 唯一真源 + 子模块 validator 归一化 + Alembic 统一从配置构建 URL + 自动建库 + deploy.sh 打印校验目标库；旧库需一次性 `CREATE DATABASE ... WITH TEMPLATE wujie_jinlin` 复制
 - [2026-12-23 密码输入禁止中文](./business/2026-12-23_password-no-chinese.md) — 前后端双重拦截：后端 Pydantic 校验登录/新增用户/改密字段，前端 `allowPasswordInput` + `createPasswordNoChineseRule` 覆盖登录、改密、用户管理密码入口
