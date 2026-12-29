@@ -301,15 +301,6 @@ curl -f http://127.0.0.1:8000/openapi.json > /dev/null
 
 服务器使用带版本号的目录保存前端历史版本：
 
-推荐使用统一发布脚本，它会校验前端包、解压到带版本号的 release 目录并切换 `current` 软链接：
-
-```bash
-sudo bash deploy/frontend.sh publish \
-  /path/to/frontend-<UTC时间戳>-<Git版本>.tar.gz
-```
-
-脚本会创建 `/var/www/wujie-cloud/releases/web-<UTC时间戳>-<短commit>`（目录内直接包含 `index.html` 与 `assets/`），并把 `/var/www/wujie-cloud/current` 指向该目录。手工发布等价步骤：
-
 ```bash
 VERSION="web-<UTC时间戳>-<Git版本>"
 
@@ -317,10 +308,10 @@ sudo install -d -o www-data -g www-data \
   "/var/www/wujie-cloud/releases/${VERSION}"
 
 sudo tar -xzf frontend-<UTC时间戳>-<Git版本>.tar.gz \
-  -C "/var/www/wujie-cloud/releases/${VERSION}" --strip-components=1
+  -C "/var/www/wujie-cloud/releases/${VERSION}"
 
 sudo ln -sfn \
-  "/var/www/wujie-cloud/releases/${VERSION}" \
+  "/var/www/wujie-cloud/releases/${VERSION}/dist" \
   /var/www/wujie-cloud/current
 ```
 
@@ -372,7 +363,7 @@ sudo systemctl reload nginx
 sudo bash deploy/standalone.sh deploy /path/to/backend-<新版本>.tar.gz
 ```
 
-脚本保留当前版本为 `standalone.previous`，上一份回滚版本转为 `standalone.retired`。健康检查通过后，脚本会调用 `deploy/frontend.sh publish` 发布前端：优先使用与后端包同目录、同批次的 `frontend-<相同后缀>.tar.gz`；找不到同批次包时，若 `frontend/` 源码与 `node`、`pnpm` 可用则从源码构建；两者都不存在会输出告警，需先用 `./build.sh --frontend-only` 构建并上传前端包，再执行 `sudo bash deploy/frontend.sh publish <前端包>`。迁移或健康检查失败时，脚本不会自动执行数据库回滚；应根据错误日志和数据库状态处理。
+脚本保留当前版本为 `standalone.previous`，上一份回滚版本转为 `standalone.retired`。迁移或健康检查失败时，脚本不会自动执行数据库回滚；应根据错误日志和数据库状态处理。
 
 ## 11. 回滚
 
@@ -388,13 +379,11 @@ sudo bash deploy/standalone.sh rollback
 
 ```bash
 sudo ln -sfn \
-  /var/www/wujie-cloud/releases/<上一个可用版本> \
+  /var/www/wujie-cloud/releases/<上一个可用版本>/dist \
   /var/www/wujie-cloud/current
 sudo nginx -t
 sudo systemctl reload nginx
 ```
-
-旧版本 release 若仍为 `<版本>/dist` 分层目录，则将软链接指向对应 `dist` 目录即可，只要 `current` 指向包含 `index.html` 的目录。
 
 ## 12. 验收清单
 

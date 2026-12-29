@@ -234,30 +234,6 @@ cmd_deploy() {
         cmd_rollback || true
         exit 1
     fi
-
-    if ! publish_frontend "${PACKAGE_FILE}"; then
-        warn "前端发布失败，线上前端可能仍为旧版本，请检查上方日志"
-    fi
-}
-
-publish_frontend() {
-    local backend_package="$1"
-    local frontend_script="${SCRIPT_DIR}/frontend.sh"
-    local frontend_dir="${FRONTEND_DIR:-${PROJECT_DIR}/frontend}"
-
-    if [[ ! -f "${frontend_script}" ]]; then
-        error "未找到前端发布脚本: ${frontend_script}"
-        return 1
-    fi
-    if [[ ! -f "${frontend_dir}/package.json" && -f "${SCRIPT_DIR}/../frontend/package.json" ]]; then
-        frontend_dir="$(cd "${SCRIPT_DIR}/../frontend" && pwd)"
-    fi
-
-    info "发布前端静态产物"
-    PROJECT_DIR="${PROJECT_DIR}" \
-        FRONTEND_DIR="${frontend_dir}" \
-        BACKEND_PACKAGE="${backend_package}" \
-        bash "${frontend_script}" publish
 }
 
 cmd_rollback() {

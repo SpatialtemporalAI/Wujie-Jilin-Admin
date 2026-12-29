@@ -340,26 +340,28 @@ cd /opt/wujie-cloud
 sudo deploy/deploy.sh deploy
 ```
 
-脚本会自动拉取当前分支、更新子模块、校验数据库子模块、更新 Python 依赖、执行数据库迁移、重启后端并请求健康检查；健康检查通过后还会调用 `deploy/frontend.sh publish` 同步发布前端，避免只更新后端导致页面仍是旧版本。
+脚本会自动拉取当前分支、更新子模块、校验数据库子模块、更新 Python 依赖、执行数据库迁移、重启后端并请求健康检查。
 
 如果主仓库 commit 没有变化，脚本会跳过本次部署。脚本输出中会显示更新前后的 commit，以及按当前分支自动解析出的版本专属目标数据库名（如 `wujie_jinlin_2_0`）。
 
 ### 4.2 更新前端
 
-`deploy/deploy.sh deploy` 会在后端健康检查通过后自动调用 `deploy/frontend.sh publish` 发布前端，无需再单独手工执行。也可以手动触发统一发布脚本：
+后端脚本不会构建或发布前端。拉取目标代码后单独执行：
 
 ```bash
+cd /opt/wujie-cloud/frontend
+pnpm install --frozen-lockfile
+pnpm build
+
 cd /opt/wujie-cloud
-sudo bash deploy/frontend.sh publish
+RELEASE="web-$(git rev-parse --short HEAD)-$(date +%Y%m%d%H%M%S)"
+sudo cp -a frontend/dist "/var/www/wujie-cloud/releases/$RELEASE"
+sudo ln -sfn "/var/www/wujie-cloud/releases/$RELEASE" /var/www/wujie-cloud/current
+sudo nginx -t
+sudo systemctl reload nginx
 ```
 
-脚本按以下顺序选择前端产物：
-
-1. 指定参数或环境变量 `FRONTEND_PACKAGE` 指定的前端压缩包；`standalone.sh` 还会自动查找与后端包同批次同目录的 `frontend-<相同后缀>.tar.gz`。
-2. 本机存在 `frontend/package.json` 且已安装 `node`、`pnpm` 时，在 `frontend/` 执行 `pnpm install --frozen-lockfile` 与 `pnpm build`；默认以 `VITE_SERVICE_BASE_URL=""`（与页面同源）构建，需要跨域后端时可通过环境变量 `FRONTEND_BASE_URL` 覆盖。
-3. 将产物复制到 `/var/www/wujie-cloud/releases/web-<UTC时间戳>-<短commit>` 并切换 `/var/www/wujie-cloud/current` 软链接。
-
-如果部署机既没有前端压缩包，也没有 `node/pnpm` 与前端源码，脚本会输出 `[ERROR]` / `[WARN]`，此时请先在构建机执行 `./build.sh --frontend-only`，把生成的 `frontend-*.tar.gz` 上传到服务器后执行 `sudo bash deploy/frontend.sh publish <压缩包路径>`。也可以在 `frontend/` 手工执行 `pnpm install --frozen-lockfile && pnpm build` 后参考第 3.5 节的发布步骤。
+若本次只有前端变更，也要先通过 Git 获取目标 commit，再执行上述前端发布步骤。
 
 ## 5. 回滚
 
