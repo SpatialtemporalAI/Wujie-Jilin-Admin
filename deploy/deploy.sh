@@ -381,6 +381,14 @@ cmd_deploy() {
         error "回滚命令: ./deploy.sh rollback ${before_commit}"
         exit 1
     fi
+
+    # 同步发布前端静态产物，避免只更新后端导致页面仍是旧版本
+    info "发布前端静态产物"
+    if ! PROJECT_DIR="${PROJECT_DIR}" \
+        FRONTEND_DIR="${FRONTEND_DIR:-${PROJECT_DIR}/frontend}" \
+        bash "${SCRIPT_DIR}/frontend.sh" publish; then
+        warn "前端发布失败，线上前端可能仍为旧版本，请检查上方日志"
+    fi
 }
 
 cmd_rollback() {
