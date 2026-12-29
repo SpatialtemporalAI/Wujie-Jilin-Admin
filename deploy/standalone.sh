@@ -82,7 +82,7 @@ ensure_user() {
 }
 
 ensure_dirs() {
-    mkdir -p "${BACKEND_DIR}/uploads" "${LOG_DIR}"
+    mkdir -p "${BACKEND_DIR}/uploads" "${LOG_DIR}/uploads" "${LOG_DIR}"
     chown -R "${APP_USER}:${APP_GROUP}" "${BACKEND_DIR}/uploads" "${LOG_DIR}"
 }
 

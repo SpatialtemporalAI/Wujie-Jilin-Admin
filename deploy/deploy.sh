@@ -191,6 +191,7 @@ ensure_user() {
 ensure_dirs() {
     info "创建目录结构"
     mkdir -p "${LOG_DIR}"
+    mkdir -p "${LOG_DIR}/uploads"
     mkdir -p "${BACKEND_DIR}/uploads"
     chown -R "${APP_USER}:${APP_GROUP}" "${LOG_DIR}"
     chown -R "${APP_USER}:${APP_GROUP}" "${BACKEND_DIR}/uploads"
