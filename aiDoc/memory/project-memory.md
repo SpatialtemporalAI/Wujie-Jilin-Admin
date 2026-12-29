@@ -9,8 +9,6 @@
 
 ## 业务需求记忆
 
-- [2026-12-29 部署时自动发布前端静态产物](./business/2026-12-29_frontend-auto-publish-on-deploy.md) — 新增 `deploy/frontend.sh publish`，`deploy.sh`/`standalone.sh` 部署后端成功后自动发布前端并切换 `current` 软链接，修复线上前端停留在 12-22 旧构建
-- [2026-12-29 上传文件持久化目录与历史目录兼容](./business/2026-12-29_upload-persistent-storage.md) — 生产本地存储主目录改到 `${LOG__DIR}/uploads`（部署目录外），读取兼容并回写历史 uploads
 - [2026-12-23 2.0 / 3.0 版本数据库强制隔离](./business/2026-12-23_version-database-isolation.md) — `core/version.py` 唯一真源 + 子模块 validator 归一化 + Alembic 统一从配置构建 URL + 自动建库 + deploy.sh 打印校验目标库；旧库需一次性 `CREATE DATABASE ... WITH TEMPLATE wujie_jinlin` 复制
 - [2026-12-23 密码输入禁止中文](./business/2026-12-23_password-no-chinese.md) — 前后端双重拦截：后端 Pydantic 校验登录/新增用户/改密字段，前端 `allowPasswordInput` + `createPasswordNoChineseRule` 覆盖登录、改密、用户管理密码入口
 - [2026-12-23 会议模块按钮级权限显隐优化](./business/2026-12-23_meeting-button-permission-guards.md) — 声纹注册无 `meeting:voiceprint:add` 时隐藏注册表单并提示只读；会议纪要无 `meeting:minutes:detail` 时隐藏「详情」按钮，避免点击才报权限错误

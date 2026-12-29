@@ -126,4 +126,3 @@
 - [2026-12-23 导出异步任务查询参数数字型 ID 兼容](./2026-12-23_export-query-params-type-coercion.md) — export_task_service 重建 QueryParams 前把 str/Optional[str] 字段的非字符串值转字符串，修复语音问诊/机器人事件日志等导出把数字 ID 提交为 int 时的 Pydantic 校验失败
 - [2026-12-23 会议模块按钮级权限显隐优化](./2026-12-23_meeting-button-permission-guards.md) — 声纹注册无 `meeting:voiceprint:add` 隐藏注册表单（保留列表与会议模式查看）；会议纪要无 `meeting:minutes:detail` 隐藏「详情」按钮
 - [2026-12-29 上传文件持久化目录与历史目录兼容](./2026-12-29_upload-persistent-storage.md) — 生产本地存储主目录改到 `${LOG__DIR}/uploads`（部署目录外），读取兼容并回写历史 uploads；修复部署清理导致的历史图片全部 404
-- [2026-12-29 部署时自动发布前端静态产物](./2026-12-29_frontend-auto-publish-on-deploy.md) — 新增 `deploy/frontend.sh publish`，`deploy.sh`/`standalone.sh` 部署后端成功后自动发布前端（同批次前端包或源码构建）并切换 `current` 软链接，修复部署后前端仍为 12-22 旧构建
