@@ -29,7 +29,7 @@ DATABASE_DIR="${BACKEND_DIR}/database"   # alembic 子模块，alembic.ini 位�
 GUNICORN_WORKERS=4
 GUNICORN_PORT=8000
 GUNICORN_BIND="0.0.0.0:${GUNICORN_PORT}"
-GUNICORN_TIMEOUT=120
+GUNICORN_TIMEOUT=180
 GUNICORN_MAX_REQUESTS=5000
 GUNICORN_MAX_REQUESTS_JITTER=500
 
@@ -280,7 +280,7 @@ cmd_setup() {
         -e "s|Group=smilex|Group=${APP_GROUP}|g" \
         -e "s|-w 4|-w ${GUNICORN_WORKERS}|g" \
         -e "s|-b 0.0.0.0:8000|-b ${GUNICORN_BIND}|g" \
-        -e "s|--timeout 120|--timeout ${GUNICORN_TIMEOUT}|g" \
+        -e "s|--timeout 180|--timeout ${GUNICORN_TIMEOUT}|g" \
         -e "s|--max-requests 5000|--max-requests ${GUNICORN_MAX_REQUESTS}|g" \
         -e "s|--max-requests-jitter 500|--max-requests-jitter ${GUNICORN_MAX_REQUESTS_JITTER}|g" \
         -e "s|/var/log/smilex_cloud/access.log|${ACCESS_LOG}|g" \

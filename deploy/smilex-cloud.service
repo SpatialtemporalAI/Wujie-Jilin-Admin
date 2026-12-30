@@ -14,7 +14,7 @@ ExecStart=/opt/smilex-cloud/backend/.venv/bin/gunicorn main:app \
     -w 4 \
     -k uvicorn.workers.UvicornWorker \
     -b 0.0.0.0:8000 \
-    --timeout 120 \
+    --timeout 180 \
     --max-requests 5000 \
     --max-requests-jitter 500 \
     --access-logfile /var/log/smilex_cloud/access.log \

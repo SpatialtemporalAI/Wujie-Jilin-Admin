@@ -9,6 +9,7 @@
 
 ## 业务需求记忆
 
+- [2026-12-30 八段锦上传音频超时时间延长](./business/2026-12-30_performance-music-upload-timeout-extend.md) — 上传接口前端超时单独 10s→3 分钟；Nginx（client_body/proxy_send/proxy_read/send_timeout）+ Gunicorn timeout 统一延长至 180s
 - [2026-12-23 2.0 / 3.0 版本数据库强制隔离](./business/2026-12-23_version-database-isolation.md) — `core/version.py` 唯一真源 + 子模块 validator 归一化 + Alembic 统一从配置构建 URL + 自动建库 + deploy.sh 打印校验目标库；旧库需一次性 `CREATE DATABASE ... WITH TEMPLATE wujie_jinlin` 复制
 - [2026-12-23 密码输入禁止中文](./business/2026-12-23_password-no-chinese.md) — 前后端双重拦截：后端 Pydantic 校验登录/新增用户/改密字段，前端 `allowPasswordInput` + `createPasswordNoChineseRule` 覆盖登录、改密、用户管理密码入口
 - [2026-12-23 2.0 角色权限树/菜单树过滤残留声纹与蓝牙菜单](./business/2026-12-23_menu-tree-filter-unsupported-meeting.md) — `MenuService` 所有树/列表查询统一过滤 `meeting_voiceprint*`、`meeting_bluetooth*`，修复角色权限树出现原始 route key

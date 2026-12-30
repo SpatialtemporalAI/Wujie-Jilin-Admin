@@ -74,13 +74,21 @@ export function fetchGetPerformanceMusic() {
   });
 }
 
-/** upload performance music（mp3/wav ≤20MB，超过4分钟自动截取前4分钟） */
+/**
+ * 上传表演背景音乐单请求超时。
+ * 音频最大 20MB，叠加网络传输与服务端 ffmpeg 探测/截取，默认 10s 极易超时；
+ * 延长至 3 分钟，与 Nginx / Gunicorn 侧延长后的超时保持一致。
+ */
+const PERFORMANCE_MUSIC_UPLOAD_TIMEOUT_MS = 3 * 60 * 1000;
+
+/** upload performance music（mp3/wav ≤20MB，超过5分钟自动截取前5分钟） */
 export function fetchUploadPerformanceMusic(file: File) {
   const formData = new FormData();
   formData.append('file', file);
   return request<Api.Task.PerformanceMusicUploadResult>({
     url: '/admin/task/manage/performance/music/upload',
     method: 'post',
+    timeout: PERFORMANCE_MUSIC_UPLOAD_TIMEOUT_MS,
     data: formData
   });
 }

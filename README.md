@@ -282,7 +282,7 @@ Wujie-jilin-Admin/
 
    脚本行为：
    - 自动 `export ENVIR=prod` 加载 `backend/.env.prod`
-   - 默认 `-w 4 --timeout 120 --max-requests 5000 --max-requests-jitter 500`，与 `deploy/smilex-cloud.service` 对齐
+   - 默认 `-w 4 --timeout 180 --max-requests 5000 --max-requests-jitter 500`，与 `deploy/smilex-cloud.service` 对齐
    - 支持 `HOST/PORT/WORKERS/TIMEOUT/MAX_REQUESTS/MAX_REQUESTS_JITTER/LOG_LEVEL` 环境变量覆盖
    - 优先用 `backend/.venv/bin/gunicorn`，缺失时回退 PATH
    - 访问/错误日志直通 stdout/stderr，便于 systemd / 容器收集

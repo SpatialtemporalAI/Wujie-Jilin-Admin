@@ -229,7 +229,7 @@ cd backend && ./start_prod.sh
 # 自定义参数（可选）
 HOST=0.0.0.0 PORT=8000 WORKERS=4 ./start_prod.sh
 ```
-默认参数 `-w 4 --timeout 120 --max-requests 5000 --max-requests-jitter 500`，与 `deploy/smilex-cloud.service` 对齐；支持 `HOST/PORT/WORKERS/TIMEOUT/MAX_REQUESTS/MAX_REQUESTS_JITTER/LOG_LEVEL` 环境变量覆盖。
+默认参数 `-w 4 --timeout 180 --max-requests 5000 --max-requests-jitter 500`，与 `deploy/smilex-cloud.service` 对齐；支持 `HOST/PORT/WORKERS/TIMEOUT/MAX_REQUESTS/MAX_REQUESTS_JITTER/LOG_LEVEL` 环境变量覆盖。
 
 > 仅支持 Linux/WSL（gunicorn 不支持 Windows）。正式生产长期运行推荐 systemd，参考 `deploy/smilex-cloud.service` + `deploy/deploy.sh`。
 
